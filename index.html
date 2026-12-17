@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>our.arcive — Ruang Cetak Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F4EFE6',
+            ivory: '#FBF8F3',
+            espresso: '#2B2623',
+            taupe: '#6B5F57',
+            darkroom: '#1E1916',
+            darkcard: '#2A231F',
+            terracotta: '#C95B3D',
+            terracottaHover: '#B44D31',
+            terracottaBright: '#E26B4B',
+            sage: '#6D7C68',
+            brass: '#D9A75A',
+            butter: '#EBD9A8',
+            hairline: '#D8CEC0'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+            hand: ['Caveat', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #F4EFE6;
+      --bg-ivory: #FBF8F3;
+      --ink: #2B2623;
+      --muted: #6B5F57;
+      --terra: #C95B3D;
+      --terra-hover: #B44D31;
+      --terra-bright: #E26B4B;
+      --sage: #6D7C68;
+      --brass: #D9A75A;
+      --butter: #EBD9A8;
+      --dark-bg: #1E1916;
+      --dark-card: #2A231F;
+      --dark-text: #F5EFE6;
+      --dark-muted: #B8ABA0;
+      --dark-border: rgba(245, 239, 230, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Subtle procedural SVG paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Studio Themes */
+    body.studio-mode.theme-darkroom {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+      background-image: radial-gradient(rgba(245, 239, 230, 0.085) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    body.studio-mode.theme-paper {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      background-image: radial-gradient(rgba(43, 38, 35, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Explicit Hero Side-by-Side Grid */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 16px;
+    }
+    @media (min-width: 720px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+        gap: clamp(28px, 4.5vw, 64px);
+        padding: 40px 36px 24px;
+        min-height: calc(100vh - 150px);
+      }
+    }
+
+    /* Strictly Non-Overlapping Camera Stage */
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      margin: 0 auto;
+      padding: 86px 34px 48px;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    .camera-orbit {
+      position: absolute;
+      inset: 42px 24px 20px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .camera-stamp {
+      position: absolute;
+      top: 10px;
+      left: 4px;
+      width: 78px;
+      height: 78px;
+      z-index: 2;
+      pointer-events: none;
+      animation: spinSlow 24s linear infinite;
+    }
+    .camera-pill-gratis {
+      position: absolute;
+      top: 12px;
+      right: 4px;
+      z-index: 3;
+      background: #FBF8F3;
+      color: #2B2623;
+      border: 1.5px solid #2B2623;
+      box-shadow: 3px 3px 0 #2B2623;
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .camera-hint-wrap {
+      position: absolute;
+      top: 52px;
+      right: 48px;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .camera-float-left {
+      position: absolute;
+      left: 2px;
+      bottom: 56px;
+      width: 64px;
+      z-index: 1;
+      transform: rotate(-9deg);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .camera-float-left:hover {
+      transform: rotate(-4deg) translateY(-3px);
+    }
+    .camera-float-right {
+      position: absolute;
+      right: 2px;
+      bottom: 72px;
+      width: 70px;
+      z-index: 1;
+      transform: rotate(8deg);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .camera-float-right:hover {
+      transform: rotate(4deg) translateY(-3px);
+    }
+    .camera-sparkle {
+      position: absolute;
+      right: 28px;
+      bottom: 26px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Tactile Neo-Vintage Buttons */
+    .btn-terra {
+      background-color: #C95B3D;
+      color: #FBF8F3;
+      border: 1.5px solid #2B2623;
+      box-shadow: 4px 4px 0 #2B2623;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-terra:hover:not(:disabled) {
+      background-color: #B44D31;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #2B2623;
+    }
+    .btn-terra:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #2B2623;
+    }
+    .btn-terra:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ivory {
+      background-color: #FBF8F3;
+      color: #2B2623;
+      border: 1.5px solid #2B2623;
+      box-shadow: 3px 3px 0 #2B2623;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-ivory:hover:not(:disabled) {
+      background-color: #EBD9A8;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #2B2623;
+    }
+    .btn-ivory:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #2B2623;
+    }
+    .btn-ivory:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Studio Cards */
+    .studio-card {
+      background-color: var(--dark-card);
+      border: 1.5px solid var(--dark-border);
+      color: var(--dark-text);
+    }
+    body.theme-paper .studio-card {
+      background-color: #FBF8F3;
+      border: 1.5px solid #2B2623;
+      color: #2B2623;
+      box-shadow: 3px 3px 0 #2B2623;
+    }
+    .studio-muted { color: var(--dark-muted); }
+    body.theme-paper .studio-muted { color: #6B5F57; }
+
+    /* Printer Unit Preview Card (Ribbed warm linen & terracotta paper, NO theater curtains) */
+    .printer-unit {
+      background-color: #C95B3D;
+      border: 2px solid #2B2623;
+      box-shadow: 6px 6px 0 #2B2623;
+    }
+    .printer-window {
+      position: relative;
+      background-color: #EFE5D6;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(201, 91, 61, 0.08) 0px,
+        rgba(201, 91, 61, 0.08) 12px,
+        rgba(251, 248, 243, 0.45) 12px,
+        rgba(251, 248, 243, 0.45) 24px
+      );
+      border: 2px solid #2B2623;
+      overflow: hidden;
+    }
+
+    /* Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Camera Shutter & Strip Animations */
+    #mk2-shutter-btn {
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      outline: none;
+    }
+    #mk2-shutter-btn:hover { filter: brightness(1.07); }
+    .shutter-pressed { transform: translateY(5px); }
+
+    @keyframes shutterPulse {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.18); }
+    }
+    #mk2-shutter-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shutterPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes lensFlashPulse {
+      0% { opacity: 0; transform: scale(0.8); }
+      25% { opacity: 0.96; transform: scale(1.18); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+    .lens-flash-active {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lensFlashPulse 0.45s ease-out forwards;
+    }
+
+    #mk2-output-strip {
+      transform: translateY(-140px);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #mk2-output-strip.ejected {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+
+    @keyframes screenFlash {
+      0% { opacity: 0; }
+      18% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .flash-active { animation: screenFlash 0.45s ease-out forwards; }
+
+    .video-mirror { transform: scaleX(-1); }
+    .view-hidden { display: none !important; }
+
+    input[type="range"].oa-range {
+      accent-color: #C95B3D;
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-butter selection:text-espresso">
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[140] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-espresso text-ivory border border-ivory/25 px-4 py-2.5 rounded-full font-mono text-[11px] tracking-wide shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-brass"></span>
+      <span id="toast-text">Siap!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. LANDING PAGE (BERANDA)                                 -->
+  <!-- ========================================================= -->
+  <div id="page-landing">
+
+    <!-- Sticky Compact Top Navbar -->
+    <header class="sticky top-0 z-50 bg-cream/92 backdrop-blur-md border-b border-espresso/15">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <span class="font-serif font-bold text-2xl tracking-tight text-espresso">
+            our<span class="text-terracotta">.</span>arcive
+          </span>
+          <span class="hidden sm:block h-4 w-px bg-espresso/25"></span>
+          <span class="hidden sm:inline font-mono text-[10px] tracking-[0.16em] uppercase text-taupe">
+            Ruang Cetak Digital
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-4 sm:gap-6">
+          <a href="#koleksi" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Bingkai</a>
+          <a href="#cara-kerja" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Cara Kerja</a>
+          <button onclick="enterStudio(1)" class="btn-terra rounded-full px-5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+            <span>Buka Studio</span>
+            <span>→</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION (#beranda) -->
+    <section id="beranda">
+      <div class="hero-layout">
+
+        <!-- LEFT COLUMN: Interactive Camera Stage -->
+        <div>
+          <div class="camera-stage">
+
+            <!-- a) Subtle dashed orbit ring SVG -->
+            <svg class="camera-orbit" viewBox="0 0 420 380" fill="none" aria-hidden="true">
+              <circle cx="210" cy="190" r="176" stroke="#D8CEC0" stroke-width="1.4" stroke-dasharray="6 8"/>
+              <path d="M18 36 H42 M30 24 V48" stroke="#C95B3D" stroke-width="1.4" opacity="0.5"/>
+              <path d="M376 336 H400 M388 324 V348" stroke="#6D7C68" stroke-width="1.4" opacity="0.55"/>
+            </svg>
+
+            <!-- b) Rotating circular SVG stamp badge -->
+            <div class="camera-stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <defs>
+                  <path id="oaStampPath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <text font-family="Space Mono, monospace" font-size="8.2" font-weight="700" fill="#C95B3D" letter-spacing="1.6">
+                  <textPath href="#oaStampPath">CETAK INSTAN • TANPA UNGGAH • 2026 •</textPath>
+                </text>
+                <line x1="60" y1="45" x2="60" y2="75" stroke="#D8CEC0" stroke-width="1.2"/>
+                <line x1="45" y1="60" x2="75" y2="60" stroke="#D8CEC0" stroke-width="1.2"/>
+                <circle cx="60" cy="60" r="5" fill="#D9A75A"/>
+              </svg>
+            </div>
+
+            <!-- c) Pill Badge -->
+            <div class="camera-pill-gratis">
+              • GRATIS • 100% LOKAL
+            </div>
+
+            <!-- d) Handwritten hint cleanly separated below pill -->
+            <div class="camera-hint-wrap">
+              <span class="font-hand text-[20px] font-semibold text-espresso leading-none -rotate-2">Tekan rana di sini</span>
+              <svg class="w-7 h-9 text-terracotta mt-1" viewBox="0 0 32 40" fill="none" aria-hidden="true">
+                <path d="M4 6 C18 8, 24 18, 22 33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 28 L22 34 L27 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- f) Left Floating Tilted Mini 3-Frame Sample Strip -->
+            <div class="camera-float-left" onclick="enterStudio(1)" title="Coba di Studio">
+              <div class="relative bg-ivory border-[1.5px] border-espresso rounded-[4px] p-1 shadow-[3px_3px_0_rgba(43,38,35,0.2)]">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-sage/75 -rotate-3 rounded-[1px]"></div>
+                <div class="space-y-1 pt-1">
+                  <div class="h-7 bg-butter rounded-[2px] flex items-center justify-center"><span class="w-3 h-3 rounded-full bg-terracotta"></span></div>
+                  <div class="h-7 bg-[#D5DFE4] rounded-[2px] flex items-center justify-center"><span class="w-3 h-3 rounded-sm bg-espresso/75"></span></div>
+                  <div class="h-7 bg-[#EAD2C7] rounded-[2px] flex items-center justify-center"><span class="text-terracotta text-[10px]">✦</span></div>
+                </div>
+                <div class="text-center font-mono text-[6px] text-taupe mt-1 tracking-tight">our.arcive</div>
+              </div>
+            </div>
+
+            <!-- g) Right Floating Tilted Mini Polaroid -->
+            <div class="camera-float-right" onclick="enterStudio(1)" title="Coba di Studio">
+              <div class="relative bg-ivory border-[1.5px] border-espresso rounded-[4px] p-1 pb-2 shadow-[3px_3px_0_rgba(43,38,35,0.2)]">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-3 bg-butter/90 rotate-6 rounded-[1px]"></div>
+                <div class="h-12 bg-sage/85 rounded-[2px] relative overflow-hidden mt-0.5">
+                  <span class="absolute top-2 right-2 w-3.5 h-3.5 rounded-full bg-butter"></span>
+                  <svg viewBox="0 0 60 28" class="absolute bottom-0 left-0 w-full h-7">
+                    <path d="M0 28 L0 16 Q18 6 34 17 T60 14 L60 28 Z" fill="#2B2623" opacity="0.35"/>
+                  </svg>
+                </div>
+                <div class="text-center font-hand text-[11px] font-bold text-espresso leading-tight mt-1">sore hangat</div>
+              </div>
+            </div>
+
+            <!-- h) 4-Point Brass Sparkle Star -->
+            <svg class="camera-sparkle w-6 h-6 text-brass" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z"/>
+            </svg>
+
+            <!-- e) Centerpiece Interactive Camera SVG ("our.arcive MK-II") -->
+            <div class="relative z-[2] w-full max-w-[318px] mx-auto">
+              <svg viewBox="0 0 360 360" class="w-full h-auto overflow-visible block" role="img" aria-label="Kamera cetak instan interaktif our.arcive MK-II">
+                <defs>
+                  <filter id="oaCamShadow" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#2B2623" flood-opacity="0.16"/>
+                  </filter>
+                  <linearGradient id="oaLensGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4A5A63"/>
+                    <stop offset="50%" stop-color="#1E2022"/>
+                    <stop offset="100%" stop-color="#313B40"/>
+                  </linearGradient>
+                  <clipPath id="oaSlotClip">
+                    <rect x="92" y="216" width="176" height="175"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Soft floor shadow -->
+                <ellipse cx="180" cy="226" rx="126" ry="12" fill="#2B2623" opacity="0.14"/>
+
+                <!-- Top-left brass rewind knob -->
+                <g>
+                  <rect x="78" y="24" width="38" height="13" rx="3" fill="#D9A75A" stroke="#2B2623" stroke-width="2.5"/>
+                  <line x1="87" y1="24" x2="87" y2="37" stroke="#2B2623" stroke-width="1.3" opacity="0.5"/>
+                  <line x1="97" y1="24" x2="97" y2="37" stroke="#2B2623" stroke-width="1.3" opacity="0.5"/>
+                  <line x1="107" y1="24" x2="107" y2="37" stroke="#2B2623" stroke-width="1.3" opacity="0.5"/>
+                </g>
+
+                <!-- Top-right Clickable SHUTTER RELEASE button -->
+                <g id="mk2-shutter-btn" role="button" tabindex="0" aria-label="Tekan tombol rana untuk coba cetak" onclick="triggerHeroCamera()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerHeroCamera();}">
+                  <circle id="mk2-shutter-pulse" cx="258" cy="18" r="24" fill="none" stroke="#E05A3C" stroke-width="2" pointer-events="none"/>
+                  <rect x="234" y="20" width="48" height="17" rx="4" fill="#D9A75A" stroke="#2B2623" stroke-width="2.5"/>
+                  <rect x="242" y="10" width="32" height="12" rx="6" fill="#E05A3C" stroke="#2B2623" stroke-width="2.5"/>
+                  <line x1="249" y1="15" x2="267" y2="15" stroke="#FBF8F3" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+                </g>
+
+                <!-- Main Camera Body -->
+                <g filter="url(#oaCamShadow)" onclick="triggerHeroCamera()" style="cursor:pointer;">
+                  <rect x="42" y="34" width="276" height="190" rx="28" fill="#C95B3D" stroke="#2B2623" stroke-width="3"/>
+                  <path d="M42 120 H318 V196 A28 28 0 0 1 290 224 H70 A28 28 0 0 1 42 196 Z" fill="#FBF8F3" stroke="#2B2623" stroke-width="3"/>
+                  <rect x="64" y="176" width="232" height="5" rx="2.5" fill="#D9A75A"/>
+
+                  <!-- Front Nameplate Pill: our.arcive -->
+                  <rect x="62" y="52" width="96" height="27" rx="13.5" fill="#FBF8F3" stroke="#2B2623" stroke-width="2"/>
+                  <text x="110" y="70" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="13.5" fill="#C95B3D">our.arcive</text>
+                  <text x="110" y="96" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#FBF8F3">MK-II</text>
+
+                  <!-- Status LED -->
+                  <circle id="mk2-led" cx="212" cy="66" r="6" fill="#6D7C68" stroke="#2B2623" stroke-width="1.8"/>
+                  <text id="mk2-led-text" x="212" y="84" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" font-weight="700" fill="#FBF8F3">SIAP</text>
+
+                  <!-- Optical Viewfinder Window -->
+                  <rect x="238" y="50" width="56" height="32" rx="8" fill="#2B2623"/>
+                  <rect x="244" y="56" width="44" height="20" rx="5" fill="#6E8898" opacity="0.65"/>
+                  <path d="M250 58 L262 74" stroke="#FBF8F3" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+                  <!-- Layered Center Lens -->
+                  <circle cx="180" cy="122" r="54" fill="#FBF8F3" stroke="#2B2623" stroke-width="3"/>
+                  <circle cx="180" cy="122" r="44" fill="#D9A75A" stroke="#2B2623" stroke-width="2.2"/>
+                  <circle cx="180" cy="122" r="34" fill="url(#oaLensGlass)" stroke="#2B2623" stroke-width="2"/>
+                  <circle cx="180" cy="122" r="17" fill="#181A1C" stroke="#6E8898" stroke-width="1.5" opacity="0.9"/>
+                  <path d="M162 110 A 20 20 0 0 1 178 100" stroke="#FBF8F3" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.45"/>
+                  <circle cx="192" cy="133" r="3.2" fill="#EBD9A8" opacity="0.45"/>
+
+                  <!-- Lens Flash Burst -->
+                  <circle id="mk2-lens-flash" cx="180" cy="122" r="46" fill="#FBF8F3" opacity="0" pointer-events="none"/>
+
+                  <!-- Screws -->
+                  <circle cx="68" cy="156" r="4" fill="#D9A75A" stroke="#2B2623" stroke-width="1.3"/>
+                  <circle cx="292" cy="156" r="4" fill="#D9A75A" stroke="#2B2623" stroke-width="1.3"/>
+
+                  <!-- Bottom Horizontal Output Slot -->
+                  <rect x="98" y="203" width="164" height="14" rx="7" fill="#2B2623"/>
+                  <rect x="106" y="208" width="148" height="4" rx="2" fill="#12100F"/>
+                </g>
+
+                <!-- Ejecting Mini 3-Frame Photo Strip -->
+                <g clip-path="url(#oaSlotClip)">
+                  <g id="mk2-output-strip">
+                    <rect id="mk2-strip-bg" x="128" y="208" width="104" height="144" rx="4" fill="#FBF8F3" stroke="#2B2623" stroke-width="2"/>
+                    <rect x="137" y="216" width="86" height="33" rx="2" fill="#EBD9A8"/>
+                    <circle cx="180" cy="232" r="9" fill="#C95B3D" opacity="0.88"/>
+                    <rect x="137" y="253" width="86" height="33" rx="2" fill="#D5DFE4"/>
+                    <circle cx="180" cy="265" r="6.5" fill="#2B2623" opacity="0.8"/>
+                    <path d="M162 286 C162 272 198 272 198 286 Z" fill="#6D7C68" opacity="0.85"/>
+                    <rect x="137" y="290" width="86" height="33" rx="2" fill="#EAD2C7"/>
+                    <circle cx="180" cy="306" r="7.5" fill="#D9A75A"/>
+                    <text id="mk2-strip-caption" x="180" y="336" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="9.5" fill="#2B2623">momen manis</text>
+                    <text x="180" y="346" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.5" fill="#6B5F57">our.arcive · 2026</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Action pill right beneath ejected strip -->
+            <div class="mt-2 min-h-[34px] flex items-center justify-center">
+              <button onclick="enterStudio(1)" id="mk2-open-studio-btn"
+                class="opacity-0 pointer-events-none translate-y-2 transition-all duration-300 bg-ivory hover:bg-butter border-[1.5px] border-espresso shadow-[3px_3px_0_#2B2623] rounded-full px-4 py-1.5 font-mono text-[10.5px] font-bold text-terracotta">
+                Klik rana untuk jepret lagi • Masuk Studio →
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Editorial Copy & CTAs -->
+        <div class="space-y-6 text-left">
+          <div class="inline-flex items-center gap-2 bg-ivory border-[1.5px] border-espresso rounded-full px-3.5 py-1.5 shadow-[3px_3px_0_#2B2623]">
+            <span class="text-terracotta text-xs">✦</span>
+            <span class="font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase text-espresso">
+              PHOTO BOOTH GRATIS
+            </span>
+          </div>
+
+          <h1 class="font-serif font-semibold text-espresso tracking-tight" style="font-size: clamp(2.5rem, 5.2vw, 4.35rem); line-height: 1.03;">
+            Bidik,<br />
+            ambil gaya,<br />
+            <span class="relative inline-block italic font-medium text-terracotta">
+              simpan stripnya.
+              <svg class="absolute left-0 -bottom-2.5 w-full h-3.5 text-terracotta" viewBox="0 0 280 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 10.5C74 2.5 190 1.5 278 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="text-[15px] sm:text-[16px] text-[#5F534C] leading-relaxed pt-1" style="max-width: 440px;">
+            Pilih bingkai, jepret pose favorit, dan simpan strip cetak langsung dari browser. Tanpa daftar, tanpa unggah—semua foto tetap aman di perangkatmu.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button onclick="enterStudio(1)" class="btn-terra rounded-full px-7 py-3.5 font-sans font-bold text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Masuk Studio</span>
+              <span>→</span>
+            </button>
+            <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer"
+              class="btn-ivory rounded-full px-6 py-3.5 font-sans font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Follow @acrdhnii</span>
+            </a>
+          </div>
+
+          <p class="font-mono text-[11px] text-taupe pt-1">
+            Tag <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer" class="underline font-bold text-espresso hover:text-terracotta">@acrdhnii</a>, momen favorit bakal di-repost.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Scroll-Down Arrow cleanly below hero grid -->
+      <div class="flex justify-center pb-8 pt-2">
+        <a href="#koleksi" aria-label="Gulir ke koleksi bingkai"
+          class="w-11 h-11 rounded-full bg-espresso text-ivory border-[1.5px] border-espresso shadow-[3px_3px_0_rgba(43,38,35,0.2)] flex items-center justify-center hover:bg-terracotta transition-colors">
+          ↓
+        </a>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER BAR -->
+    <div class="border-y border-espresso/20 bg-ivory py-3 overflow-hidden select-none">
+      <div class="marquee-track font-mono text-xs sm:text-[13px] tracking-wider uppercase text-espresso flex items-center gap-8 pr-8">
+        <span>our.arcive</span><span class="text-terracotta">·</span>
+        <span>Ruang Cetak Digital</span><span class="text-terracotta">·</span>
+        <span>10 Bingkai Orisinal</span><span class="text-terracotta">·</span>
+        <span>3/4 Pose &amp; Grid 2×2</span><span class="text-terracotta">·</span>
+        <span>Filter Analog</span><span class="text-terracotta">·</span>
+        <span>Tanpa Daftar</span><span class="text-terracotta">·</span>
+        <span>Privasi Terjaga</span><span class="text-terracotta">·</span>
+        <span>PNG HD</span><span class="text-terracotta">·</span>
+        <!-- Duplicate for seamless loop -->
+        <span>our.arcive</span><span class="text-terracotta">·</span>
+        <span>Ruang Cetak Digital</span><span class="text-terracotta">·</span>
+        <span>10 Bingkai Orisinal</span><span class="text-terracotta">·</span>
+        <span>3/4 Pose &amp; Grid 2×2</span><span class="text-terracotta">·</span>
+        <span>Filter Analog</span><span class="text-terracotta">·</span>
+        <span>Tanpa Daftar</span><span class="text-terracotta">·</span>
+        <span>Privasi Terjaga</span><span class="text-terracotta">·</span>
+        <span>PNG HD</span><span class="text-terracotta">·</span>
+      </div>
+    </div>
+
+    <!-- KOLEKSI BINGKAI PILIHAN (#koleksi) -->
+    <section id="koleksi" class="max-w-[1180px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-bold mb-1">Koleksi our.arcive</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso tracking-tight">
+            Bingkai siap cetak.
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="landing-filter-chips">
+          <button onclick="filterLandingFrames('all')" data-cat="all" class="l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-espresso text-ivory border border-espresso">Semua</button>
+          <button onclick="filterLandingFrames('klasik')" data-cat="klasik" class="l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-ivory text-espresso border border-espresso/40 hover:border-espresso">Klasik</button>
+          <button onclick="filterLandingFrames('kreatif')" data-cat="kreatif" class="l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-ivory text-espresso border border-espresso/40 hover:border-espresso">Kreatif</button>
+          <button onclick="filterLandingFrames('gelap')" data-cat="gelap" class="l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-ivory text-espresso border border-espresso/40 hover:border-espresso">Gelap</button>
+        </div>
+      </div>
+
+      <div id="landing-frame-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+        <!-- Live Canvas 2D renders of all 10 frames -->
+      </div>
+    </section>
+
+    <!-- CARA KERJANYA (#cara-kerja) -->
+    <section id="cara-kerja" class="border-t border-espresso/15 bg-ivory/75 py-16 sm:py-20">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-1">Alur Sederhana</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-5xl text-espresso tracking-tight">
+            Cara kerjanya
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-ivory border-[1.5px] border-espresso rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0_#2B2623] space-y-3">
+            <span class="font-serif italic font-semibold text-3xl text-terracotta block">01</span>
+            <h3 class="font-serif font-semibold text-xl text-espresso">01 Pilih bingkai</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Pilih dari 10 desain strip orisinal our.arcive—mulai dari Arsip Klasik, Tiket Senja, hingga Klip Film 35mm.
+            </p>
+          </div>
+          <div class="bg-ivory border-[1.5px] border-espresso rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0_#2B2623] space-y-3">
+            <span class="font-serif italic font-semibold text-3xl text-terracotta block">02</span>
+            <h3 class="font-serif font-semibold text-xl text-espresso">02 Ambil pose</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Gunakan kamera dengan countdown otomatis, coba Pose Demo ilustrasi, atau unggah foto langsung dari galeri.
+            </p>
+          </div>
+          <div class="bg-ivory border-[1.5px] border-espresso rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0_#2B2623] space-y-3">
+            <span class="font-serif italic font-semibold text-3xl text-terracotta block">03</span>
+            <h3 class="font-serif font-semibold text-xl text-espresso">03 Cetak &amp; simpan</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Beri sentuhan filter analog, selotip washi, caption italic, lalu unduh PNG HD atau lembar cetak ganda 2×.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-PILLAR TRUST STRIP -->
+    <section class="border-t border-espresso/15 bg-cream py-12">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="flex items-start gap-3">
+          <span class="text-terracotta text-lg mt-0.5">✦</span>
+          <div>
+            <h4 class="font-serif font-semibold text-base text-espresso">100% Lokal di Browser</h4>
+            <p class="text-xs text-taupe mt-0.5">Foto tidak pernah keluar atau diunggah ke server.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-sage text-lg mt-0.5">✦</span>
+          <div>
+            <h4 class="font-serif font-semibold text-base text-espresso">Gratis Tanpa Daftar</h4>
+            <p class="text-xs text-taupe mt-0.5">Langsung pakai kapan saja tanpa perlu akun.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-brass text-lg mt-0.5">✦</span>
+          <div>
+            <h4 class="font-serif font-semibold text-base text-espresso">Kualitas PNG HD</h4>
+            <p class="text-xs text-taupe mt-0.5">Hasil tajam siap simpan di galeri atau cetak fisik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL FOOTER -->
+    <footer class="border-t border-espresso/20 bg-espresso text-cream py-9">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <span class="font-serif font-bold text-2xl text-cream">our<span class="text-terracotta">.</span>arcive</span>
+          <span class="font-mono text-[10px] tracking-widest uppercase text-cream/65">— Ruang Cetak Digital</span>
+        </div>
+        <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer"
+          class="font-mono text-xs text-cream/85 hover:text-butter transition-colors">
+          Instagram @acrdhnii ↗
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. FULL 3-STEP INTERACTIVE STUDIO (#studio)               -->
+  <!-- ========================================================= -->
+  <div id="page-studio" class="view-hidden min-h-screen flex flex-col">
+
+    <!-- Persistent Studio Top Bar -->
+    <header class="sticky top-0 z-50 border-b border-cream/10 bg-darkroom/92 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Left Logo -->
+        <button onclick="exitToLanding()" class="flex items-center gap-2.5 group">
+          <span class="bg-terracotta text-ivory font-serif font-bold text-lg px-3.5 py-1 rounded-full border border-espresso shadow-[2px_2px_0_#14100E] group-hover:translate-y-px transition-transform">
+            our.arcive
+          </span>
+          <span class="hidden sm:inline font-mono text-[10px] tracking-[0.16em] uppercase studio-muted">
+            RUANG CETAK DIGITAL
+          </span>
+        </button>
+
+        <!-- Center Pill Stepper -->
+        <div class="order-3 sm:order-2 w-full sm:w-auto flex justify-center">
+          <div class="inline-flex items-center gap-1 bg-darkcard border border-cream/15 rounded-full p-1">
+            <button onclick="goToStep(1)" id="step-pill-1" class="px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold transition-all">01 Pilih Bingkai</button>
+            <button onclick="goToStep(2)" id="step-pill-2" class="px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold transition-all">02 Ambil Pose</button>
+            <button onclick="goToStep(3)" id="step-pill-3" class="px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold transition-all">03 Sentuhan Akhir</button>
+          </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="order-2 sm:order-3 flex items-center gap-2">
+          <button onclick="loadDemoPosesIntoSlots(true)" class="btn-ivory rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1">
+            <span>✦</span><span class="hidden sm:inline">Pose Demo</span>
+          </button>
+          <button onclick="toggleStudioTheme()" id="theme-toggle-btn" title="Ganti Tema Darkroom / Kertas"
+            class="studio-card rounded-full w-8 h-8 flex items-center justify-center text-xs hover:border-terracotta transition-colors">
+            ☀️
+          </button>
+          <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer"
+            class="hidden md:inline-flex items-center gap-1.5 bg-ivory text-espresso border-[1.5px] border-espresso rounded-full px-3 py-1.5 font-mono text-[10px] font-bold hover:bg-butter transition-colors">
+            Follow @acrdhnii
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+
+      <!-- ============== STEP 01: PILIH BINGKAI ============== -->
+      <section id="studio-step-1" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracottaBright font-bold">OUR.ARCIVE · 01</p>
+            <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight">Pilih bingkai ceritamu.</h2>
+          </div>
+          <div id="studio-frame-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Sticky Right Printer Unit Preview -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div class="printer-unit rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="bg-ivory border-2 border-espresso rounded-xl py-1.5 px-3 text-center">
+              <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-espresso uppercase">• LIVE PRINT •</span>
+            </div>
+            <div class="printer-window rounded-2xl p-4 flex items-center justify-center min-h-[340px]">
+              <canvas id="preview-canvas-step1" class="max-h-[320px] w-auto max-w-full rounded-sm shadow-[0_12px_28px_-8px_rgba(43,38,35,0.4)] -rotate-1 transition-transform hover:rotate-0"></canvas>
+              <button onclick="openFullscreenPreview()" class="absolute bottom-3 right-3 bg-ivory hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold shadow-[2px_2px_0_#2B2623]">
+                ⤢ Layar Penuh
+              </button>
+            </div>
+            <div class="space-y-2 pt-0.5">
+              <div class="h-1.5 bg-espresso/35 rounded-full overflow-hidden border border-espresso/40">
+                <div class="h-full bg-ivory rounded-full w-1/3"></div>
+              </div>
+              <div id="step1-dots" class="flex items-center justify-center gap-2"></div>
+            </div>
+          </div>
+
+          <p class="text-center font-mono text-[11px] studio-muted">Setiap perubahan langsung muncul di sini.</p>
+          <button onclick="openLayoutModal()" class="btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
+            Gunakan Bingkai Ini →
+          </button>
+        </aside>
+      </section>
+
+      <!-- ============== STEP 02: AMBIL POSE ============== -->
+      <section id="studio-step-2" class="view-hidden grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-7 bg-terracotta border-2 border-espresso rounded-3xl p-4 sm:p-6 shadow-[6px_6px_0_#2B2623] text-ivory space-y-4">
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/85 font-bold">OUR.ARCIVE · 02</p>
+            <h2 class="font-serif font-semibold text-2xl sm:text-3xl text-ivory">Bikin satu kenangan.</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="startWebcam()" class="bg-ivory text-espresso border-[1.5px] border-espresso rounded-xl px-3.5 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623]">📷 Kamera</button>
+              <label class="bg-ivory/90 hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-xl px-3.5 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623] cursor-pointer">
+                🖼 Unggah Foto
+                <input type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" onchange="handleMultiUpload(event)" />
+              </label>
+              <button onclick="startDemoStream()" class="bg-butter text-espresso border-[1.5px] border-espresso rounded-xl px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623]">Coba Pose Demo</button>
+            </div>
+            <span id="pose-progress-pill" class="bg-espresso text-ivory px-3 py-1 rounded-full font-mono text-[10px] font-bold">Pose 1 dari 4</span>
+          </div>
+
+          <!-- 4:3 Viewfinder -->
+          <div class="relative w-full aspect-[4/3] bg-[#F5DFCE] rounded-2xl border-2 border-espresso overflow-hidden flex items-center justify-center">
+            <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover video-mirror hidden"></video>
+            <canvas id="demo-stream-canvas" width="640" height="480" class="w-full h-full object-cover hidden"></canvas>
+
+            <div id="camera-idle-prompt" class="text-center p-6 space-y-3 text-espresso">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-terracotta/15 border border-terracotta/40 flex items-center justify-center text-terracotta text-2xl">📷</div>
+              <div>
+                <h3 class="font-serif font-semibold text-xl sm:text-2xl">Siap berpose?</h3>
+                <p class="text-xs sm:text-sm text-espresso/75 mt-0.5">Aktifkan kamera atau coba pose demo.</p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="startWebcam()" class="btn-terra rounded-full px-4 py-2 text-xs font-bold">Mulai Kamera</button>
+                <button onclick="startDemoStream()" class="btn-ivory rounded-full px-4 py-2 text-xs font-bold">Mode Pose Demo</button>
+              </div>
+              <p id="camera-error-msg" class="text-[11px] font-mono text-espresso bg-butter/80 rounded-lg px-3 py-1.5 hidden"></p>
+            </div>
+
+            <div id="countdown-overlay" class="absolute inset-0 bg-espresso/45 flex items-center justify-center pointer-events-none hidden z-20">
+              <span id="countdown-number" class="font-serif italic text-8xl sm:text-9xl text-ivory drop-shadow-lg">3</span>
+            </div>
+            <div id="studio-flash" class="absolute inset-0 bg-ivory opacity-0 pointer-events-none z-30"></div>
+          </div>
+
+          <!-- Controls Row -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="cycleTimer()" id="timer-cycle-btn" class="bg-ivory text-espresso border-[1.5px] border-espresso rounded-xl px-3 py-1.5 font-mono text-[11px] font-bold shadow-[2px_2px_0_#2B2623]">⏱ 3d</button>
+            <button onclick="flipCamera()" class="bg-ivory text-espresso border-[1.5px] border-espresso rounded-xl px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623]">↻ Balik Kamera</button>
+            <button onclick="toggleMirror()" id="mirror-btn" class="bg-ivory text-espresso border-[1.5px] border-espresso rounded-xl px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623]">⇄ Cermin</button>
+            <button onclick="toggleSound()" id="sound-btn" class="bg-ivory text-espresso border-[1.5px] border-espresso rounded-xl px-2.5 py-1.5 text-xs font-bold shadow-[2px_2px_0_#2B2623]">🔊</button>
+          </div>
+
+          <!-- Main Shutter Bar -->
+          <div class="flex items-center gap-2.5">
+            <button onclick="captureAllSlots()" class="flex-1 bg-ivory hover:bg-butter text-espresso border-2 border-espresso rounded-xl py-2.5 font-sans font-bold text-sm shadow-[3px_3px_0_#2B2623]">
+              ● Ambil Semua
+            </button>
+            <button onclick="captureSingleSlot()" class="bg-[#F5DFCE] hover:bg-butter text-espresso border-2 border-espresso rounded-xl px-5 py-2.5 font-sans font-bold text-sm shadow-[3px_3px_0_#2B2623]">
+              Jepret Satu
+            </button>
+          </div>
+
+          <!-- Pose Slots -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between font-mono text-[10px] font-bold tracking-wider uppercase text-ivory/95">
+              <span>POSE KAMU</span>
+              <span id="slot-count-label">0/4</span>
+            </div>
+            <div id="step2-slots-grid" class="grid grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- Collapsible Edit Selected Photo Accordion -->
+          <div class="bg-ivory text-espresso border-2 border-espresso rounded-2xl overflow-hidden shadow-[3px_3px_0_#2B2623]">
+            <button onclick="toggleEditAccordion()" class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-bold">
+              <span><span id="accordion-arrow">▸</span> Edit foto terpilih (<span id="accordion-slot-label">Slot 1</span>)</span>
+              <span class="font-mono text-[10px] text-taupe">Zoom · Geser · Cahaya</span>
+            </button>
+            <div id="edit-accordion-body" class="hidden px-4 pb-4 pt-2 border-t border-espresso/15 space-y-3 text-xs">
+              <p id="edit-empty-hint" class="text-taupe italic">Slot masih kosong. Ambil atau unggah foto untuk mengedit.</p>
+              <div id="edit-controls-wrap" class="hidden space-y-2.5">
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="space-y-1">
+                    <span class="font-mono text-[9px] text-taupe block">Zoom</span>
+                    <input type="range" id="slot-zoom-range" min="1" max="2.4" step="0.05" value="1" oninput="updateSlotProp('zoom', parseFloat(this.value))" class="w-full oa-range" />
+                  </label>
+                  <label class="space-y-1">
+                    <span class="font-mono text-[9px] text-taupe block">Geser X</span>
+                    <input type="range" id="slot-panx-range" min="-80" max="80" value="0" oninput="updateSlotProp('panX', parseInt(this.value))" class="w-full oa-range" />
+                  </label>
+                  <label class="space-y-1">
+                    <span class="font-mono text-[9px] text-taupe block">Geser Y</span>
+                    <input type="range" id="slot-pany-range" min="-80" max="80" value="0" oninput="updateSlotProp('panY', parseInt(this.value))" class="w-full oa-range" />
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="space-y-1">
+                    <span class="font-mono text-[9px] text-taupe block">Kecerahan</span>
+                    <input type="range" id="slot-bright-range" min="70" max="140" value="100" oninput="updateSlotProp('brightness', parseInt(this.value))" class="w-full oa-range" />
+                  </label>
+                  <label class="space-y-1">
+                    <span class="font-mono text-[9px] text-taupe block">Kontras</span>
+                    <input type="range" id="slot-contrast-range" min="70" max="150" value="100" oninput="updateSlotProp('contrast', parseInt(this.value))" class="w-full oa-range" />
+                  </label>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="rotateActiveSlot()" class="bg-cream hover:bg-butter border border-espresso/40 rounded-lg px-2.5 py-1 text-[11px] font-bold">↻ Putar 90°</button>
+                  <button onclick="flipActiveSlot()" class="bg-cream hover:bg-butter border border-espresso/40 rounded-lg px-2.5 py-1 text-[11px] font-bold">⇄ Balik Horizontal</button>
+                  <button onclick="clearActiveSlot()" class="ml-auto bg-terracotta/15 hover:bg-terracotta/25 text-terracotta border border-terracotta/40 rounded-lg px-2.5 py-1 text-[11px] font-bold">Hapus/Ulang Slot</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="proceedToStep3()" class="btn-ivory w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
+            Kustomisasi Fotomu →
+          </button>
+        </div>
+
+        <!-- Sticky Right Live Print Preview -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <div class="text-center space-y-0.5">
+            <p class="font-mono text-[10px] tracking-[0.18em] uppercase studio-muted">02 / LIVE PRINT</p>
+            <h3 class="font-serif font-semibold text-2xl sm:text-3xl">Hasil cetak langsung.</h3>
+          </div>
+          <div class="printer-unit rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="bg-ivory border-2 border-espresso rounded-xl py-1.5 px-3 text-center">
+              <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-espresso uppercase">• LIVE PRINT •</span>
+            </div>
+            <div class="printer-window rounded-2xl p-4 flex items-center justify-center min-h-[380px]">
+              <canvas id="preview-canvas-step2" class="max-h-[360px] w-auto max-w-full rounded-sm shadow-[0_14px_30px_-8px_rgba(43,38,35,0.42)]"></canvas>
+              <button onclick="openFullscreenPreview()" class="absolute bottom-3 right-3 bg-ivory hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold shadow-[2px_2px_0_#2B2623]">
+                ⤢ Layar Penuh
+              </button>
+            </div>
+            <div class="space-y-2 pt-0.5">
+              <div class="h-1.5 bg-espresso/35 rounded-full overflow-hidden border border-espresso/40">
+                <div id="step2-progress-bar" class="h-full bg-ivory rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="step2-dots" class="flex items-center justify-center gap-2"></div>
+            </div>
+          </div>
+          <button onclick="proceedToStep3()" class="btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
+            Kustomisasi →
+          </button>
+        </aside>
+      </section>
+
+      <!-- ============== STEP 03: SENTUHAN AKHIR ============== -->
+      <section id="studio-step-3" class="view-hidden grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-6 studio-card rounded-3xl p-5 sm:p-7 space-y-6">
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-terracottaBright font-bold">OUR.ARCIVE · 03</p>
+            <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight">Sentuhan akhir.</h2>
+          </div>
+
+          <!-- 7 Analog Filters -->
+          <div class="space-y-2">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Filter Analog</label>
+            <div id="step3-filter-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Warna Bingkai + Custom Color Picker -->
+          <div class="space-y-2">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Warna Bingkai</label>
+            <div class="flex flex-wrap items-center gap-2.5" id="step3-color-swatches"></div>
+          </div>
+
+          <!-- Switch Tata Letak -->
+          <div class="space-y-2">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Tata Letak</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setLayout('3')" data-l="3" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">3 Pose</button>
+              <button onclick="setLayout('4')" data-l="4" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">4 Pose</button>
+              <button onclick="setLayout('grid')" data-l="grid" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">Grid 2×2</button>
+            </div>
+          </div>
+
+          <!-- Aksesori Toggles -->
+          <div class="space-y-2">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Aksesori</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
+                <span>Selotip Washi</span>
+                <input type="checkbox" id="chk-washi" checked onchange="state.showWashi=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
+              </label>
+              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
+                <span>Stempel Tanggal</span>
+                <input type="checkbox" id="chk-date" checked onchange="state.showDate=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
+              </label>
+              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
+                <span>Tekstur Film Grain</span>
+                <input type="checkbox" id="chk-grain" checked onchange="state.showGrain=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
+              </label>
+              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
+                <span>Watermark our.arcive</span>
+                <input type="checkbox" id="chk-watermark" checked onchange="state.showWatermark=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Stiker Stempel -->
+          <div class="space-y-2">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Stiker Stempel</label>
+            <div id="step3-sticker-pills" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Caption & Subtitle -->
+          <div class="space-y-2.5">
+            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Teks &amp; Tanggal</label>
+            <input id="input-caption" type="text" maxlength="38" placeholder="momen kita"
+              oninput="state.caption=this.value;refreshAllPreviews();"
+              class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
+            <input id="input-subtitle" type="text" maxlength="32" placeholder="Subjudul / Tanggal Custom (opsional)"
+              oninput="state.subtitle=this.value;refreshAllPreviews();"
+              class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+
+          <!-- Export Buttons -->
+          <div class="space-y-2.5 pt-2 border-t border-cream/10">
+            <button onclick="downloadStripPNG(false)" class="btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
+              ↓ Unduh Strip PNG HD
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="downloadStripPNG(true)" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">
+                Unduh Lembar Cetak 2×
+              </button>
+              <button onclick="openSlideshowModal()" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">
+                ▶ Lihat Slideshow Pose
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-2 text-xs">
+              <button onclick="goToStep(2)" class="studio-muted hover:text-cream underline underline-offset-4">← Kembali ke Pose</button>
+              <button onclick="startNewSession()" class="studio-muted hover:text-terracottaBright underline underline-offset-4">Mulai Sesi Baru</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Right Final Strip Preview -->
+        <aside class="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
+          <div class="printer-unit rounded-3xl p-4 sm:p-6 space-y-3.5">
+            <div class="bg-ivory border-2 border-espresso rounded-xl py-1.5 px-3 text-center">
+              <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-espresso uppercase">• LIVE PRINT •</span>
+            </div>
+            <div class="printer-window rounded-2xl p-4 sm:p-6 flex items-center justify-center min-h-[420px]">
+              <canvas id="preview-canvas-step3" class="max-h-[520px] w-auto max-w-full rounded-sm shadow-[0_18px_40px_-10px_rgba(43,38,35,0.48)]"></canvas>
+              <button onclick="openFullscreenPreview()" class="absolute bottom-3 right-3 bg-ivory hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold shadow-[2px_2px_0_#2B2623]">
+                ⤢ Layar Penuh
+              </button>
+            </div>
+          </div>
+          <p class="text-center font-mono text-[11px] studio-muted">
+            Bagikan ke IG Story &amp; tag <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer" class="underline font-bold text-terracottaBright">@acrdhnii</a>
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Studio Footer -->
+    <footer class="border-t border-cream/10 py-5 mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center font-mono text-[10.5px] studio-muted">
+        <span class="tracking-widest uppercase">GOOD TIMES. OUR.ARCIVE.</span>
+        <span>Foto tetap di perangkat ini · dibuat dengan our.arcive</span>
+        <div class="flex items-center gap-4">
+          <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer" class="hover:text-cream">@acrdhnii</a>
+          <button onclick="exitToLanding()" class="hover:text-terracottaBright underline underline-offset-2">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ========================================================= -->
+  <div id="modal-layout" class="fixed inset-0 z-[110] bg-espresso/75 backdrop-blur-sm flex items-center justify-center p-4 view-hidden" onclick="if(event.target===this)closeLayoutModal()">
+    <div class="bg-ivory text-espresso border-2 border-espresso rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[8px_8px_0_#2B2623] relative">
+      <button onclick="closeLayoutModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream hover:bg-butter border-[1.5px] border-espresso font-bold">✕</button>
+      <p id="modal-layout-eyebrow" class="font-mono text-[10px] tracking-[0.16em] uppercase text-taupe font-bold">ARSIP KLASIK</p>
+      <h3 class="font-serif font-bold text-3xl mt-0.5">Pilih Tata Letak</h3>
+      <p class="text-sm text-taupe mt-1 mb-6">Mau berapa pose di strip ini?</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="modal-layout-options"></div>
+    </div>
+  </div>
+
+  <div id="modal-fullscreen" class="fixed inset-0 z-[120] bg-espresso/92 backdrop-blur-md flex items-center justify-center p-4 view-hidden" onclick="closeFullscreenPreview()">
+    <button onclick="closeFullscreenPreview()" aria-label="Tutup" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory text-espresso border-2 border-espresso font-bold">✕</button>
+    <canvas id="fullscreen-canvas" class="max-h-[88vh] max-w-[92vw] w-auto h-auto rounded-sm shadow-2xl" onclick="event.stopPropagation()"></canvas>
+  </div>
+
+  <div id="modal-slideshow" class="fixed inset-0 z-[120] bg-espresso/92 backdrop-blur-md flex items-center justify-center p-4 view-hidden" onclick="if(event.target===this)closeSlideshowModal()">
+    <div class="bg-ivory text-espresso border-2 border-espresso rounded-3xl max-w-md w-full p-6 shadow-[8px_8px_0_#2B2623] space-y-4 relative text-center">
+      <button onclick="closeSlideshowModal()" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream hover:bg-butter border border-espresso font-bold text-xs">✕</button>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-terracotta font-bold">Slideshow Pose</p>
+      <div class="aspect-[4/3] bg-espresso rounded-2xl overflow-hidden border-[1.5px] border-espresso">
+        <canvas id="slideshow-canvas" width="640" height="480" class="w-full h-full object-cover"></canvas>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="recordSlideshowWebM()" class="btn-terra rounded-full px-5 py-2 text-xs font-bold">Rekam WebM</button>
+        <button onclick="closeSlideshowModal()" class="btn-ivory rounded-full px-5 py-2 text-xs font-bold">Tutup</button>
+      </div>
+      <p id="slideshow-status" class="font-mono text-[10px] text-taupe"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MASTER DATA: 10 ORIGINAL FRAMES, FILTERS, COLORS
+    // =========================================================
+    const FRAMES = [
+      { id: 'arsip-klasik', name: 'Arsip Klasik', cat: 'klasik', isNew: false, bg: '#FBF8F3', ink: '#2B2623', muted: '#6B5F57', accent: '#C95B3D', header: 'our.arcive' },
+      { id: 'tiket-senja', name: 'Tiket Senja', cat: 'kreatif', isNew: true, bg: '#F8F1E5', ink: '#2B2623', muted: '#7A6B60', accent: '#C95B3D', header: 'OUR  ·  ✈  ·  ARC' },
+      { id: 'klip-film', name: 'Klip Film 35mm', cat: 'gelap', isNew: true, bg: '#1D1B1A', ink: '#F5EFE6', muted: '#D9A75A', accent: '#D9A75A', header: 'OUR.ARCIVE 400' },
+      { id: 'pesta-bunga', name: 'Pesta Bunga', cat: 'kreatif', isNew: true, bg: '#F3DFDA', ink: '#2B2623', muted: '#6D7C68', accent: '#6D7C68', header: 'pesta bunga' },
+      { id: 'jurnal-nusantara', name: 'Jurnal Nusantara', cat: 'klasik', isNew: true, bg: '#5B3022', ink: '#F8EEDB', muted: '#D9A75A', accent: '#D9A75A', header: 'JURNAL NUSANTARA' },
+      { id: 'studio-polka', name: 'Studio Polka', cat: 'kreatif', isNew: false, bg: '#F6E8CC', ink: '#2B2623', muted: '#6B5F57', accent: '#C95B3D', header: 'studio polka' },
+      { id: 'langit-pagi', name: 'Langit Pagi', cat: 'kreatif', isNew: false, bg: '#DDEAF2', ink: '#233342', muted: '#546E82', accent: '#D9A75A', header: 'langit pagi' },
+      { id: 'malam-bintang', name: 'Malam Bintang', cat: 'gelap', isNew: false, bg: '#1B2138', ink: '#F5EFE6', muted: '#EBD9A8', accent: '#D9A75A', header: 'malam bintang' },
+      { id: 'kertas-polaroid', name: 'Kertas Polaroid', cat: 'klasik', isNew: false, bg: '#FCFBF8', ink: '#2B2623', muted: '#6B5F57', accent: '#C95B3D', header: 'our.arcive' },
+      { id: 'pastel-y2k', name: 'Pastel Y2K', cat: 'kreatif', isNew: false, bg: '#E3DDF0', ink: '#2B263B', muted: '#5B567A', accent: '#6D7C68', header: 'our.arcive.exe' }
+    ];
+
+    const LAYOUTS = {
+      '3': { id: '3', name: '3 Pose', count: 3 },
+      '4': { id: '4', name: '4 Pose', count: 4 },
+      'grid': { id: 'grid', name: 'Grid 2×2', count: 4 }
+    };
+
+    const FILTERS = {
+      asli: { name: 'Asli', css: 'none' },
+      krem: { name: 'Krem Hangat', css: 'sepia(0.16) saturate(1.12) brightness(1.04) contrast(1.02)' },
+      film200: { name: 'Film 200', css: 'contrast(1.08) saturate(1.16) sepia(0.1)' },
+      bw: { name: 'Hitam Putih', css: 'grayscale(1) contrast(1.14)' },
+      sepia: { name: 'Sepia Arsip', css: 'sepia(0.58) contrast(0.96) brightness(1.03)' },
+      sage: { name: 'Sage Pudar', css: 'saturate(0.75) hue-rotate(14deg) contrast(0.94) brightness(1.05)' },
+      bloom: { name: 'Soft Bloom', css: 'brightness(1.08) contrast(0.92) saturate(1.12)' }
+    };
+
+    const COLOR_PRESETS = [
+      { key: 'default', name: 'Default Tema', hex: null },
+      { key: 'krem', name: 'Krem Arsip', hex: '#FBF8F3' },
+      { key: 'espresso', name: 'Espresso', hex: '#2B2623' },
+      { key: 'terakota', name: 'Terakota', hex: '#C95B3D' },
+      { key: 'sage', name: 'Sage', hex: '#6D7C68' },
+      { key: 'mentega', name: 'Mentega', hex: '#EBD9A8' },
+      { key: 'senja', name: 'Biru Senja', hex: '#26324A' }
+    ];
+
+    const STICKERS = [
+      { id: 'none', label: 'Tanpa' },
+      { id: 'star', label: 'Bintang' },
+      { id: 'heart', label: 'Hati' },
+      { id: 'cap26', label: "Cap '26" },
+      { id: 'flower', label: 'Bunga' }
+    ];
+
+    const HERO_STRIP_THEMES = [
+      { bg: '#FBF8F3', cap: 'momen manis' },
+      { bg: '#DCE5D7', cap: 'sore santai' },
+      { bg: '#F3D2C7', cap: 'tawa hangat' }
+    ];
+
+    const state = {
+      step: 1,
+      theme: 'darkroom',
+      frameId: 'arsip-klasik',
+      layout: '4',
+      filter: 'asli',
+      colorPreset: 'default',
+      customColor: null,
+      showWashi: true,
+      showDate: true,
+      showGrain: true,
+      showWatermark: true,
+      sticker: 'none',
+      caption: 'momen kita',
+      subtitle: '',
+      timerSec: 3,
+      mirror: true,
+      facingMode: 'user',
+      soundOn: true,
+      activeSlot: 0,
+      slots: [null, null, null, null],
+      stream: null,
+      demoStream: false,
+      demoRAF: null,
+      isCapturing: false,
+      editOpen: false,
+      landingCat: 'all',
+      heroThemeIdx: 0
+    };
+
+    const imgCache = new Map();
+    function getLoadedImage(src) {
+      if (!src) return null;
+      if (imgCache.has(src)) return imgCache.get(src);
+      const im = new Image();
+      im.src = src;
+      im.onload = () => refreshAllPreviews();
+      imgCache.set(src, im);
+      return im;
+    }
+
+    // =========================================================
+    // 2. WEB AUDIO SYNTH & TOAST
+    // =========================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!state.soundOn) return null;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch { return null; }
+    }
+
+    function playShutterSFX() {
+      const ctx = getAC();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.08);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.013));
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1750;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.32, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start(now);
+      } catch {}
+    }
+
+    function playMotorEjectSFX() {
+      const ctx = getAC();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.45);
+        g.gain.setValueAtTime(0.025, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.56);
+      } catch {}
+    }
+
+    function playBeepSFX(final = false) {
+      const ctx = getAC();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(final ? 880 : 520, now);
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.13);
+      } catch {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById('sound-btn').textContent = state.soundOn ? '🔊' : '🔇';
+      showToast(state.soundOn ? 'Suara aktif' : 'Suara dimatikan');
+    }
+
+    // =========================================================
+    // 3. DEMO PORTRAIT ILLUSTRATION GENERATOR (4 cozy poses)
+    // =========================================================
+    const DEMO_POSES = [
+      { bg: '#EBD9A8', accent: '#C95B3D', shirt: '#6D7C68', skin: '#F2CEB1', hair: '#2B2623', kind: 'peace' },
+      { bg: '#D5DFE4', accent: '#6E8898', shirt: '#C95B3D', skin: '#ECC4A7', hair: '#3B2F2A', kind: 'wave' },
+      { bg: '#EAD2C7', accent: '#D9A75A', shirt: '#2B2623', skin: '#F4D5BC', hair: '#2B2623', kind: 'duo' },
+      { bg: '#DCE5D7', accent: '#6D7C68', shirt: '#B44D31', skin: '#E9BF9F', hair: '#322620', kind: 'wink' }
+    ];
+
+    function drawDemoPortraitToCtx(ctx, w, h, idx, time = 0) {
+      const p = DEMO_POSES[idx % DEMO_POSES.length];
+      ctx.save();
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = p.accent;
+      ctx.globalAlpha = 0.2;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.45, Math.min(w, h) * 0.34 + Math.sin(time * 2) * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      const bob = Math.sin(time * 2.2) * (h * 0.008);
+      if (p.kind === 'duo') {
+        // Two cute heads side by side
+        [0.37, 0.63].forEach((cx, k) => {
+          ctx.fillStyle = k === 0 ? '#2B2623' : '#C95B3D';
+          ctx.beginPath(); ctx.ellipse(w * cx, h * 0.96 + bob, w * 0.16, h * 0.25, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = k === 0 ? '#F4D5BC' : '#ECC4A7';
+          ctx.beginPath(); ctx.arc(w * cx, h * 0.5 + bob, Math.min(w, h) * 0.13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#2B2623';
+          ctx.beginPath(); ctx.arc(w * cx, h * 0.46 + bob, Math.min(w, h) * 0.132, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(w * (cx - 0.03), h * 0.5 + bob, 2.8, 0, Math.PI * 2); ctx.arc(w * (cx + 0.03), h * 0.5 + bob, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#2B2623'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(w * cx, h * 0.54 + bob, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        });
+      } else {
+        ctx.fillStyle = p.shirt;
+        ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.96 + bob, w * 0.24, h * 0.28, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.skin;
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.48 + bob, Math.min(w, h) * 0.17, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.hair;
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.43 + bob, Math.min(w, h) * 0.175, Math.PI, Math.PI * 2); ctx.fill();
+
+        // Eyes
+        ctx.fillStyle = '#2B2623';
+        ctx.beginPath(); ctx.arc(w * 0.45, h * 0.47 + bob, Math.min(w, h) * 0.014, 0, Math.PI * 2); ctx.fill();
+        if (p.kind === 'wink') {
+          ctx.strokeStyle = '#2B2623'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(w * 0.53, h * 0.47 + bob); ctx.lineTo(w * 0.57, h * 0.47 + bob); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(w * 0.55, h * 0.47 + bob, Math.min(w, h) * 0.014, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Smile
+        ctx.strokeStyle = '#2B2623'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.53 + bob, Math.min(w, h) * 0.036, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+
+        // Blush
+        ctx.fillStyle = 'rgba(201, 91, 61, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.41, h * 0.52 + bob, w * 0.025, h * 0.016, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.59, h * 0.52 + bob, w * 0.025, h * 0.016, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny sparkle for wink/peace
+        ctx.fillStyle = p.accent;
+        ctx.font = `${Math.round(Math.min(w, h) * 0.09)}px serif`;
+        ctx.fillText(p.kind === 'wink' ? '♥' : '✦', w * 0.72, h * 0.34 + bob);
+      }
+      ctx.restore();
+    }
+
+    function generateDemoDataUrl(idx) {
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 480;
+      drawDemoPortraitToCtx(c.getContext('2d'), 640, 480, idx, idx);
+      return c.toDataURL('image/png');
+    }
+
+    function loadDemoPosesIntoSlots(jumpToPreview = false) {
+      const count = LAYOUTS[state.layout].count;
+      state.slots = Array.from({ length: count }, (_, i) => ({
+        dataUrl: generateDemoDataUrl(i),
+        zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false
+      }));
+      showToast('Pose demo dimuat!');
+      if (state.step === 2) renderStep2Slots();
+      refreshAllPreviews();
+      if (jumpToPreview && state.step === 1) goToStep(3);
+    }
+
+    // =========================================================
+    // 4. SHARED CANVAS 2D FRAME ENGINE (ALL 10 FRAMES)
+    // =========================================================
+    function drawCoverImage(ctx, img, x, y, w, h, slot) {
+      ctx.save();
+      ctx.translate(x + w / 2 + (slot.panX || 0), y + h / 2 + (slot.panY || 0));
+      ctx.rotate(((slot.rotation || 0) * Math.PI) / 180);
+      ctx.scale((slot.flipX ? -1 : 1), 1);
+      const zoom = slot.zoom || 1;
+      const sc = Math.max(w / img.width, h / img.height) * zoom;
+      ctx.drawImage(img, (-img.width * sc) / 2, (-img.height * sc) / 2, img.width * sc, img.height * sc);
+      ctx.restore();
+    }
+
+    function renderStripToCanvas(canvas, customState = {}) {
+      const frame = FRAMES.find(f => f.id === (customState.frameId || state.frameId)) || FRAMES[0];
+      const layout = LAYOUTS[customState.layout || state.layout] || LAYOUTS['4'];
+      const slots = customState.slots || state.slots;
+      const isThumb = Boolean(customState.isThumb);
+      const showDemoIfEmpty = Boolean(customState.showDemoIfEmpty);
+      const scale = customState.scale || 1;
+
+      const presetHex = COLOR_PRESETS.find(c => c.key === state.colorPreset)?.hex;
+      const overrideBg = customState.isThumb ? null : (state.customColor || presetHex);
+      let bgHex = overrideBg || frame.bg;
+      let inkHex = frame.ink;
+      let mutedHex = frame.muted;
+      let accentHex = frame.accent;
+      if (overrideBg) {
+        const darkBg = ['#2B2623', '#C95B3D', '#6D7C68', '#26324A', '#1D1B1A', '#1B2138'].includes(overrideBg.toUpperCase());
+        inkHex = darkBg ? '#FBF8F3' : '#2B2623';
+        mutedHex = darkBg ? 'rgba(251,248,243,0.78)' : '#6B5F57';
+        accentHex = darkBg ? '#EBD9A8' : '#C95B3D';
+      }
+
+      const isGrid = layout.id === 'grid';
+      const cols = isGrid ? 2 : 1;
+      const rows = isGrid ? 2 : layout.count;
+
+      const pad = Math.round((frame.id === 'klip-film' ? 46 : 34) * scale);
+      const gap = Math.round(18 * scale);
+      const headerH = Math.round(62 * scale);
+      const footerH = Math.round((frame.id === 'kertas-polaroid' ? 116 : 92) * scale);
+      const pW = Math.round((isGrid ? 280 : 356) * scale);
+      const pH = Math.round((isGrid ? 228 : 244) * scale);
+
+      canvas.width = pad * 2 + cols * pW + (cols - 1) * gap;
+      canvas.height = headerH + rows * pH + (rows - 1) * gap + footerH;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Frame-specific decorations
+      if (frame.id === 'arsip-klasik' && !overrideBg) {
+        ctx.strokeStyle = 'rgba(43,38,35,0.22)';
+        ctx.lineWidth = 1.5 * scale;
+        ctx.strokeRect(10 * scale, 10 * scale, canvas.width - 20 * scale, canvas.height - 20 * scale);
+        ctx.strokeRect(15 * scale, 15 * scale, canvas.width - 30 * scale, canvas.height - 30 * scale);
+      } else if (frame.id === 'klip-film') {
+        ctx.fillStyle = '#F4EFE6';
+        for (let y = 24 * scale; y < canvas.height - 20 * scale; y += 34 * scale) {
+          ctx.fillRect(10 * scale, y, 16 * scale, 22 * scale);
+          ctx.fillRect(canvas.width - 26 * scale, y, 16 * scale, 22 * scale);
+        }
+      } else if (frame.id === 'langit-pagi' && !overrideBg) {
+        const grd = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grd.addColorStop(0, '#CFE4F2');
+        grd.addColorStop(1, '#FBF8F3');
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#D9A75A';
+        ctx.beginPath(); ctx.arc(canvas.width - 42 * scale, 34 * scale, 14 * scale, 0, Math.PI * 2); ctx.fill();
+      } else if (frame.id === 'malam-bintang' && !overrideBg) {
+        ctx.fillStyle = '#EBD9A8';
+        for (let s = 0; s < 26; s++) {
+          ctx.beginPath();
+          ctx.arc((s * 97) % canvas.width, (s * 173) % canvas.height, (s % 3 === 0 ? 2.4 : 1.3) * scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(canvas.width - 36 * scale, 32 * scale, 11 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bgHex;
+        ctx.beginPath(); ctx.arc(canvas.width - 30 * scale, 29 * scale, 9 * scale, 0, Math.PI * 2); ctx.fill();
+      } else if (frame.id === 'studio-polka' && !overrideBg) {
+        ctx.fillStyle = 'rgba(201,91,61,0.18)';
+        for (let y = 16 * scale; y < canvas.height; y += 34 * scale) {
+          for (let x = 16 * scale; x < canvas.width; x += 34 * scale) {
+            ctx.beginPath(); ctx.arc(x + ((y / (34 * scale)) % 2) * 16 * scale, y, 4.5 * scale, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (frame.id === 'pesta-bunga' && !overrideBg) {
+        ctx.fillStyle = 'rgba(109, 124, 104, 0.16)';
+        ctx.fillRect(0, 0, canvas.width, 16 * scale);
+        ctx.fillStyle = '#FBF8F3';
+        for (let f = 0; f < 10; f++) {
+          ctx.beginPath(); ctx.arc(24 * scale + f * 40 * scale, canvas.height - 20 * scale, 5 * scale, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (frame.id === 'jurnal-nusantara' && !overrideBg) {
+        ctx.strokeStyle = 'rgba(217,167,90,0.35)';
+        ctx.lineWidth = 1.6 * scale;
+        for (let y = 20 * scale; y < canvas.height; y += 48 * scale) {
+          for (let x = 20 * scale; x < canvas.width; x += 48 * scale) {
+            ctx.beginPath();
+            ctx.moveTo(x, y - 9 * scale); ctx.lineTo(x + 9 * scale, y);
+            ctx.lineTo(x, y + 9 * scale); ctx.lineTo(x - 9 * scale, y);
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+      } else if (frame.id === 'pastel-y2k') {
+        ctx.fillStyle = '#5B567A';
+        ctx.fillRect(0, 0, canvas.width, 24 * scale);
+        ctx.fillStyle = '#FBF8F3';
+        [14, 28, 42].forEach(cx => { ctx.beginPath(); ctx.arc(cx * scale, 12 * scale, 3.8 * scale, 0, Math.PI * 2); ctx.fill(); });
+      }
+
+      // Header
+      ctx.textAlign = 'center';
+      ctx.fillStyle = inkHex;
+      ctx.font = frame.id === 'arsip-klasik'
+        ? `italic 700 ${19 * scale}px "Fraunces", Georgia, serif`
+        : `700 ${13 * scale}px "Space Mono", monospace`;
+      ctx.fillText(frame.header, canvas.width / 2, (frame.id === 'pastel-y2k' ? 46 : 38) * scale);
+
+      if (frame.id === 'tiket-senja') {
+        ctx.strokeStyle = 'rgba(43,38,35,0.28)';
+        ctx.setLineDash([5 * scale, 4 * scale]);
+        ctx.beginPath(); ctx.moveTo(14 * scale, headerH - 8 * scale); ctx.lineTo(canvas.width - 14 * scale, headerH - 8 * scale); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Slots
+      const fCssBase = FILTERS[state.filter]?.css || 'none';
+      for (let i = 0; i < layout.count; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const x = pad + c * (pW + gap);
+        const y = headerH + r * (pH + gap);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, pW, pH);
+        ctx.clip();
+
+        const slot = slots[i];
+        if (slot && slot.dataUrl) {
+          const im = getLoadedImage(slot.dataUrl);
+          if (im && im.complete && im.naturalWidth > 0) {
+            let fStr = fCssBase === 'none' ? '' : fCssBase;
+            if (slot.brightness !== 100) fStr += ` brightness(${slot.brightness}%)`;
+            if (slot.contrast !== 100) fStr += ` contrast(${slot.contrast}%)`;
+            ctx.filter = fStr.trim() || 'none';
+            drawCoverImage(ctx, im, x, y, pW, pH, slot);
+          } else {
+            ctx.fillStyle = '#E5DDD0'; ctx.fillRect(x, y, pW, pH);
+          }
+        } else if (showDemoIfEmpty) {
+          const tmp = document.createElement('canvas');
+          tmp.width = pW; tmp.height = pH;
+          drawDemoPortraitToCtx(tmp.getContext('2d'), pW, pH, i, i);
+          ctx.drawImage(tmp, x, y);
+        } else {
+          ctx.fillStyle = frame.id === 'klip-film' ? '#2F2A28' : '#E7DFD3';
+          ctx.fillRect(x, y, pW, pH);
+          ctx.fillStyle = frame.id === 'klip-film' ? '#D9A75A' : '#8A7F76';
+          ctx.font = `700 ${26 * scale}px "Space Mono", monospace`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(i + 1), x + pW / 2, y + pH / 2);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(43,38,35,0.22)';
+        ctx.lineWidth = 1.5 * scale;
+        ctx.strokeRect(x, y, pW, pH);
+
+        if (frame.id === 'klip-film') {
+          ctx.fillStyle = '#D9A75A';
+          ctx.font = `700 ${9 * scale}px "Space Mono", monospace`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`0${i + 1}A`, x + 4 * scale, y + pH + 12 * scale);
+        }
+      }
+
+      // Film Grain
+      if (!isThumb && state.showGrain) {
+        ctx.fillStyle = 'rgba(251,248,243,0.06)';
+        for (let g = 0; g < 160; g++) ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2 * scale, 2 * scale);
+      }
+
+      // Washi Tape
+      if (!isThumb && state.showWashi) {
+        ctx.save();
+        ctx.translate(canvas.width / 2, 12 * scale);
+        ctx.rotate(-0.025);
+        ctx.fillStyle = 'rgba(235, 217, 168, 0.85)';
+        ctx.fillRect(-52 * scale, -10 * scale, 104 * scale, 18 * scale);
+        ctx.restore();
+      }
+
+      // Footer
+      const fy = canvas.height - footerH;
+      if (frame.id === 'tiket-senja') {
+        ctx.fillStyle = inkHex;
+        const bw = 110 * scale, bx = (canvas.width - bw) / 2;
+        for (let k = 0; k < 28; k++) {
+          if (k % 3 !== 0) ctx.fillRect(bx + k * (bw / 28), fy + 52 * scale, (k % 2 === 0 ? 2.4 : 1.3) * scale, 16 * scale);
+        }
+      }
+
+      ctx.fillStyle = inkHex;
+      ctx.textAlign = 'center';
+      ctx.font = frame.id === 'kertas-polaroid'
+        ? `600 ${28 * scale}px "Caveat", cursive`
+        : `italic 500 ${20 * scale}px "Fraunces", Georgia, serif`;
+      ctx.fillText(String(state.caption || 'momen kita'), canvas.width / 2, fy + 36 * scale);
+
+      const d = new Date();
+      const dateStr = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getFullYear()).slice(-2)}`;
+      const footerLine = [
+        state.showWatermark ? 'our.arcive' : '',
+        state.subtitle.trim() ? state.subtitle.trim() : (state.showDate ? dateStr : '')
+      ].filter(Boolean).join('  ·  ');
+
+      if (footerLine) {
+        ctx.fillStyle = mutedHex;
+        ctx.font = `400 ${10 * scale}px "Space Mono", monospace`;
+        ctx.fillText(footerLine, canvas.width / 2, canvas.height - 14 * scale);
+      }
+
+      // Sticker Stamp
+      if (!isThumb && state.sticker !== 'none') {
+        ctx.save();
+        ctx.translate(canvas.width - 48 * scale, canvas.height - 48 * scale);
+        ctx.rotate(-0.18);
+        ctx.fillStyle = accentHex;
+        ctx.font = `700 ${20 * scale}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        const map = { star: '✦', heart: '♥', cap26: "'26", flower: '✿' };
+        ctx.fillText(map[state.sticker] || '', 0, 6 * scale);
+        ctx.restore();
+      }
+    }
+
+    function refreshAllPreviews() {
+      const c1 = document.getElementById('preview-canvas-step1');
+      if (c1) renderStripToCanvas(c1, { isThumb: false, scale: 0.72 });
+      const c2 = document.getElementById('preview-canvas-step2');
+      if (c2) renderStripToCanvas(c2, { isThumb: false, scale: 0.78 });
+      const c3 = document.getElementById('preview-canvas-step3');
+      if (c3) renderStripToCanvas(c3, { isThumb: false, scale: 1.0 });
+      updateProgressDots();
+    }
+
+    function updateProgressDots() {
+      const count = LAYOUTS[state.layout].count;
+      const filled = state.slots.filter(Boolean).length;
+      const html = Array.from({ length: count }, (_, i) =>
+        `<span class="w-2.5 h-2.5 rounded-full border border-espresso ${state.slots[i] ? 'bg-ivory' : 'bg-espresso/30'}"></span>`
+      ).join('');
+      const d1 = document.getElementById('step1-dots');
+      const d2 = document.getElementById('step2-dots');
+      if (d1) d1.innerHTML = html;
+      if (d2) d2.innerHTML = html;
+      const bar = document.getElementById('step2-progress-bar');
+      if (bar) bar.style.width = `${Math.round((filled / count) * 100)}%`;
+    }
+
+    // =========================================================
+    // 5. HERO INTERACTIVE CAMERA
+    // =========================================================
+    let heroBusy = false;
+    function triggerHeroCamera() {
+      if (heroBusy) return;
+      heroBusy = true;
+      const sh = document.getElementById('mk2-shutter-btn');
+      const fl = document.getElementById('mk2-lens-flash');
+      const led = document.getElementById('mk2-led');
+      const lt = document.getElementById('mk2-led-text');
+      const strip = document.getElementById('mk2-output-strip');
+      const bg = document.getElementById('mk2-strip-bg');
+      const cap = document.getElementById('mk2-strip-caption');
+      const btn = document.getElementById('mk2-open-studio-btn');
+
+      const theme = HERO_STRIP_THEMES[state.heroThemeIdx % HERO_STRIP_THEMES.length];
+      state.heroThemeIdx++;
+      bg.setAttribute('fill', theme.bg);
+      cap.textContent = theme.cap;
+
+      strip.classList.remove('ejected');
+      void strip.offsetWidth;
+      sh.classList.add('shutter-pressed');
+      setTimeout(() => sh.classList.remove('shutter-pressed'), 140);
+      playShutterSFX();
+      fl.classList.remove('lens-flash-active');
+      void fl.offsetWidth;
+      fl.classList.add('lens-flash-active');
+      led.setAttribute('fill', '#E05A3C'); lt.textContent = 'CETAK';
+
+      setTimeout(() => {
+        playMotorEjectSFX();
+        strip.classList.add('ejected');
+        btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        btn.classList.add('opacity-100', 'translate-y-0');
+      }, 170);
+
+      setTimeout(() => {
+        led.setAttribute('fill', '#6D7C68'); lt.textContent = 'SIAP';
+        heroBusy = false;
+      }, 1050);
+    }
+
+    // =========================================================
+    // 6. LANDING FRAME GRID
+    // =========================================================
+    function filterLandingFrames(cat) {
+      state.landingCat = cat;
+      document.querySelectorAll('.l-cat-chip').forEach(b => {
+        const active = b.dataset.cat === cat;
+        b.className = active
+          ? 'l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-espresso text-ivory border border-espresso'
+          : 'l-cat-chip px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-bold bg-ivory text-espresso border border-espresso/40 hover:border-espresso';
+      });
+      renderLandingFrameGrid();
+    }
+
+    function renderLandingFrameGrid() {
+      const grid = document.getElementById('landing-frame-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      FRAMES.filter(f => state.landingCat === 'all' || f.cat === state.landingCat).forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'group bg-ivory border-[1.5px] border-espresso rounded-2xl p-3 text-center shadow-[3px_3px_0_#2B2623] hover:-translate-y-1 transition-all flex flex-col items-center gap-2 relative';
+        btn.onclick = () => { state.frameId = f.id; enterStudio(1); openLayoutModal(); };
+        if (f.isNew) {
+          const b = document.createElement('span');
+          b.className = 'absolute top-2 left-2 bg-terracotta text-ivory font-mono text-[8.5px] font-bold px-1.5 py-0.5 rounded-full';
+          b.textContent = 'BARU';
+          btn.appendChild(b);
+        }
+        const cvs = document.createElement('canvas');
+        cvs.className = 'max-h-[180px] w-auto max-w-full rounded-sm shadow-sm';
+        renderStripToCanvas(cvs, { frameId: f.id, layout: '3', isThumb: true, showDemoIfEmpty: true, scale: 0.34 });
+        const txt = document.createElement('div');
+        txt.innerHTML = `<div class="font-serif font-semibold text-sm text-espresso">${f.name}</div><div class="font-mono text-[9px] text-taupe mt-0.5">3 / 4 Pose • Grid 2×2</div>`;
+        btn.appendChild(cvs);
+        btn.appendChild(txt);
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // 7. STUDIO NAVIGATION & STEP 01
+    // =========================================================
+    function enterStudio(step = 1) {
+      document.getElementById('page-landing').classList.add('view-hidden');
+      document.getElementById('page-studio').classList.remove('view-hidden');
+      document.body.classList.add('studio-mode', state.theme === 'darkroom' ? 'theme-darkroom' : 'theme-paper');
+      location.hash = 'studio';
+      goToStep(step);
+    }
+
+    function exitToLanding() {
+      stopWebcam();
+      stopDemoStream();
+      document.getElementById('page-studio').classList.add('view-hidden');
+      document.getElementById('page-landing').classList.remove('view-hidden');
+      document.body.classList.remove('studio-mode', 'theme-darkroom', 'theme-paper');
+      if (location.hash === '#studio') history.replaceState(null, '', '#beranda');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleStudioTheme() {
+      state.theme = state.theme === 'darkroom' ? 'paper' : 'darkroom';
+      document.body.classList.toggle('theme-darkroom', state.theme === 'darkroom');
+      document.body.classList.toggle('theme-paper', state.theme === 'paper');
+      document.getElementById('theme-toggle-btn').textContent = state.theme === 'darkroom' ? '☀️' : '🌙';
+    }
+
+    function goToStep(step) {
+      state.step = step;
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`studio-step-${s}`).classList.toggle('view-hidden', s !== step);
+        const pill = document.getElementById(`step-pill-${s}`);
+        pill.className = s === step
+          ? 'px-3.5 py-1.5 rounded-full font-sans text-xs font-bold bg-terracotta text-ivory shadow-[2px_2px_0_#14100E]'
+          : 'px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold studio-muted hover:text-cream';
+      });
+      if (step === 1) renderStudioFrameGrid();
+      if (step === 2) renderStep2Slots();
+      if (step === 3) renderStep3Controls();
+      refreshAllPreviews();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStudioFrameGrid() {
+      const grid = document.getElementById('studio-frame-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      FRAMES.forEach(f => {
+        const active = state.frameId === f.id;
+        const card = document.createElement('button');
+        card.className = `relative studio-card rounded-2xl p-3 text-center transition-all flex flex-col items-center gap-2 ${active ? 'ring-2 ring-terracotta border-terracotta' : 'hover:border-cream/40'}`;
+        card.onclick = () => { state.frameId = f.id; renderStudioFrameGrid(); refreshAllPreviews(); openLayoutModal(); };
+        if (f.isNew) {
+          const b = document.createElement('span');
+          b.className = 'absolute top-2 left-2 bg-terracotta text-ivory font-mono text-[8.5px] font-bold px-1.5 py-0.5 rounded-full';
+          b.textContent = 'BARU';
+          card.appendChild(b);
+        }
+        const cvs = document.createElement('canvas');
+        cvs.className = 'max-h-[168px] w-auto max-w-full rounded-sm shadow-md';
+        renderStripToCanvas(cvs, { frameId: f.id, layout: '3', isThumb: true, showDemoIfEmpty: true, scale: 0.34 });
+        const meta = document.createElement('div');
+        meta.innerHTML = `<div class="font-serif font-semibold text-sm leading-tight">${f.name}</div><div class="font-mono text-[9px] studio-muted mt-0.5">3 atau 4 pose • Grid 2×2</div>`;
+        card.appendChild(cvs);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 8. LAYOUT MODAL
+    // =========================================================
+    function openLayoutModal() {
+      const f = FRAMES.find(x => x.id === state.frameId) || FRAMES[0];
+      document.getElementById('modal-layout-eyebrow').textContent = f.name.toUpperCase();
+      const wrap = document.getElementById('modal-layout-options');
+      wrap.innerHTML = '';
+      Object.values(LAYOUTS).forEach(lay => {
+        const active = state.layout === lay.id;
+        const btn = document.createElement('button');
+        btn.className = `rounded-2xl p-3.5 border-2 transition-all flex flex-col items-center gap-2.5 ${active ? 'bg-terracotta/15 border-terracotta' : 'bg-cream border-espresso/25 hover:border-terracotta'}`;
+        btn.onclick = () => { setLayout(lay.id); closeLayoutModal(); goToStep(2); };
+        const cvs = document.createElement('canvas');
+        cvs.className = 'max-h-[175px] w-auto max-w-full rounded-sm shadow-sm';
+        renderStripToCanvas(cvs, { frameId: state.frameId, layout: lay.id, isThumb: true, showDemoIfEmpty: true, scale: 0.32 });
+        const lbl = document.createElement('span');
+        lbl.className = 'font-serif font-bold text-base text-espresso';
+        lbl.textContent = lay.name;
+        btn.appendChild(cvs);
+        btn.appendChild(lbl);
+        wrap.appendChild(btn);
+      });
+      document.getElementById('modal-layout').classList.remove('view-hidden');
+    }
+    function closeLayoutModal() { document.getElementById('modal-layout').classList.add('view-hidden'); }
+
+    function setLayout(id) {
+      state.layout = id;
+      const count = LAYOUTS[id].count;
+      state.slots = Array.from({ length: count }, (_, i) => state.slots[i] || null);
+      if (state.activeSlot >= count) state.activeSlot = count - 1;
+      renderStep2Slots();
+      renderStep3Controls();
+      refreshAllPreviews();
+    }
+
+    // =========================================================
+    // 9. STEP 02: CAMERA, DEMO STREAM & CAPTURE
+    // =========================================================
+    async function startWebcam() {
+      stopDemoStream();
+      const err = document.getElementById('camera-error-msg');
+      err.classList.add('hidden');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        err.textContent = 'Browser tidak mendukung kamera. Gunakan Mode Pose Demo atau Unggah Foto.';
+        err.classList.remove('hidden');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        state.stream = stream;
+        const v = document.getElementById('webcam-video');
+        v.srcObject = stream;
+        v.classList.remove('hidden');
+        document.getElementById('camera-idle-prompt').classList.add('hidden');
+        showToast('Kamera aktif.');
+      } catch {
+        err.textContent = 'Izin kamera ditolak. Silakan gunakan Mode Pose Demo atau Unggah Foto.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function stopWebcam() {
+      if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+        state.stream = null;
+      }
+      document.getElementById('webcam-video').classList.add('hidden');
+    }
+
+    function flipCamera() {
+      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+      if (state.stream) { stopWebcam(); startWebcam(); }
+      else showToast(`Kamera: ${state.facingMode === 'user' ? 'Depan' : 'Belakang'}`);
+    }
+
+    function toggleMirror() {
+      state.mirror = !state.mirror;
+      document.getElementById('webcam-video').classList.toggle('video-mirror', state.mirror);
+      document.getElementById('mirror-btn').textContent = state.mirror ? '⇄ Cermin' : '⇄ Normal';
+    }
+
+    function cycleTimer() {
+      const seq = [3, 5, 1, 0];
+      state.timerSec = seq[(seq.indexOf(state.timerSec) + 1) % seq.length];
+      document.getElementById('timer-cycle-btn').textContent = `⏱ ${state.timerSec}d`;
+    }
+
+    let demoClock = 0;
+    function startDemoStream() {
+      stopWebcam();
+      state.demoStream = true;
+      const c = document.getElementById('demo-stream-canvas');
+      c.classList.remove('hidden');
+      document.getElementById('camera-idle-prompt').classList.add('hidden');
+      function tick() {
+        if (!state.demoStream) return;
+        demoClock += 0.03;
+        drawDemoPortraitToCtx(c.getContext('2d'), c.width, c.height, state.activeSlot, demoClock);
+        state.demoRAF = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function stopDemoStream() {
+      state.demoStream = false;
+      if (state.demoRAF) cancelAnimationFrame(state.demoRAF);
+      document.getElementById('demo-stream-canvas').classList.add('hidden');
+    }
+
+    function captureRawDataUrl() {
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 480;
+      const ctx = c.getContext('2d');
+      if (state.stream) {
+        const v = document.getElementById('webcam-video');
+        ctx.save();
+        if (state.mirror) { ctx.translate(640, 0); ctx.scale(-1, 1); }
+        const vw = v.videoWidth || 640, vh = v.videoHeight || 480;
+        const sc = Math.max(640 / vw, 480 / vh);
+        ctx.drawImage(v, (640 - vw * sc) / 2, (480 - vh * sc) / 2, vw * sc, vh * sc);
+        ctx.restore();
+      } else {
+        drawDemoPortraitToCtx(ctx, 640, 480, state.activeSlot, demoClock);
+      }
+      return c.toDataURL('image/png');
+    }
+
+    function triggerFlash() {
+      playShutterSFX();
+      const f = document.getElementById('studio-flash');
+      f.classList.remove('flash-active');
+      void f.offsetWidth;
+      f.classList.add('flash-active');
+    }
+
+    async function runCountdown(sec) {
+      if (sec <= 0) return;
+      const ov = document.getElementById('countdown-overlay');
+      const num = document.getElementById('countdown-number');
+      ov.classList.remove('hidden');
+      for (let i = sec; i >= 1; i--) {
+        num.textContent = i;
+        playBeepSFX(false);
+        await new Promise(r => setTimeout(r, 750));
+      }
+      playBeepSFX(true);
+      ov.classList.add('hidden');
+    }
+
+    async function captureSingleSlot() {
+      if (state.isCapturing) return;
+      state.isCapturing = true;
+      if (!state.stream && !state.demoStream) startDemoStream();
+      await runCountdown(state.timerSec);
+      triggerFlash();
+      state.slots[state.activeSlot] = { dataUrl: captureRawDataUrl(), zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+      const nextEmpty = state.slots.findIndex(s => !s);
+      if (nextEmpty !== -1) state.activeSlot = nextEmpty;
+      renderStep2Slots();
+      refreshAllPreviews();
+      showToast('Foto tersimpan!');
+      state.isCapturing = false;
+    }
+
+    async function captureAllSlots() {
+      if (state.isCapturing) return;
+      state.isCapturing = true;
+      if (!state.stream && !state.demoStream) startDemoStream();
+      for (let i = 0; i < state.slots.length; i++) {
+        if (!state.slots[i]) {
+          state.activeSlot = i;
+          renderStep2Slots();
+          await runCountdown(state.timerSec);
+          triggerFlash();
+          state.slots[i] = { dataUrl: captureRawDataUrl(), zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          renderStep2Slots();
+          refreshAllPreviews();
+          await new Promise(r => setTimeout(r, 300));
+        }
+      }
+      state.isCapturing = false;
+      showToast('Semua pose selesai!');
+    }
+
+    function handleMultiUpload(e) {
+      Array.from(e.target.files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const emptyIdx = state.slots.findIndex(s => !s);
+          const idx = emptyIdx !== -1 ? emptyIdx : state.activeSlot;
+          state.slots[idx] = { dataUrl: ev.target.result, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          renderStep2Slots();
+          refreshAllPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+      showToast('Foto ditambahkan!');
+    }
+
+    function renderStep2Slots() {
+      const grid = document.getElementById('step2-slots-grid');
+      if (!grid) return;
+      const count = LAYOUTS[state.layout].count;
+      grid.className = `grid gap-2.5 ${count === 3 ? 'grid-cols-3' : 'grid-cols-4'}`;
+      grid.innerHTML = '';
+      state.slots.forEach((s, i) => {
+        const active = state.activeSlot === i;
+        const btn = document.createElement('button');
+        btn.className = `relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all flex items-center justify-center ${active ? 'border-espresso ring-2 ring-ivory bg-[#F5DFCE]' : 'border-espresso/45 bg-ivory/90 hover:border-espresso'}`;
+        btn.onclick = () => { state.activeSlot = i; renderStep2Slots(); syncEditAccordion(); };
+        btn.innerHTML = s && s.dataUrl
+          ? `<img src="${s.dataUrl}" class="w-full h-full object-cover" /><span class="absolute top-1 left-1 bg-espresso text-ivory font-mono text-[9px] font-bold px-1.5 rounded">${i + 1}</span>`
+          : `<span class="text-espresso/60 text-lg font-bold">+</span><span class="absolute top-1 left-1 bg-espresso/20 text-espresso font-mono text-[9px] font-bold px-1.5 rounded">${i + 1}</span>`;
+        grid.appendChild(btn);
+      });
+      document.getElementById('slot-count-label').textContent = `${state.slots.filter(Boolean).length}/${count}`;
+      document.getElementById('pose-progress-pill').textContent = `Pose ${state.activeSlot + 1} dari ${count}`;
+      syncEditAccordion();
+    }
+
+    function toggleEditAccordion() {
+      state.editOpen = !state.editOpen;
+      document.getElementById('edit-accordion-body').classList.toggle('hidden', !state.editOpen);
+      document.getElementById('accordion-arrow').textContent = state.editOpen ? '▾' : '▸';
+      syncEditAccordion();
+    }
+
+    function syncEditAccordion() {
+      document.getElementById('accordion-slot-label').textContent = `Slot ${state.activeSlot + 1}`;
+      const s = state.slots[state.activeSlot];
+      document.getElementById('edit-empty-hint').classList.toggle('hidden', Boolean(s));
+      document.getElementById('edit-controls-wrap').classList.toggle('hidden', !s);
+      if (s) {
+        document.getElementById('slot-zoom-range').value = s.zoom || 1;
+        document.getElementById('slot-panx-range').value = s.panX || 0;
+        document.getElementById('slot-pany-range').value = s.panY || 0;
+        document.getElementById('slot-bright-range').value = s.brightness ?? 100;
+        document.getElementById('slot-contrast-range').value = s.contrast ?? 100;
+      }
+    }
+
+    function updateSlotProp(prop, val) {
+      const s = state.slots[state.activeSlot];
+      if (!s) return;
+      s[prop] = val;
+      refreshAllPreviews();
+    }
+    function rotateActiveSlot() {
+      const s = state.slots[state.activeSlot];
+      if (!s) return;
+      s.rotation = ((s.rotation || 0) + 90) % 360;
+      refreshAllPreviews();
+    }
+    function flipActiveSlot() {
+      const s = state.slots[state.activeSlot];
+      if (!s) return;
+      s.flipX = !s.flipX;
+      refreshAllPreviews();
+    }
+    function clearActiveSlot() {
+      state.slots[state.activeSlot] = null;
+      renderStep2Slots();
+      refreshAllPreviews();
+    }
+
+    function proceedToStep3() {
+      if (state.slots.filter(Boolean).length === 0) loadDemoPosesIntoSlots();
+      goToStep(3);
+    }
+
+    // =========================================================
+    // 10. STEP 03: CUSTOMIZATION & EXPORTS
+    // =========================================================
+    function renderStep3Controls() {
+      const fp = document.getElementById('step3-filter-pills');
+      fp.innerHTML = '';
+      Object.entries(FILTERS).forEach(([k, v]) => {
+        const active = state.filter === k;
+        const b = document.createElement('button');
+        b.className = active
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-terracotta text-ivory'
+          : 'px-3 py-1.5 rounded-full text-xs bg-darkroom/40 border border-cream/15 hover:border-cream/40';
+        b.textContent = v.name;
+        b.onclick = () => { state.filter = k; renderStep3Controls(); refreshAllPreviews(); };
+        fp.appendChild(b);
+      });
+
+      const sw = document.getElementById('step3-color-swatches');
+      sw.innerHTML = '';
+      COLOR_PRESETS.forEach(p => {
+        const active = state.colorPreset === p.key && !state.customColor;
+        const b = document.createElement('button');
+        b.title = p.name;
+        b.style.background = p.hex || 'conic-gradient(#C95B3D, #EBD9A8, #6D7C68, #26324A, #C95B3D)';
+        b.className = `w-8 h-8 rounded-full border-2 transition-transform ${active ? 'scale-110 border-ivory ring-2 ring-terracotta' : 'border-cream/35'}`;
+        b.onclick = () => { state.colorPreset = p.key; state.customColor = null; renderStep3Controls(); refreshAllPreviews(); };
+        sw.appendChild(b);
+      });
+      const picker = document.createElement('input');
+      picker.type = 'color';
+      picker.value = state.customColor || '#FBF8F3';
+      picker.title = 'Pilih Warna Bebas';
+      picker.className = 'w-8 h-8 rounded-full border border-cream/40 cursor-pointer bg-transparent';
+      picker.oninput = e => { state.customColor = e.target.value; refreshAllPreviews(); };
+      sw.appendChild(picker);
+
+      document.querySelectorAll('.s3-layout-btn').forEach(btn => {
+        const active = btn.dataset.l === state.layout;
+        btn.className = active
+          ? 's3-layout-btn rounded-xl py-2 text-xs font-bold bg-terracotta text-ivory border border-espresso'
+          : 's3-layout-btn rounded-xl py-2 text-xs font-semibold bg-darkroom/40 border border-cream/15';
+      });
+
+      const st = document.getElementById('step3-sticker-pills');
+      st.innerHTML = '';
+      STICKERS.forEach(s => {
+        const active = state.sticker === s.id;
+        const b = document.createElement('button');
+        b.className = active
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-terracotta text-ivory'
+          : 'px-3 py-1 rounded-full text-xs bg-darkroom/40 border border-cream/15';
+        b.textContent = s.label;
+        b.onclick = () => { state.sticker = s.id; renderStep3Controls(); refreshAllPreviews(); };
+        st.appendChild(b);
+      });
+
+      document.getElementById('input-caption').value = state.caption;
+      document.getElementById('input-subtitle').value = state.subtitle;
+    }
+
+    function downloadStripPNG(isDouble = false) {
+      const single = document.createElement('canvas');
+      renderStripToCanvas(single, { isThumb: false, scale: 2.4 });
+      let out = single;
+      if (isDouble) {
+        out = document.createElement('canvas');
+        out.width = single.width * 2 + 48;
+        out.height = single.height + 40;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#FBF8F3';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(single, 12, 20);
+        ctx.drawImage(single, single.width + 36, 20);
+        ctx.strokeStyle = 'rgba(43,38,35,0.28)';
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(out.width / 2, 10); ctx.lineTo(out.width / 2, out.height - 10); ctx.stroke();
+      }
+      const a = document.createElement('a');
+      a.download = isDouble
+        ? `our-arcive-sheet-2x-${state.frameId}.png`
+        : `our-arcive-strip-${state.frameId}.png`;
+      a.href = out.toDataURL('image/png');
+      a.click();
+      showToast('Berhasil diunduh!');
+    }
+
+    function startNewSession() {
+      state.slots = Array.from({ length: LAYOUTS[state.layout].count }, () => null);
+      state.activeSlot = 0;
+      goToStep(1);
+    }
+
+    // =========================================================
+    // 11. FULLSCREEN & SLIDESHOW MODALS
+    // =========================================================
+    function openFullscreenPreview() {
+      renderStripToCanvas(document.getElementById('fullscreen-canvas'), { isThumb: false, scale: 1.5 });
+      document.getElementById('modal-fullscreen').classList.remove('view-hidden');
+    }
+    function closeFullscreenPreview() { document.getElementById('modal-fullscreen').classList.add('view-hidden'); }
+
+    let slideInterval = null;
+    function openSlideshowModal() {
+      const filled = state.slots.filter(Boolean);
+      if (!filled.length) { showToast('Belum ada foto untuk slideshow.'); return; }
+      const c = document.getElementById('slideshow-canvas');
+      const ctx = c.getContext('2d');
+      let idx = 0;
+      const drawSlide = () => {
+        const s = filled[idx % filled.length];
+        const im = getLoadedImage(s.dataUrl);
+        if (im && im.complete) {
+          ctx.save();
+          ctx.filter = FILTERS[state.filter]?.css || 'none';
+          drawCoverImage(ctx, im, 0, 0, c.width, c.height, s);
+          ctx.restore();
+        }
+        idx++;
+      };
+      drawSlide();
+      clearInterval(slideInterval);
+      slideInterval = setInterval(drawSlide, 700);
+      document.getElementById('slideshow-status').textContent = '';
+      document.getElementById('modal-slideshow').classList.remove('view-hidden');
+    }
+    function closeSlideshowModal() {
+      clearInterval(slideInterval);
+      document.getElementById('modal-slideshow').classList.add('view-hidden');
+    }
+    function recordSlideshowWebM() {
+      const status = document.getElementById('slideshow-status');
+      if (typeof MediaRecorder === 'undefined') {
+        status.textContent = 'Browser ini belum mendukung rekaman WebM.';
+        return;
+      }
+      const c = document.getElementById('slideshow-canvas');
+      const stream = c.captureStream(15);
+      const mr = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      const chunks = [];
+      mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      mr.onstop = () => {
+        const a = document.createElement('a');
+        a.download = 'our-arcive-slideshow.webm';
+        a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+        a.click();
+        status.textContent = 'our-arcive-slideshow.webm berhasil diunduh!';
+      };
+      status.textContent = 'Merekam 3 detik...';
+      mr.start();
+      setTimeout(() => mr.stop(), 3000);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeFullscreenPreview();
+        closeLayoutModal();
+        closeSlideshowModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLandingFrameGrid();
+      if (location.hash === '#studio') enterStudio(1);
+    });
+  </script>
+</body>
+</html>
