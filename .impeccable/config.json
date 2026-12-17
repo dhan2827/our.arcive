@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T21:28:02.273Z",
+        "reason": "Agent: Tailwind heading classes and src/style.css define a clear size hierarchy; rendered 1440x900 and 390x844 screenshots confirm it"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T21:28:04.010Z",
+        "reason": "Agent: nested surfaces are the intentional printer unit and print window in the established our.arcive Studio design"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-17T21:28:06.019Z",
+        "reason": "Project AGENTS.md: Plus Jakarta Sans is the pinned body typeface and may not change without request"
+      }
+    ]
+  }
+}

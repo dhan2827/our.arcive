@@ -1,0 +1,2151 @@
+[
+  {
+    "id": "newspaper-chronicle",
+    "code": "01",
+    "name": "Newspaper Chronicle",
+    "category": "editorial",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#2B2623",
+    "description": "Koran arsip klasik hangat dengan kolom berita mini, stempel berita, dan maskot kopi lucu.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/01-newspaper-chronicle-4pose.png",
+    "slots": [
+      {
+        "x": 73,
+        "y": 225,
+        "w": 444,
+        "h": 330,
+        "radius": 18
+      },
+      {
+        "x": 73,
+        "y": 611,
+        "w": 444,
+        "h": 327,
+        "radius": 18
+      },
+      {
+        "x": 73,
+        "y": 994,
+        "w": 444,
+        "h": 330,
+        "radius": 18
+      },
+      {
+        "x": 73,
+        "y": 1379,
+        "w": 444,
+        "h": 330,
+        "radius": 18
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Kabar Bahagia",
+        "x": 114,
+        "y": 48,
+        "width": 368,
+        "height": 56,
+        "fontSize": 54,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Edisi senyum lebar",
+        "x": 116,
+        "y": 108,
+        "width": 364,
+        "height": 46,
+        "fontSize": 38,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "retro-boarding-pass",
+    "code": "02",
+    "name": "Retro Boarding Pass",
+    "category": "travel",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#C95B3D",
+    "description": "Tiket pesawat vintage terracotta dengan barcode, pesawat kartun, koper lucu, dan gerigi tiket.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/02-retro-boarding-pass-3pose.png",
+    "slots": [
+      {
+        "x": 61,
+        "y": 414,
+        "w": 464,
+        "h": 379,
+        "radius": 29
+      },
+      {
+        "x": 64,
+        "y": 817,
+        "w": 467,
+        "h": 356,
+        "radius": 29
+      },
+      {
+        "x": 64,
+        "y": 1202,
+        "w": 461,
+        "h": 362,
+        "radius": 29
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Libur Dulu",
+        "x": 70,
+        "y": 216,
+        "width": 332,
+        "height": 54,
+        "fontSize": 48,
+        "color": "#2D241B",
+        "font": "bold",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Bagasi penuh tawa",
+        "x": 134,
+        "y": 292,
+        "width": 348,
+        "height": 44,
+        "fontSize": 36,
+        "color": "#2D241B",
+        "font": "bold",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "cute-mascot-doodles",
+    "code": "03",
+    "name": "Cute Mascot Doodles",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#6D7C68",
+    "description": "Bingkai sage pastel dengan maskot kamera, roll film tersenyum, bunga daisy, dan stiker Keep The Strip.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/03-cute-mascot-doodles-4pose.png",
+    "slots": [
+      {
+        "x": 77,
+        "y": 117,
+        "w": 438,
+        "h": 342,
+        "radius": 35
+      },
+      {
+        "x": 77,
+        "y": 520,
+        "w": 438,
+        "h": 342,
+        "radius": 35
+      },
+      {
+        "x": 77,
+        "y": 923,
+        "w": 438,
+        "h": 345,
+        "radius": 35
+      },
+      {
+        "x": 77,
+        "y": 1330,
+        "w": 438,
+        "h": 342,
+        "radius": 35
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Cekrek & Cengar",
+        "x": 170,
+        "y": 1686,
+        "width": 248,
+        "height": 44,
+        "fontSize": 40,
+        "color": "#42573B",
+        "font": "bold",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Kamera ikut senyum",
+        "x": 166,
+        "y": 1730,
+        "width": 256,
+        "height": 36,
+        "fontSize": 26,
+        "color": "#2D241B",
+        "font": "sans",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "botanical-scrapbook",
+    "code": "04",
+    "name": "Botanical Scrapbook",
+    "category": "editorial",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#8D7B5E",
+    "description": "Scrapbook kraft-ivory dengan daun pakis, prangko botani, bunga chamomile, matahari & jamur tersenyum.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/04-botanical-scrapbook-4pose.png",
+    "slots": [
+      {
+        "x": 74,
+        "y": 96,
+        "w": 444,
+        "h": 351,
+        "radius": 23
+      },
+      {
+        "x": 74,
+        "y": 503,
+        "w": 444,
+        "h": 342,
+        "radius": 23
+      },
+      {
+        "x": 74,
+        "y": 923,
+        "w": 444,
+        "h": 348,
+        "radius": 23
+      },
+      {
+        "x": 74,
+        "y": 1327,
+        "w": 444,
+        "h": 351,
+        "radius": 23
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Tumbuh Bareng",
+        "x": 80,
+        "y": 858,
+        "width": 438,
+        "height": 40,
+        "fontSize": 42,
+        "color": "#2D241B",
+        "font": "italic",
+        "align": "center",
+        "angle": -4
+      },
+      "subtitle": {
+        "default": "Pelan-pelan aja",
+        "x": 384,
+        "y": 1300,
+        "width": 150,
+        "height": 58,
+        "fontSize": 24,
+        "color": "#2D241B",
+        "font": "bold",
+        "align": "center",
+        "angle": 6
+      }
+    }
+  },
+  {
+    "id": "vintage-film-archive",
+    "code": "05",
+    "name": "Vintage Film Archive",
+    "category": "analog",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#4A3427",
+    "description": "Strip film 35mm cokelat tua dengan lubang sprocket, stempel Approved, dan maskot kamera retro.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/05-vintage-film-archive-3pose.png",
+    "slots": [
+      {
+        "x": 113,
+        "y": 44,
+        "w": 371,
+        "h": 502,
+        "radius": 18
+      },
+      {
+        "x": 113,
+        "y": 589,
+        "w": 371,
+        "h": 505,
+        "radius": 18
+      },
+      {
+        "x": 113,
+        "y": 1138,
+        "w": 371,
+        "h": 508,
+        "radius": 18
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Putar Ulang",
+        "x": 544,
+        "y": 764,
+        "width": 34,
+        "height": 158,
+        "fontSize": 32,
+        "color": "#F7E9CE",
+        "font": "bold",
+        "align": "center",
+        "angle": -90
+      },
+      "subtitle": {
+        "default": "Rol penuh tawa",
+        "x": 546,
+        "y": 200,
+        "width": 32,
+        "height": 146,
+        "fontSize": 24,
+        "color": "#F7E9CE",
+        "font": "sans",
+        "align": "center",
+        "angle": -90
+      }
+    }
+  },
+  {
+    "id": "y2k-lucky-stars",
+    "code": "06",
+    "name": "Y2K Lucky Stars",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "extracted-illustrated-preview",
+    "isNew": true,
+    "accent": "#6E8EA8",
+    "description": "Pola checkered terracotta-cream dengan awan tersenyum, bulan sabit, bintang Y2K, dan banner Lucky Day.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/06-y2k-lucky-stars-4pose.png",
+    "slots": [
+      {
+        "x": 76,
+        "y": 117,
+        "w": 438,
+        "h": 345,
+        "radius": 29
+      },
+      {
+        "x": 76,
+        "y": 520,
+        "w": 438,
+        "h": 345,
+        "radius": 29
+      },
+      {
+        "x": 76,
+        "y": 923,
+        "w": 438,
+        "h": 345,
+        "radius": 29
+      },
+      {
+        "x": 76,
+        "y": 1327,
+        "w": 438,
+        "h": 345,
+        "radius": 29
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Lagi Hoki",
+        "x": 90,
+        "y": 1280,
+        "width": 290,
+        "height": 34,
+        "fontSize": 34,
+        "color": "#2D241B",
+        "font": "bold",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Tiga detik menuju senyum",
+        "x": 62,
+        "y": 1686,
+        "width": 464,
+        "height": 32,
+        "fontSize": 24,
+        "color": "#2D241B",
+        "font": "italic",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "daily-press-koran",
+    "code": "07",
+    "name": "The Daily Press",
+    "category": "editorial",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#2B2623",
+    "description": "Koran retro arsip klasik dengan kolom berita mini, nomor halaman, cap merah, dan maskot kucing baca koran.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/07-daily-press-koran-4pose.png",
+    "slots": [
+      {
+        "x": 54,
+        "y": 240,
+        "w": 492,
+        "h": 320,
+        "radius": 10
+      },
+      {
+        "x": 54,
+        "y": 592,
+        "w": 492,
+        "h": 320,
+        "radius": 10
+      },
+      {
+        "x": 54,
+        "y": 944,
+        "w": 492,
+        "h": 320,
+        "radius": 10
+      },
+      {
+        "x": 54,
+        "y": 1296,
+        "w": 492,
+        "h": 320,
+        "radius": 10
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Berita Baik Hari Ini",
+        "x": 68,
+        "y": 148,
+        "width": 464,
+        "height": 44,
+        "fontSize": 36,
+        "color": "#2D241B",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Edisi khusus untuk kita",
+        "x": 96,
+        "y": 200,
+        "width": 408,
+        "height": 26,
+        "fontSize": 24,
+        "color": "#2D241B",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "midnight-broadsheet",
+    "code": "08",
+    "name": "Midnight Broadsheet",
+    "category": "editorial",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#1E1B18",
+    "description": "Koran edisi malam charcoal & kertas krem dengan angka Romawi emas dan barcode edisi.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/08-midnight-broadsheet-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Setelah Tengah Malam",
+        "x": 50,
+        "y": 1664,
+        "width": 316,
+        "height": 44,
+        "fontSize": 40,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Simpan sebelum pagi",
+        "x": 50,
+        "y": 1708,
+        "width": 302,
+        "height": 44,
+        "fontSize": 24,
+        "color": "#2D241B",
+        "font": "italic",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "magz-issue-cover",
+    "code": "09",
+    "name": "Magz Issue 07",
+    "category": "editorial",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#88391D",
+    "description": "Gaya cover majalah indie cream & burnt sienna terinspirasi arsip editorial, lengkap dengan badge dan barcode.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/09-magz-issue-cover-3pose.png",
+    "slots": [
+      {
+        "x": 54,
+        "y": 196,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 1124,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Edisi Kita",
+        "x": 56,
+        "y": 50,
+        "width": 488,
+        "height": 92,
+        "fontSize": 88,
+        "color": "#79311D",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Dicetak buat dikenang",
+        "x": 54,
+        "y": 1670,
+        "width": 318,
+        "height": 26,
+        "fontSize": 24,
+        "color": "#2D241B",
+        "font": "mono",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "minimal-gallery-cream",
+    "code": "10",
+    "name": "Minimal Gallery Cream",
+    "category": "editorial",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6D7C68",
+    "description": "Ivory arsip bersih khas our.arcive dengan double hairline tipis dan washi tape sage-terracotta semi-transparan.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/10-minimal-gallery-cream-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Ruang Hening",
+        "x": 96,
+        "y": 50,
+        "width": 408,
+        "height": 58,
+        "fontSize": 58,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Bahagia yang pelan",
+        "x": 192,
+        "y": 106,
+        "width": 216,
+        "height": 32,
+        "fontSize": 24,
+        "color": "#5E6D59",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "espresso-museum",
+    "code": "11",
+    "name": "Espresso Museum",
+    "category": "editorial",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#D9A75A",
+    "description": "Darkroom espresso-obsidian dengan aksen kuningan antik dan tanda siku pameran yang elegan.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/11-espresso-museum-3pose.png",
+    "slots": [
+      {
+        "x": 54,
+        "y": 196,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 1124,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Cahaya Sore",
+        "x": 96,
+        "y": 92,
+        "width": 408,
+        "height": 58,
+        "fontSize": 56,
+        "color": "#F7E9CE",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Kecil, tapi terasa hangat",
+        "x": 118,
+        "y": 1666,
+        "width": 364,
+        "height": 32,
+        "fontSize": 24,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "velvet-stripes-red",
+    "code": "12",
+    "name": "Velvet Stripes Red",
+    "category": "retro-red",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#9E2124",
+    "description": "Terinspirasi palet merah velvet klasik dengan garis vertikal burgundy, lampu marquee krem, dan badge retro.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/12-velvet-stripes-red-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Malu-Malu Mau",
+        "x": 130,
+        "y": 78,
+        "width": 340,
+        "height": 46,
+        "fontSize": 46,
+        "color": "#8F2025",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Boleh minta satu lagi?",
+        "x": 120,
+        "y": 1710,
+        "width": 360,
+        "height": 32,
+        "fontSize": 22,
+        "color": "#8F2025",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "cherry-diner-retro",
+    "code": "13",
+    "name": "Cherry Diner Retro",
+    "category": "retro-red",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#B02527",
+    "description": "Gaya diner 1950-an cream & cherry red dengan pola checkerboard, kartun ceri kembar, dan milkshake.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/13-cherry-diner-retro-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Kafe Cengar",
+        "x": 140,
+        "y": 86,
+        "width": 320,
+        "height": 60,
+        "fontSize": 56,
+        "color": "#8F2025",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Manis tanpa gula",
+        "x": 178,
+        "y": 1660,
+        "width": 244,
+        "height": 44,
+        "fontSize": 28,
+        "color": "#FCF7EC",
+        "font": "italic",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "cinema-admit-one",
+    "code": "14",
+    "name": "Cinema Admit One",
+    "category": "retro-red",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#7C2023",
+    "description": "Tiket bioskop merah velvet dengan sobekan samping bulat, garis perforasi putus-putus, popcorn kartun, dan barcode.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/14-cinema-admit-one-3pose.png",
+    "slots": [
+      {
+        "x": 56,
+        "y": 298,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 728,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 1158,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Bintang Utama",
+        "x": 68,
+        "y": 1636,
+        "width": 220,
+        "height": 38,
+        "fontSize": 34,
+        "color": "#8F2025",
+        "font": "headline",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Satu tiket buat kenangan",
+        "x": 68,
+        "y": 1702,
+        "width": 240,
+        "height": 32,
+        "fontSize": 22,
+        "color": "#2D241B",
+        "font": "mono",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "holiday-forest-crimson",
+    "code": "15",
+    "name": "Cozy Crimson Pine",
+    "category": "retro-red",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#133826",
+    "description": "Perpaduan crimson hangat, hijau pinus, dan emas antik yang cozy untuk foto akhir tahun & momen spesial.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/15-holiday-forest-crimson-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Peluk Hangat",
+        "x": 160,
+        "y": 82,
+        "width": 280,
+        "height": 46,
+        "fontSize": 44,
+        "color": "#F7E9CE",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Bawa pulang hangatnya",
+        "x": 140,
+        "y": 1704,
+        "width": 320,
+        "height": 26,
+        "fontSize": 22,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "love-letter-burgundy",
+    "code": "16",
+    "name": "Love Letter Airmail",
+    "category": "retro-red",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#791D20",
+    "description": "Kertas surat par-avion krem-burgundy dengan border diagonal merah-biru, segel lilin O.A., dan kaligrafi hangat.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/16-love-letter-burgundy-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Untuk Kamu,",
+        "x": 120,
+        "y": 94,
+        "width": 358,
+        "height": 64,
+        "fontSize": 60,
+        "color": "#8F2025",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Dari hari yang baik",
+        "x": 62,
+        "y": 1706,
+        "width": 360,
+        "height": 34,
+        "fontSize": 24,
+        "color": "#8F2025",
+        "font": "mono",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "classic-35mm-noir",
+    "code": "17",
+    "name": "Classic 35mm Noir",
+    "category": "analog",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#DF9C44",
+    "description": "Roll film 35mm hitam autentik dengan lubang sprocket transparan asli dan kode tepi amber 24A–27A.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/17-classic-35mm-noir-4pose.png",
+    "slots": [
+      {
+        "x": 92,
+        "y": 148,
+        "w": 416,
+        "h": 336,
+        "radius": 10
+      },
+      {
+        "x": 92,
+        "y": 520,
+        "w": 416,
+        "h": 336,
+        "radius": 10
+      },
+      {
+        "x": 92,
+        "y": 892,
+        "w": 416,
+        "h": 336,
+        "radius": 10
+      },
+      {
+        "x": 92,
+        "y": 1264,
+        "w": 416,
+        "h": 336,
+        "radius": 10
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Satu Rol Lagi",
+        "x": 122,
+        "y": 44,
+        "width": 356,
+        "height": 42,
+        "fontSize": 40,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Tawa terekam di ISO 400",
+        "x": 130,
+        "y": 1704,
+        "width": 340,
+        "height": 32,
+        "fontSize": 22,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "gold-contact-sheet",
+    "code": "18",
+    "name": "Gold Contact Sheet",
+    "category": "analog",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#D9A75A",
+    "description": "Lembar kontak darkroom walnut & emas dengan catatan eksposur f/2.8 dan cap Print This.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/18-gold-contact-sheet-3pose.png",
+    "slots": [
+      {
+        "x": 54,
+        "y": 196,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 1124,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Simpan Negatifnya",
+        "x": 50,
+        "y": 90,
+        "width": 446,
+        "height": 50,
+        "fontSize": 50,
+        "color": "#F7E9CE",
+        "font": "italic",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Cuci nanti, ketawa dulu",
+        "x": 286,
+        "y": 1668,
+        "width": 264,
+        "height": 34,
+        "fontSize": 22,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "right"
+      }
+    }
+  },
+  {
+    "id": "side-a-mixtape",
+    "code": "19",
+    "name": "Side A Mixtape",
+    "category": "analog",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#C95B3D",
+    "description": "Nuansa kaset pita retro dengan ilustrasi cassette reel lengkap, tombol REC, dan palet darkroom hangat.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/19-side-a-mixtape-4pose.png",
+    "slots": [
+      {
+        "x": 56,
+        "y": 112,
+        "w": 488,
+        "h": 330,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 480,
+        "w": 488,
+        "h": 330,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 848,
+        "w": 488,
+        "h": 330,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 1216,
+        "w": 488,
+        "h": 330,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Lagu Kita",
+        "x": 184,
+        "y": 52,
+        "width": 230,
+        "height": 38,
+        "fontSize": 38,
+        "color": "#F7E9CE",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Putar lagi",
+        "x": 414,
+        "y": 1720,
+        "width": 84,
+        "height": 30,
+        "fontSize": 18,
+        "color": "#2D241B",
+        "font": "bold",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "walnut-polaroid",
+    "code": "20",
+    "name": "Walnut Polaroid",
+    "category": "analog",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#503730",
+    "description": "Bingkai cokelat kayu hangat dengan tiga lembar Polaroid tebal, selotip kertas, dan tulisan tangan kaligrafi.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/20-walnut-polaroid-3pose.png",
+    "slots": [
+      {
+        "x": 66,
+        "y": 116,
+        "w": 468,
+        "h": 388,
+        "radius": 4
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "w": 468,
+        "h": 388,
+        "radius": 4
+      },
+      {
+        "x": 66,
+        "y": 1148,
+        "w": 468,
+        "h": 388,
+        "radius": 4
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Sore di Sini",
+        "x": 98,
+        "y": 30,
+        "width": 404,
+        "height": 44,
+        "fontSize": 46,
+        "color": "#FCF7EC",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Tolong jangan cepat lewat",
+        "x": 100,
+        "y": 1706,
+        "width": 400,
+        "height": 40,
+        "fontSize": 24,
+        "color": "#F7E9CE",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "camera-spec-archive",
+    "code": "21",
+    "name": "Camera Spec Journal",
+    "category": "analog",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6D7C68",
+    "description": "Lembar spesifikasi kamera analog krem & olive dengan diagram diafragma, crosshair, dan data eksposur.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/21-camera-spec-archive-3pose.png",
+    "slots": [
+      {
+        "x": 54,
+        "y": 196,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      },
+      {
+        "x": 54,
+        "y": 1124,
+        "w": 492,
+        "h": 430,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Fokus ke Kita",
+        "x": 140,
+        "y": 90,
+        "width": 316,
+        "height": 44,
+        "fontSize": 46,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Jepret sebelum bubar",
+        "x": 302,
+        "y": 1726,
+        "width": 244,
+        "height": 28,
+        "fontSize": 22,
+        "color": "#42573B",
+        "font": "mono",
+        "align": "right"
+      }
+    }
+  },
+  {
+    "id": "denim-slate-archive",
+    "code": "22",
+    "name": "Denim Slate Archive",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6E7F94",
+    "description": "Palet biru denim-slate dengan aksen dusty rose dan jahitan dashed krem terinspirasi referensi denim Y2K.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/22-denim-slate-archive-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Jam Biru",
+        "x": 130,
+        "y": 60,
+        "width": 340,
+        "height": 46,
+        "fontSize": 46,
+        "color": "#263045",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Langit ikut tenang",
+        "x": 166,
+        "y": 110,
+        "width": 268,
+        "height": 30,
+        "fontSize": 22,
+        "color": "#7C3339",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "rainy-duck-window",
+    "code": "23",
+    "name": "Rainy Duck Window",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#44506D",
+    "description": "Slate biru hujan tenang lengkap dengan rintik air dan maskot bebek imut bawa payung kuning.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/23-rainy-duck-window-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Hujan Gemas",
+        "x": 122,
+        "y": 60,
+        "width": 356,
+        "height": 50,
+        "fontSize": 46,
+        "color": "#EFF4FB",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Teduh bareng yuk",
+        "x": 144,
+        "y": 1704,
+        "width": 158,
+        "height": 28,
+        "fontSize": 20,
+        "color": "#263045",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "groovy-70s-mustard",
+    "code": "24",
+    "name": "Groovy 70s Mustard",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#DFAB4E",
+    "description": "Vibe retro 70-an mustard, sienna, dan krem dengan bunga daisy ceria serta pelangi vintage.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/24-groovy-70s-mustard-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Asik Terus",
+        "x": 136,
+        "y": 62,
+        "width": 328,
+        "height": 54,
+        "fontSize": 52,
+        "color": "#79311D",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Sedikit retro, banyak tawa",
+        "x": 114,
+        "y": 126,
+        "width": 376,
+        "height": 28,
+        "fontSize": 22,
+        "color": "#42573B",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "matcha-bear-cafe",
+    "code": "25",
+    "name": "Matcha Bear Cafe",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6D825E",
+    "description": "Estetik cafe matcha sage & gingham lembut lengkap dengan maskot beruang imut pegang es matcha latte.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/25-matcha-bear-cafe-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Klub Matcha",
+        "x": 128,
+        "y": 56,
+        "width": 344,
+        "height": 54,
+        "fontSize": 52,
+        "color": "#42573B",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Adem sampai rumah",
+        "x": 106,
+        "y": 1702,
+        "width": 206,
+        "height": 36,
+        "fontSize": 22,
+        "color": "#42573B",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "starlight-midnight",
+    "code": "26",
+    "name": "Starlight Midnight",
+    "category": "cute",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#171B2A",
+    "description": "Langit malam indigo-silver dengan bulan sabit emas dan kucing tidur pulas di atas awan.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/26-starlight-midnight-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Bintang Pulang",
+        "x": 154,
+        "y": 58,
+        "width": 292,
+        "height": 52,
+        "fontSize": 48,
+        "color": "#EFF4FB",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Jangan lupa lihat langit",
+        "x": 60,
+        "y": 1720,
+        "width": 334,
+        "height": 32,
+        "fontSize": 22,
+        "color": "#EFF4FB",
+        "font": "mono",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "kereta-senja-ticket",
+    "code": "27",
+    "name": "Kereta Senja Ticket",
+    "category": "travel",
+    "layout": "3pose",
+    "poseCount": 3,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6D7C68",
+    "description": "Tiket kereta vintage Indonesia MEMORI → BAHAGIA dengan sobekan samping, ilustrasi lokomotif, dan barcode.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/27-kereta-senja-ticket-3pose.png",
+    "slots": [
+      {
+        "x": 56,
+        "y": 298,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 728,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      },
+      {
+        "x": 56,
+        "y": 1158,
+        "w": 488,
+        "h": 398,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Pulang Bawa Cerita",
+        "x": 54,
+        "y": 1636,
+        "width": 264,
+        "height": 42,
+        "fontSize": 40,
+        "color": "#42573B",
+        "font": "headline",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Turun di stasiun bahagia",
+        "x": 52,
+        "y": 1706,
+        "width": 260,
+        "height": 34,
+        "fontSize": 20,
+        "color": "#79311D",
+        "font": "mono",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "id": "nusantara-sogan",
+    "code": "28",
+    "name": "Nusantara Sogan Batik",
+    "category": "travel",
+    "layout": "4pose",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#B85334",
+    "description": "Bingkai batik kawung sogan cokelat-emas khas Nusantara dengan kertas krem hangat yang rapi & elegan.",
+    "canvasWidth": 600,
+    "canvasHeight": 1800,
+    "file": "/frames/28-nusantara-sogan-4pose.png",
+    "slots": [
+      {
+        "x": 52,
+        "y": 186,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 554,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 922,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      },
+      {
+        "x": 52,
+        "y": 1290,
+        "w": 496,
+        "h": 336,
+        "radius": 12
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Cerita Sogan",
+        "x": 124,
+        "y": 94,
+        "width": 352,
+        "height": 54,
+        "fontSize": 52,
+        "color": "#2D241B",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Dijahit oleh waktu",
+        "x": 108,
+        "y": 1704,
+        "width": 384,
+        "height": 34,
+        "fontSize": 22,
+        "color": "#79311D",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "gingham-cherry-grid2x2",
+    "code": "29",
+    "name": "Gingham Cherry 2×2",
+    "category": "grid2x2",
+    "layout": "2x2",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#B62A2D",
+    "description": "Grid 2×2 motif piknik gingham krem-merah dengan pita tengah dan ikon ceri kembar.",
+    "canvasWidth": 1200,
+    "canvasHeight": 1200,
+    "file": "/frames/29-gingham-cherry-grid2x2.png",
+    "slots": [
+      {
+        "x": 74,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 74,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Piknik Mini",
+        "x": 152,
+        "y": 46,
+        "width": 896,
+        "height": 66,
+        "fontSize": 62,
+        "color": "#8F2025",
+        "font": "headline",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Empat pose, banyak cerita",
+        "x": 266,
+        "y": 1070,
+        "width": 668,
+        "height": 38,
+        "fontSize": 28,
+        "color": "#8F2025",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "herbarium-kraft-grid2x2",
+    "code": "30",
+    "name": "Herbarium Kraft 2×2",
+    "category": "grid2x2",
+    "layout": "2x2",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#5C7052",
+    "description": "Grid 2×2 kertas kraft & ivory arsip dengan daun pakis botani, bunga chamomile, dan selotip washi transparan.",
+    "canvasWidth": 1200,
+    "canvasHeight": 1200,
+    "file": "/frames/30-herbarium-kraft-grid2x2.png",
+    "slots": [
+      {
+        "x": 74,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 74,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Kebun Kenangan",
+        "x": 184,
+        "y": 46,
+        "width": 832,
+        "height": 70,
+        "fontSize": 64,
+        "color": "#2D241B",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Dipetik di hari yang baik",
+        "x": 304,
+        "y": 1106,
+        "width": 592,
+        "height": 34,
+        "fontSize": 26,
+        "color": "#42573B",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "y2k-denim-stars-grid2x2",
+    "code": "31",
+    "name": "Y2K Denim Stars 2×2",
+    "category": "grid2x2",
+    "layout": "2x2",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#6C7A8B",
+    "description": "Grid 2×2 denim slate Y2K dengan bintang 4-point chrome, smiley badge, dan barcode putih.",
+    "canvasWidth": 1200,
+    "canvasHeight": 1200,
+    "file": "/frames/31-y2k-denim-stars-grid2x2.png",
+    "slots": [
+      {
+        "x": 74,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 128,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 74,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 592,
+        "w": 508,
+        "h": 430,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Denim Disko",
+        "x": 86,
+        "y": 46,
+        "width": 594,
+        "height": 62,
+        "fontSize": 58,
+        "color": "#FCF7EC",
+        "font": "bold",
+        "align": "left"
+      },
+      "subtitle": {
+        "default": "Gaya dulu, malu belakangan",
+        "x": 94,
+        "y": 1072,
+        "width": 342,
+        "height": 46,
+        "fontSize": 28,
+        "color": "#263045",
+        "font": "bold",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "id": "gallery-noir-grid2x2",
+    "code": "32",
+    "name": "Gallery Noir 2×2",
+    "category": "grid2x2",
+    "layout": "2x2",
+    "poseCount": 4,
+    "source": "vector-our-arcive",
+    "isNew": true,
+    "accent": "#D9A75A",
+    "description": "Grid 2×2 obsidian-espresso mewah dengan garis emas ganda untuk tampilan museum/pameran.",
+    "canvasWidth": 1200,
+    "canvasHeight": 1200,
+    "file": "/frames/32-gallery-noir-grid2x2.png",
+    "slots": [
+      {
+        "x": 74,
+        "y": 136,
+        "w": 508,
+        "h": 424,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 136,
+        "w": 508,
+        "h": 424,
+        "radius": 14
+      },
+      {
+        "x": 74,
+        "y": 594,
+        "w": 508,
+        "h": 424,
+        "radius": 14
+      },
+      {
+        "x": 618,
+        "y": 594,
+        "w": 508,
+        "h": 424,
+        "radius": 14
+      }
+    ],
+    "text": {
+      "title": {
+        "default": "Galeri Tengah Malam",
+        "x": 148,
+        "y": 48,
+        "width": 904,
+        "height": 62,
+        "fontSize": 60,
+        "color": "#FCF7EC",
+        "font": "italic",
+        "align": "center"
+      },
+      "subtitle": {
+        "default": "Buka saat rindu",
+        "x": 240,
+        "y": 1106,
+        "width": 720,
+        "height": 38,
+        "fontSize": 28,
+        "color": "#E2B66F",
+        "font": "mono",
+        "align": "center"
+      }
+    }
+  }
+]
