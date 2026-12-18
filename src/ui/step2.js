@@ -3,6 +3,19 @@ import { LAYOUTS } from '../data/frames.js';
 import { refreshAllPreviews } from './shared.js';
 import { loadDemoPosesIntoSlots } from '../engine/camera.js';
 import { goToStep } from './studio.js';
+import { getSlotRatio } from '../data/slot-geometry.js';
+
+export function syncPosePreview() {
+  const frame = document.getElementById('camera-preview-frame');
+  if (!frame) return;
+  frame.style.setProperty('--slot-ratio', getSlotRatio(state.frameId, state.activeSlot));
+  const image = document.getElementById('active-photo-preview');
+  const slot = state.slots[state.activeSlot];
+  const showPhoto = Boolean(slot?.dataUrl && !state.stream && !state.demoStream);
+  image.classList.toggle('hidden', !showPhoto);
+  image.style.backgroundImage = showPhoto ? `url("${slot.dataUrl}")` : '';
+  document.getElementById('camera-idle-prompt').classList.toggle('hidden', showPhoto || Boolean(state.stream) || state.demoStream);
+}
 
 export function renderStep2Slots() {
       const grid = document.getElementById('step2-slots-grid');
@@ -13,7 +26,8 @@ export function renderStep2Slots() {
       state.slots.forEach((s, i) => {
         const active = state.activeSlot === i;
         const btn = document.createElement('button');
-        btn.className = `relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all flex items-center justify-center ${active ? 'border-espresso ring-2 ring-ivory bg-[#F5DFCE]' : 'border-espresso/45 bg-ivory/90 hover:border-espresso'}`;
+        btn.className = `relative rounded-xl overflow-hidden border-2 transition-all flex items-center justify-center ${active ? 'border-espresso ring-2 ring-ivory bg-[#F5DFCE]' : 'border-espresso/45 bg-ivory/90 hover:border-espresso'}`;
+        btn.style.aspectRatio = String(getSlotRatio(state.frameId, i));
         btn.onclick = () => { state.activeSlot = i; renderStep2Slots(); syncEditAccordion(); };
         btn.innerHTML = s && s.dataUrl
           ? `<img src="${s.dataUrl}" class="w-full h-full object-cover" /><span class="absolute top-1 left-1 bg-espresso text-ivory font-mono text-[9px] font-bold px-1.5 rounded">${i + 1}</span>`
@@ -22,6 +36,7 @@ export function renderStep2Slots() {
       });
       document.getElementById('slot-count-label').textContent = `${state.slots.filter(Boolean).length}/${count}`;
       document.getElementById('pose-progress-pill').textContent = `Pose ${state.activeSlot + 1} dari ${count}`;
+      syncPosePreview();
       syncEditAccordion();
     }
 

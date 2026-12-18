@@ -447,6 +447,11 @@
     .flash-active { animation: screenFlash 0.45s ease-out forwards; }
 
     .video-mirror { transform: scaleX(-1); }
+    .camera-preview-bounds { width: 100%; height: min(56svh, 520px); container-type: size; display: grid; place-items: center; }
+    .camera-preview-frame { position: relative; width: min(100cqw, calc(100cqh * var(--slot-ratio, 1.3333))); aspect-ratio: var(--slot-ratio, 1.3333); }
+    .camera-preview-frame > :is(video, canvas, #active-photo-preview) { position: absolute; inset: 0; object-fit: cover; object-position: center; }
+    #active-photo-preview { background-size: cover; background-position: center; }
+    @media (max-width: 639px) { .camera-preview-bounds { height: min(44svh, 370px); } }
     .view-hidden { display: none !important; }
 
     input[type="range"].oa-range {

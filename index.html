@@ -543,9 +543,11 @@
           </div>
 
           <!-- 4:3 Viewfinder -->
-          <div class="relative w-full aspect-[4/3] bg-[#F5DFCE] rounded-2xl border-2 border-espresso overflow-hidden flex items-center justify-center">
+          <div class="camera-preview-bounds">
+          <div id="camera-preview-frame" class="camera-preview-frame bg-[#F5DFCE] rounded-2xl border-2 border-espresso overflow-hidden flex items-center justify-center">
             <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover video-mirror hidden"></video>
             <canvas id="demo-stream-canvas" width="640" height="480" class="w-full h-full object-cover hidden"></canvas>
+            <div id="active-photo-preview" role="img" aria-label="Pratinjau foto pose aktif" class="w-full h-full hidden"></div>
 
             <div id="camera-idle-prompt" class="text-center p-6 space-y-3 text-espresso">
               <div class="w-12 h-12 mx-auto rounded-2xl bg-terracotta/15 border border-terracotta/40 flex items-center justify-center text-terracotta text-2xl">📷</div>
@@ -563,6 +565,7 @@
               <span id="countdown-number" class="font-serif italic text-8xl sm:text-9xl text-ivory drop-shadow-lg">3</span>
             </div>
             <div id="studio-flash" class="absolute inset-0 bg-ivory opacity-0 pointer-events-none z-30"></div>
+          </div>
           </div>
 
           <!-- Controls Row -->
