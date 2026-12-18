@@ -1,7 +1,7 @@
 import './style.css';
 import { state } from './state.js';
 import { triggerHeroCamera, filterLandingFrames, renderLandingFrameGrid } from './ui/landing.js';
-import { enterStudio, exitToLanding, toggleStudioTheme, goToStep, goBackInStudio } from './ui/studio.js';
+import { enterStudio, exitToLanding, toggleStudioTheme, goToStep, goBackInStudio, initializeRouting, scrollLandingTo } from './ui/studio.js';
 import { openLayoutModal, closeLayoutModal, setLayout, openFullscreenPreview, closeFullscreenPreview, openSlideshowModal, closeSlideshowModal } from './ui/modal.js';
 import { showToast, toggleSound, refreshAllPreviews } from './ui/shared.js';
 import { loadDemoPosesIntoSlots, startWebcam, flipCamera, toggleMirror, cycleTimer, startDemoStream, captureAllSlots, captureSingleSlot, handleMultiUpload } from './engine/camera.js';
@@ -12,7 +12,7 @@ import { downloadStripPNG, recordSlideshowWebM } from './engine/canvas.js';
 
 // Existing declarative HTML handlers call this small public UI bridge.
 Object.assign(window, {
-  state, triggerHeroCamera, filterLandingFrames, enterStudio, exitToLanding, goBackInStudio,
+  state, triggerHeroCamera, filterLandingFrames, enterStudio, exitToLanding, goBackInStudio, scrollLandingTo,
   toggleStudioTheme, goToStep, openLayoutModal, closeLayoutModal, setLayout,
   openFullscreenPreview, closeFullscreenPreview, openSlideshowModal,
   closeSlideshowModal, toggleSound, refreshAllPreviews, loadDemoPosesIntoSlots,
@@ -34,4 +34,4 @@ document.addEventListener('keydown', event => {
 
 renderLandingFrameGrid();
 initCropEditor();
-if (location.hash === '#studio') enterStudio(1);
+initializeRouting();

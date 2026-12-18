@@ -5,23 +5,71 @@ import { refreshAllPreviews } from './shared.js';
 import { renderStep2Slots } from './step2.js';
 import { renderStep3Controls } from './step3.js';
 
-export function enterStudio(step = 1) {
-      document.getElementById('page-landing').classList.add('view-hidden');
-      document.getElementById('page-studio').classList.remove('view-hidden');
-      document.body.classList.add('studio-mode', state.theme === 'darkroom' ? 'theme-darkroom' : 'theme-paper');
-      location.hash = 'studio';
-      goToStep(step);
-    }
+const STEP_PATHS = { 1: '/pilih-frame', 2: '/kamera', 3: '/edit' };
+const PATH_STEPS = { '/pilih-frame': 1, '/kamera': 2, '/edit': 3 };
+let activePath = null;
 
-    export function exitToLanding() {
-      stopWebcam();
-      stopDemoStream();
-      document.getElementById('page-studio').classList.add('view-hidden');
-      document.getElementById('page-landing').classList.remove('view-hidden');
-      document.body.classList.remove('studio-mode', 'theme-darkroom', 'theme-paper');
-      if (location.hash === '#studio') history.replaceState(null, '', '#beranda');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+function renderPath(path, { smooth = false, guide = false } = {}) {
+  if (activePath === '/kamera' && path !== '/kamera') {
+    stopWebcam();
+    stopDemoStream();
+  }
+  activePath = path;
+  const step = PATH_STEPS[path];
+  const studio = Boolean(step);
+  document.getElementById('page-landing').classList.toggle('view-hidden', studio);
+  document.getElementById('page-studio').classList.toggle('view-hidden', !studio);
+  document.body.classList.toggle('studio-mode', studio);
+  document.body.classList.toggle('theme-darkroom', studio && state.theme === 'darkroom');
+  document.body.classList.toggle('theme-paper', studio && state.theme === 'paper');
+  document.title = `${studio ? ['','Pilih Bingkai','Ambil Pose','Sentuhan Akhir'][step] : path === '/panduan' ? 'Panduan' : 'Beranda'} — our.arcive`;
+  if (studio) {
+    state.step = step;
+    document.getElementById('studio-back-btn').setAttribute('aria-label', step === 1 ? 'Kembali ke Beranda' : step === 2 ? 'Kembali ke Pilih Bingkai' : 'Kembali ke Ambil Pose');
+    [1, 2, 3].forEach(s => document.getElementById(`studio-step-${s}`).classList.toggle('view-hidden', s !== step));
+    if (step === 1) renderStudioFrameGrid();
+    if (step === 2) renderStep2Slots();
+    if (step === 3) renderStep3Controls();
+    refreshAllPreviews();
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  } else if (guide) {
+    requestAnimationFrame(() => document.getElementById('cara-kerja').scrollIntoView({ behavior: 'smooth' }));
+  } else {
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  }
+}
+
+function navigate(path) {
+  if (path === '/edit' && !state.slots.some(Boolean)) path = '/pilih-frame';
+  if (location.pathname !== path || location.hash) history.pushState(null, '', path);
+  renderPath(path, { smooth: true });
+}
+
+export function initializeRouting() {
+  let path = location.pathname.replace(/\/+$/, '') || '/';
+  const legacyGuide = location.hash === '#cara-kerja';
+  if (location.hash === '#studio') path = '/pilih-frame';
+  else if (legacyGuide) path = '/';
+  if (!(path in PATH_STEPS) && path !== '/' && path !== '/panduan') path = '/';
+  if (path === '/edit' && !state.slots.some(Boolean)) path = '/pilih-frame';
+  if (location.pathname !== path || location.hash) history.replaceState(null, '', path);
+  renderPath(path, { guide: legacyGuide || path === '/panduan' });
+  window.addEventListener('popstate', () => {
+    let next = location.pathname.replace(/\/+$/, '') || '/';
+    if (!(next in PATH_STEPS) && next !== '/' && next !== '/panduan') next = '/';
+    if (next === '/edit' && !state.slots.some(Boolean)) next = '/pilih-frame';
+    if (location.pathname !== next || location.hash) history.replaceState(null, '', next);
+    renderPath(next, { guide: next === '/panduan' });
+  });
+}
+
+export function scrollLandingTo(id) {
+  if (activePath !== '/') navigate('/');
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
+}
+
+export function enterStudio(step = 1) { navigate(STEP_PATHS[step] || STEP_PATHS[1]); }
+export function exitToLanding() { navigate('/'); }
 
     export function toggleStudioTheme() {
       state.theme = state.theme === 'darkroom' ? 'paper' : 'darkroom';
@@ -30,21 +78,7 @@ export function enterStudio(step = 1) {
       document.getElementById('theme-toggle-btn').textContent = state.theme === 'darkroom' ? '☀️' : '🌙';
     }
 
-    export function goToStep(step) {
-      state.step = step;
-      const backButton = document.getElementById('studio-back-btn');
-      if (backButton) {
-        backButton.setAttribute('aria-label', step === 1 ? 'Kembali ke Beranda' : step === 2 ? 'Kembali ke Pilih Bingkai' : 'Kembali ke Ambil Pose');
-      }
-      [1, 2, 3].forEach(s => {
-        document.getElementById(`studio-step-${s}`).classList.toggle('view-hidden', s !== step);
-      });
-      if (step === 1) renderStudioFrameGrid();
-      if (step === 2) renderStep2Slots();
-      if (step === 3) renderStep3Controls();
-      refreshAllPreviews();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+export function goToStep(step) { if (STEP_PATHS[step]) navigate(STEP_PATHS[step]); }
 
 export function goBackInStudio() {
   if (state.step > 1) goToStep(state.step - 1);

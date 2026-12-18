@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>our.arcive — Ruang Cetak Digital</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#2B2623" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,7 +64,7 @@
     <!-- Sticky Compact Top Navbar -->
     <header class="sticky top-0 z-50 bg-cream/92 backdrop-blur-md border-b border-espresso/15">
       <div class="max-w-[1180px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#beranda" class="flex items-center gap-3 group">
+        <button type="button" onclick="scrollLandingTo('beranda')" class="flex items-center gap-3 group">
           <span class="font-serif font-bold text-2xl tracking-tight text-espresso">
             our<span class="text-terracotta">.</span>arcive
           </span>
@@ -68,11 +72,11 @@
           <span class="hidden sm:inline font-mono text-[10px] tracking-[0.16em] uppercase text-taupe">
             Ruang Cetak Digital
           </span>
-        </a>
+        </button>
 
         <nav class="flex items-center gap-4 sm:gap-6">
-          <a href="#koleksi" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Bingkai</a>
-          <a href="#cara-kerja" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Cara Kerja</a>
+          <button type="button" onclick="scrollLandingTo('koleksi')" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Bingkai</button>
+          <button type="button" onclick="scrollLandingTo('cara-kerja')" class="hidden md:inline text-sm font-medium text-espresso/85 hover:text-terracotta transition-colors">Cara Kerja</button>
           <button onclick="enterStudio(1)" class="btn-terra rounded-full px-5 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
             <span>Buka Studio</span>
             <span>→</span>
@@ -308,10 +312,10 @@
 
       <!-- Scroll-Down Arrow cleanly below hero grid -->
       <div class="flex justify-center pb-8 pt-2">
-        <a href="#koleksi" aria-label="Gulir ke koleksi bingkai"
+        <button type="button" onclick="scrollLandingTo('koleksi')" aria-label="Gulir ke koleksi bingkai"
           class="w-11 h-11 rounded-full bg-espresso text-ivory border-[1.5px] border-espresso shadow-[3px_3px_0_rgba(43,38,35,0.2)] flex items-center justify-center hover:bg-terracotta transition-colors">
           ↓
-        </a>
+        </button>
       </div>
     </section>
 
