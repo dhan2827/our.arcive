@@ -490,6 +490,32 @@
     #active-photo-preview { background-size: cover; background-position: center; }
     @media (max-width: 639px) { .camera-preview-bounds { height: min(44svh, 370px); } }
     .view-hidden { display: none !important; }
+    .retake-ready { margin: 0; padding: 8px 12px; border: 1px solid #F4EFE6; border-radius: 10px; background: #2B2623; color: #FBF8F3; font: 700 11px 'Space Mono', monospace; text-align: center; }
+    .retake-all-btn { min-height: 34px; padding: 5px 9px; border: 1px solid #FBF8F3; border-radius: 8px; color: #FBF8F3; font: 700 10px 'Plus Jakarta Sans', sans-serif; letter-spacing: 0; text-transform: none; }
+    .retake-all-btn:hover { background: #2B2623; }
+    .pose-card { min-width: 0; padding: 3px; border: 2px solid rgba(43,38,35,.55); border-radius: 13px; background: #FBF8F3; color: #2B2623; }
+    .pose-card.is-active { border-color: #2B2623; box-shadow: 0 0 0 2px #F4EFE6; }
+    .pose-card-preview { position: relative; display: grid; place-items: center; width: 100%; min-width: 0; overflow: hidden; border-radius: 8px; background: #F5DFCE; }
+    .pose-card-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .pose-card-plus { font: 700 25px 'Plus Jakarta Sans', sans-serif; }
+    .pose-card-number { position: absolute; top: 3px; left: 3px; padding: 1px 5px; border-radius: 5px; background: #2B2623; color: #FBF8F3; font: 700 9px 'Space Mono', monospace; }
+    .pose-card-status { display: block; padding: 3px 0; text-align: center; font: 700 9px 'Space Mono', monospace; }
+    .pose-card.is-active .pose-card-status { color: #C95B3D; }
+    .pose-card-actions { display: grid; gap: 3px; }
+    .pose-card-actions button { min-width: 0; min-height: 40px; padding: 3px 1px; border: 1px solid #2B2623; border-radius: 7px; background: #F4EFE6; color: #2B2623; font: 700 10px 'Plus Jakarta Sans', sans-serif; }
+    .pose-card-actions button:last-child { border-color: #C95B3D; color: #A43E2C; }
+    .pose-card-actions button:hover { background: #F5DFCE; }
+    .decision-backdrop { position: fixed; inset: 0; z-index: 150; display: grid; place-items: end center; padding: 16px; background: rgba(30,25,22,.65); }
+    .decision-card { width: min(460px,100%); padding: 22px; border: 2px solid #2B2623; border-radius: 20px; background: #FBF8F3; color: #2B2623; box-shadow: 6px 6px 0 #C95B3D; }
+    .decision-eyebrow { color: #C95B3D; font: 700 10px 'Space Mono', monospace; letter-spacing: .14em; }
+    .decision-card h3 { margin: 5px 0 8px; font: 600 27px 'Fraunces', serif; }
+    .decision-card > p:not(.decision-eyebrow) { font: 500 13px/1.6 'Plus Jakarta Sans', sans-serif; }
+    .decision-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+    .decision-actions button { min-height: 48px; padding: 8px; border: 1.5px solid #2B2623; border-radius: 10px; font: 700 12px 'Plus Jakarta Sans', sans-serif; }
+    #decision-cancel { background: #F4EFE6; }
+    #decision-accept { background: #C95B3D; color: #FBF8F3; }
+    :is(.pose-card button, .retake-all-btn, .decision-actions button):focus-visible { outline: 3px solid #D9A75A; outline-offset: 2px; }
+    @media (min-width: 640px) { .decision-backdrop { place-items: center; } }
     .live-photo-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px 10px; text-align: center; }
     .live-photo-actions button { min-height: 44px; }
     .live-photo-actions button:disabled { opacity: .55; cursor: not-allowed; }

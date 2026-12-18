@@ -76,6 +76,7 @@ export function isFrameEdited() {
 }
 
     const imgCache = new Map();
+    export function releaseLoadedImage(src) { if (src) imgCache.delete(src); }
     let imageLoadCallback = () => {};
     export function setImageLoadCallback(callback) { imageLoadCallback = callback; }
     export function getLoadedImage(src) {

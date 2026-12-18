@@ -1,4 +1,4 @@
-import { state } from '../state.js';
+import { state, releaseLoadedImage } from '../state.js';
 import { LAYOUTS } from '../data/frames.js';
 import { showToast, refreshAllPreviews } from '../ui/shared.js';
 import { renderStep2Slots } from '../ui/step2.js';
@@ -158,6 +158,7 @@ const DEMO_POSES = [
 
     export function loadDemoPosesIntoSlots(jumpToPreview = false) {
       releaseLiveClips(state.slots);
+      state.slots.forEach(slot => releaseLoadedImage(slot?.dataUrl));
       const count = LAYOUTS[state.layout].count;
       state.slots = Array.from({ length: count }, (_, i) => ({
         dataUrl: generateDemoDataUrl(i),
@@ -287,6 +288,10 @@ export async function startWebcam() {
 
     export async function captureSingleSlot() {
       if (state.isCapturing) return;
+      if (state.slots[state.activeSlot]) {
+        showToast('Pilih pose kosong atau tekan Ulang pada pose ini.');
+        return;
+      }
       state.isCapturing = true;
       if (!state.stream && !state.demoStream) startDemoStream();
       const epoch = captureEpoch;
@@ -299,6 +304,7 @@ export async function startWebcam() {
       triggerFlash();
       releaseLiveClip(state.slots[index]);
       state.slots[index] = { dataUrl: captureRawDataUrl(index), liveClip: clip, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+      document.getElementById('retake-ready-label').classList.add('view-hidden');
       const nextEmpty = state.slots.findIndex(s => !s);
       if (nextEmpty !== -1) state.activeSlot = nextEmpty;
       renderStep2Slots();
@@ -324,6 +330,7 @@ export async function startWebcam() {
           if (epoch !== captureEpoch) { releaseLiveClip({ liveClip: clip }); break; }
           triggerFlash();
           state.slots[i] = { dataUrl: captureRawDataUrl(i), liveClip: clip, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          document.getElementById('retake-ready-label').classList.add('view-hidden');
           renderStep2Slots();
           refreshAllPreviews();
           await new Promise(r => setTimeout(r, 300));
@@ -340,10 +347,12 @@ export async function startWebcam() {
       Array.from(e.target.files || []).forEach(file => {
         const reader = new FileReader();
         reader.onload = ev => {
-          const emptyIdx = state.slots.findIndex(s => !s);
+          const emptyIdx = !state.slots[state.activeSlot] ? state.activeSlot : state.slots.findIndex(s => !s);
           const idx = emptyIdx !== -1 ? emptyIdx : state.activeSlot;
           releaseLiveClip(state.slots[idx]);
+          releaseLoadedImage(state.slots[idx]?.dataUrl);
           state.slots[idx] = { dataUrl: ev.target.result, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          document.getElementById('retake-ready-label').classList.add('view-hidden');
           state.activeSlot = idx;
           renderStep2Slots();
           refreshAllPreviews();

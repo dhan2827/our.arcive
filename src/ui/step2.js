@@ -1,10 +1,58 @@
-import { state } from '../state.js';
+import { state, releaseLoadedImage } from '../state.js';
 import { LAYOUTS } from '../data/frames.js';
-import { refreshAllPreviews } from './shared.js';
+import { refreshAllPreviews, showToast } from './shared.js';
 import { loadDemoPosesIntoSlots } from '../engine/camera.js';
 import { goToStep } from './studio.js';
 import { getSlotRatio } from '../data/slot-geometry.js';
 import { releaseLiveClip } from '../engine/live-media.js';
+import { showDecision } from './confirm.js';
+import { syncHistoryGuard } from './studio.js';
+
+function scrollToCamera() {
+  document.querySelector('.camera-preview-bounds')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+export function clearPoseSlot(index, { retake = false } = {}) {
+  if (state.isCapturing || index < 0 || index >= state.slots.length) return;
+  releaseLiveClip(state.slots[index]);
+  releaseLoadedImage(state.slots[index]?.dataUrl);
+  state.slots[index] = null;
+  state.activeSlot = index;
+  const ready = document.getElementById('retake-ready-label');
+  ready.textContent = retake ? `Siap foto ulang: Pose ${index + 1}` : '';
+  ready.classList.toggle('view-hidden', !retake);
+  renderStep2Slots();
+  refreshAllPreviews();
+  if (retake) scrollToCamera();
+}
+
+export function resetAllPoses({ scroll = false, force = false } = {}) {
+  if (state.isCapturing && !force) { showToast('Tunggu pengambilan foto selesai.'); return; }
+  if (force) state.isCapturing = false;
+  state.slots.forEach(releaseLiveClip);
+  state.slots.forEach(slot => releaseLoadedImage(slot?.dataUrl));
+  state.slots = state.slots.map(() => null);
+  state.activeSlot = 0;
+  state.editOpen = false;
+  document.getElementById('edit-accordion-body')?.classList.add('hidden');
+  document.getElementById('accordion-arrow').textContent = '▸';
+  document.getElementById('retake-ready-label')?.classList.add('view-hidden');
+  renderStep2Slots();
+  refreshAllPreviews();
+  if (scroll) scrollToCamera();
+}
+
+export function confirmResetAllPoses() {
+  if (!state.slots.some(Boolean)) return;
+  if (state.isCapturing) { showToast('Tunggu pengambilan foto selesai.'); return; }
+  showDecision({
+    title: 'Ulang semua foto?',
+    message: 'Semua pose saat ini akan dihapus.',
+    acceptLabel: 'Ya, ulang semua',
+    cancelLabel: 'Batal',
+    onConfirm: () => resetAllPoses({ scroll: true }),
+  });
+}
 
 export function syncPosePreview() {
   const frame = document.getElementById('camera-preview-frame');
@@ -26,19 +74,59 @@ export function renderStep2Slots() {
       grid.innerHTML = '';
       state.slots.forEach((s, i) => {
         const active = state.activeSlot === i;
-        const btn = document.createElement('button');
-        btn.className = `relative rounded-xl overflow-hidden border-2 transition-all flex items-center justify-center ${active ? 'border-espresso ring-2 ring-ivory bg-[#F5DFCE]' : 'border-espresso/45 bg-ivory/90 hover:border-espresso'}`;
-        btn.style.aspectRatio = String(getSlotRatio(state.frameId, i));
-        btn.onclick = () => { state.activeSlot = i; renderStep2Slots(); syncEditAccordion(); };
-        btn.innerHTML = s && s.dataUrl
-          ? `<img src="${s.dataUrl}" class="w-full h-full object-cover" /><span class="absolute top-1 left-1 bg-espresso text-ivory font-mono text-[9px] font-bold px-1.5 rounded">${i + 1}</span>`
-          : `<span class="text-espresso/60 text-lg font-bold">+</span><span class="absolute top-1 left-1 bg-espresso/20 text-espresso font-mono text-[9px] font-bold px-1.5 rounded">${i + 1}</span>`;
-        grid.appendChild(btn);
+        const card = document.createElement('div');
+        card.className = `pose-card ${active ? 'is-active' : ''}`;
+        const select = document.createElement('button');
+        select.type = 'button';
+        select.className = 'pose-card-preview';
+        select.style.aspectRatio = String(getSlotRatio(state.frameId, i));
+        select.setAttribute('aria-label', `Pose ${i + 1}, ${s ? 'terisi' : 'kosong'}${active ? ', aktif' : ''}`);
+        select.addEventListener('click', () => {
+          state.activeSlot = i;
+          document.getElementById('retake-ready-label').classList.add('view-hidden');
+          renderStep2Slots();
+        });
+        if (s?.dataUrl) {
+          const img = document.createElement('img');
+          img.src = s.dataUrl;
+          img.alt = '';
+          select.append(img);
+        } else {
+          const plus = document.createElement('span');
+          plus.className = 'pose-card-plus';
+          plus.textContent = '+';
+          select.append(plus);
+        }
+        const number = document.createElement('span');
+        number.className = 'pose-card-number';
+        number.textContent = String(i + 1);
+        select.append(number);
+        card.append(select);
+        const status = document.createElement('span');
+        status.className = 'pose-card-status';
+        status.textContent = active ? 'Aktif' : s ? 'Terisi' : 'Kosong';
+        card.append(status);
+        if (s) {
+          const actions = document.createElement('div');
+          actions.className = 'pose-card-actions';
+          for (const [label, retake] of [['Ulang', true], ['Hapus', false]]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.setAttribute('aria-label', `${label} Pose ${i + 1}`);
+            button.addEventListener('click', () => clearPoseSlot(i, { retake }));
+            actions.append(button);
+          }
+          card.append(actions);
+        }
+        grid.append(card);
       });
       document.getElementById('slot-count-label').textContent = `${state.slots.filter(Boolean).length}/${count}`;
       document.getElementById('pose-progress-pill').textContent = `Pose ${state.activeSlot + 1} dari ${count}`;
+      document.getElementById('retake-all-btn').classList.toggle('view-hidden', !state.slots.some(Boolean));
       syncPosePreview();
       syncEditAccordion();
+      syncHistoryGuard();
     }
 
     export function toggleEditAccordion() {
@@ -81,10 +169,7 @@ export function renderStep2Slots() {
       refreshAllPreviews();
     }
     export function clearActiveSlot() {
-      releaseLiveClip(state.slots[state.activeSlot]);
-      state.slots[state.activeSlot] = null;
-      renderStep2Slots();
-      refreshAllPreviews();
+      clearPoseSlot(state.activeSlot);
     }
 
     export function proceedToStep3() {

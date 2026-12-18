@@ -581,6 +581,7 @@
           </div>
 
           <!-- Main Shutter Bar -->
+          <p id="retake-ready-label" class="retake-ready view-hidden" role="status"></p>
           <div class="flex items-center gap-2.5">
             <button onclick="captureAllSlots()" class="flex-1 bg-ivory hover:bg-butter text-espresso border-2 border-espresso rounded-xl py-2.5 font-sans font-bold text-sm shadow-[3px_3px_0_#2B2623]">
               ● Ambil Semua
@@ -594,7 +595,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between font-mono text-[10px] font-bold tracking-wider uppercase text-ivory/95">
               <span>POSE KAMU</span>
-              <span id="slot-count-label">0/4</span>
+              <div class="flex items-center gap-2"><span id="slot-count-label">0/4</span><button id="retake-all-btn" type="button" class="retake-all-btn view-hidden">Ulang Semua</button></div>
             </div>
             <div id="step2-slots-grid" class="grid grid-cols-4 gap-2.5"></div>
           </div>
@@ -884,6 +885,18 @@
         <button onclick="closeSlideshowModal()" class="btn-ivory rounded-full px-5 py-2 text-xs font-bold">Tutup</button>
       </div>
       <p id="slideshow-status" class="font-mono text-[10px] text-taupe"></p>
+    </div>
+  </div>
+
+  <div id="decision-dialog" class="decision-backdrop view-hidden" role="dialog" aria-modal="true" aria-labelledby="decision-title" aria-describedby="decision-message">
+    <div class="decision-card">
+      <p class="decision-eyebrow">OUR.ARCIVE</p>
+      <h3 id="decision-title"></h3>
+      <p id="decision-message"></p>
+      <div class="decision-actions">
+        <button id="decision-cancel" type="button">Tetap di sini</button>
+        <button id="decision-accept" type="button"></button>
+      </div>
     </div>
   </div>
 

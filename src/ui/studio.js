@@ -2,15 +2,40 @@ import { state, selectFrame } from '../state.js';
 import { CATEGORY_LABELS, FRAME_CATEGORIES, filterOverlayFrames, getOverlayFrame } from '../data/overlay-frames.js';
 import { stopWebcam, stopDemoStream } from '../engine/camera.js';
 import { refreshAllPreviews } from './shared.js';
-import { renderStep2Slots } from './step2.js';
+import { renderStep2Slots, resetAllPoses } from './step2.js';
 import { renderStep3Controls } from './step3.js';
 import { showAdmin, hideAdmin } from './admin.js';
 import { releaseLiveClips } from '../engine/live-media.js';
 import { cancelVideoExport } from '../engine/video-export.js';
+import { showDecision } from './confirm.js';
 
 const STEP_PATHS = { 1: '/pilih-frame', 2: '/kamera', 3: '/edit' };
 const PATH_STEPS = { '/pilih-frame': 1, '/kamera': 2, '/edit': 3 };
 let activePath = null;
+
+function hasProtectedPhotos() {
+  return ['/kamera', '/edit'].includes(activePath) && state.slots.some(Boolean);
+}
+
+export function syncHistoryGuard() {
+  if (!hasProtectedPhotos() || history.state?.arciveSentinel) return;
+  history.pushState({ ...history.state, arciveSentinel: true }, '', location.pathname);
+}
+
+function confirmBack(target, fromSentinel = false) {
+  showDecision({
+    title: 'Kembali ke pilih bingkai?',
+    message: 'Jika iya, semua foto saat ini akan dihapus otomatis.',
+    acceptLabel: 'Ya, kembali & ulang',
+    onConfirm: () => {
+      stopWebcam();
+      stopDemoStream();
+      resetAllPoses({ force: true });
+      if (fromSentinel && history.state?.arciveFrom === target) history.go(-2);
+      else navigate(target);
+    },
+  });
+}
 
 function renderPath(path, { smooth = false, guide = false } = {}) {
   if (activePath === '/edit' && path !== '/edit') cancelVideoExport();
@@ -47,6 +72,7 @@ function renderPath(path, { smooth = false, guide = false } = {}) {
     if (step === 2) renderStep2Slots();
     if (step === 3) renderStep3Controls();
     refreshAllPreviews();
+    syncHistoryGuard();
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
   } else if (admin) {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -59,7 +85,7 @@ function renderPath(path, { smooth = false, guide = false } = {}) {
 
 function navigate(path) {
   if (path === '/edit' && !state.slots.some(Boolean)) path = '/pilih-frame';
-  if (location.pathname !== path || location.hash) history.pushState(null, '', path);
+  if (location.pathname !== path || location.hash) history.pushState({ arciveFrom: activePath }, '', path);
   renderPath(path, { smooth: true });
 }
 
@@ -70,14 +96,34 @@ export function initializeRouting() {
   else if (legacyGuide) path = '/';
   if (!(path in PATH_STEPS) && !['/', '/panduan', '/admin'].includes(path)) path = '/';
   if (path === '/edit' && !state.slots.some(Boolean)) path = '/pilih-frame';
-  if (location.pathname !== path || location.hash) history.replaceState(null, '', path);
+  if (location.pathname !== path || location.hash) history.replaceState({ arciveFrom: null }, '', path);
   renderPath(path, { guide: legacyGuide || path === '/panduan' });
   window.addEventListener('popstate', () => {
     let next = location.pathname.replace(/\/+$/, '') || '/';
+    if (next === activePath && !history.state?.arciveSentinel) {
+      const previous = history.state?.arciveFrom;
+      if (hasProtectedPhotos() && !['/kamera', '/edit'].includes(previous)) {
+        syncHistoryGuard();
+        confirmBack(previous === '/' ? '/' : '/pilih-frame', Boolean(previous));
+      } else {
+        history.back();
+      }
+      return;
+    }
+    if (hasProtectedPhotos() && ['/', '/pilih-frame'].includes(next)) {
+      history.pushState({ arciveFrom: next, arciveSentinel: true }, '', activePath);
+      confirmBack(next);
+      return;
+    }
     if (!(next in PATH_STEPS) && !['/', '/panduan', '/admin'].includes(next)) next = '/';
     if (next === '/edit' && !state.slots.some(Boolean)) next = '/pilih-frame';
     if (location.pathname !== next || location.hash) history.replaceState(null, '', next);
     renderPath(next, { guide: next === '/panduan' });
+  });
+  window.addEventListener('beforeunload', event => {
+    if (!hasProtectedPhotos()) return;
+    event.preventDefault();
+    event.returnValue = '';
   });
 }
 
@@ -99,6 +145,11 @@ export function exitToLanding() { navigate('/'); }
 export function goToStep(step) { if (STEP_PATHS[step]) navigate(STEP_PATHS[step]); }
 
 export function goBackInStudio() {
+  if (state.step === 2 && hasProtectedPhotos()) {
+    syncHistoryGuard();
+    confirmBack('/pilih-frame', true);
+    return;
+  }
   if (state.step > 1) goToStep(state.step - 1);
   else exitToLanding();
 }

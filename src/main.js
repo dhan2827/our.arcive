@@ -5,7 +5,8 @@ import { enterStudio, exitToLanding, toggleStudioTheme, goToStep, goBackInStudio
 import { openLayoutModal, closeLayoutModal, setLayout, openFullscreenPreview, closeFullscreenPreview, openSlideshowModal, closeSlideshowModal, downloadSlideshow } from './ui/modal.js';
 import { showToast, toggleSound, refreshAllPreviews } from './ui/shared.js';
 import { loadDemoPosesIntoSlots, startWebcam, flipCamera, toggleMirror, cycleTimer, startDemoStream, captureAllSlots, captureSingleSlot, handleMultiUpload } from './engine/camera.js';
-import { renderStep2Slots, toggleEditAccordion, updateSlotProp, rotateActiveSlot, flipActiveSlot, clearActiveSlot, proceedToStep3 } from './ui/step2.js';
+import { renderStep2Slots, toggleEditAccordion, updateSlotProp, rotateActiveSlot, flipActiveSlot, clearActiveSlot, proceedToStep3, confirmResetAllPoses } from './ui/step2.js';
+import { initDecision, closeDecision } from './ui/confirm.js';
 import { startNewSession, resetCurrentFrame, downloadLivePhoto } from './ui/step3.js';
 import { initCropEditor, closeCropEditor } from './ui/crop.js';
 import { downloadStripPNG } from './engine/canvas.js';
@@ -28,10 +29,13 @@ document.addEventListener('keydown', event => {
     closeFullscreenPreview();
     closeLayoutModal();
     closeSlideshowModal();
+    closeDecision();
     if (!document.getElementById('modal-crop').classList.contains('view-hidden')) closeCropEditor();
   }
 });
 
 renderLandingFrameGrid();
+initDecision();
+document.getElementById('retake-all-btn').addEventListener('click', confirmResetAllPoses);
 initCropEditor();
 initializeRouting();
