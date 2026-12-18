@@ -607,15 +607,15 @@
                 <div class="grid grid-cols-3 gap-2">
                   <label class="space-y-1">
                     <span class="font-mono text-[9px] text-taupe block">Zoom</span>
-                    <input type="range" id="slot-zoom-range" min="1" max="2.4" step="0.05" value="1" oninput="updateSlotProp('zoom', parseFloat(this.value))" class="w-full oa-range" />
+                    <input type="range" id="slot-zoom-range" min="1" max="2.5" step="0.05" value="1" oninput="updateSlotProp('zoom', parseFloat(this.value))" class="w-full oa-range" />
                   </label>
                   <label class="space-y-1">
                     <span class="font-mono text-[9px] text-taupe block">Geser X</span>
-                    <input type="range" id="slot-panx-range" min="-80" max="80" value="0" oninput="updateSlotProp('panX', parseInt(this.value))" class="w-full oa-range" />
+                    <input type="range" id="slot-panx-range" min="-1" max="1" step="0.01" value="0" oninput="updateSlotProp('panX', parseFloat(this.value))" class="w-full oa-range" />
                   </label>
                   <label class="space-y-1">
                     <span class="font-mono text-[9px] text-taupe block">Geser Y</span>
-                    <input type="range" id="slot-pany-range" min="-80" max="80" value="0" oninput="updateSlotProp('panY', parseInt(this.value))" class="w-full oa-range" />
+                    <input type="range" id="slot-pany-range" min="-1" max="1" step="0.01" value="0" oninput="updateSlotProp('panY', parseFloat(this.value))" class="w-full oa-range" />
                   </label>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -679,14 +679,27 @@
             <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight">Sentuhan akhir.</h2>
             <div class="frame-edit-heading">
               <p><strong id="step3-frame-name"></strong><span id="step3-edit-status">Desain bawaan frame</span></p>
-              <button onclick="resetCurrentFrame()" type="button" class="reset-frame-button">Reset ke Bawaan</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold">Atur Foto</h3>
+            <div id="step3-photo-buttons" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold">Tata Letak</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setLayout('3')" data-l="3" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">3 Pose</button>
+              <button onclick="setLayout('4')" data-l="4" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">4 Pose</button>
+              <button onclick="setLayout('grid')" data-l="grid" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">Grid 2×2</button>
             </div>
           </div>
 
           <!-- 7 Analog Filters -->
           <div class="space-y-2">
             <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Filter Analog</label>
-            <div id="step3-filter-pills" class="flex flex-wrap gap-1.5"></div>
+            <div id="step3-filter-pills" class="step3-filter-row"></div>
           </div>
 
           <!-- Warna Bingkai + Custom Color Picker -->
@@ -695,16 +708,9 @@
             <div class="flex flex-wrap items-center gap-2.5" id="step3-color-swatches"></div>
           </div>
 
-          <!-- Switch Tata Letak -->
-          <div class="space-y-2">
-            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Tata Letak</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="setLayout('3')" data-l="3" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">3 Pose</button>
-              <button onclick="setLayout('4')" data-l="4" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">4 Pose</button>
-              <button onclick="setLayout('grid')" data-l="grid" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">Grid 2×2</button>
-            </div>
-          </div>
-
+          <details class="step3-optional">
+            <summary>Hiasan &amp; Teks (Opsional)</summary>
+            <div class="step3-optional-content">
           <!-- Aksesori Toggles -->
           <div class="space-y-2">
             <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Aksesori</label>
@@ -747,10 +753,14 @@
               oninput="state.dateText=this.value;refreshAllPreviews();"
               class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
           </div>
+            </div>
+          </details>
+
+          <button onclick="resetCurrentFrame()" type="button" class="reset-frame-button">Reset ke Bawaan</button>
 
           <!-- Export Buttons -->
-          <div class="space-y-2.5 pt-2 border-t border-cream/10">
-            <button onclick="downloadStripPNG(false)" class="btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
+          <div class="step3-export space-y-2.5 pt-2 border-t border-cream/10">
+            <button onclick="downloadStripPNG(false)" class="step3-primary-export btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
               ↓ Unduh Strip PNG HD
             </button>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -773,9 +783,13 @@
           <div class="printer-unit rounded-3xl p-4 sm:p-6 space-y-3.5">
             <div class="bg-ivory border-2 border-espresso rounded-xl py-1.5 px-3 text-center">
               <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-espresso uppercase">• LIVE PRINT •</span>
+              <p class="text-[10px] text-espresso/75 mt-0.5">Ketuk foto untuk geser atau zoom</p>
             </div>
             <div class="printer-window rounded-2xl p-4 sm:p-6 flex items-center justify-center min-h-[420px]">
-              <canvas id="preview-canvas-step3" class="max-h-[520px] w-auto max-w-full rounded-sm shadow-[0_18px_40px_-10px_rgba(43,38,35,0.48)]"></canvas>
+              <div class="step3-print-wrap">
+                <canvas id="preview-canvas-step3" class="max-h-[520px] w-auto max-w-full rounded-sm shadow-[0_18px_40px_-10px_rgba(43,38,35,0.48)]"></canvas>
+                <div id="step3-slot-targets" class="step3-slot-targets"></div>
+              </div>
               <button onclick="openFullscreenPreview()" class="absolute bottom-3 right-3 bg-ivory hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold shadow-[2px_2px_0_#2B2623]">
                 ⤢ Layar Penuh
               </button>
@@ -785,6 +799,9 @@
             Bagikan ke IG Story &amp; tag <a href="https://instagram.com/acrdhnii" target="_blank" rel="noopener noreferrer" class="underline font-bold text-terracottaBright">@acrdhnii</a>
           </p>
         </aside>
+        <div class="step3-mobile-export">
+          <button type="button" onclick="downloadStripPNG(false)" class="btn-terra">↓ Unduh Strip PNG HD</button>
+        </div>
       </section>
     </main>
 
@@ -810,6 +827,23 @@
   <!-- ========================================================= -->
   <!-- MODALS                                                    -->
   <!-- ========================================================= -->
+  <div id="modal-crop" class="crop-modal view-hidden" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+    <div class="crop-panel">
+      <h2 id="crop-title" class="font-serif font-semibold text-2xl">Atur Foto</h2>
+      <p class="text-xs text-taupe">Geser foto atau atur zoom agar pas di bingkai</p>
+      <div class="crop-stage"><canvas id="crop-canvas" aria-label="Pratinjau crop foto"></canvas></div>
+      <label class="crop-zoom-label" for="crop-zoom">Zoom <span id="crop-zoom-value">1×</span></label>
+      <input id="crop-zoom" type="range" min="1" max="2.5" step="0.01" value="1" class="w-full oa-range" />
+      <div class="crop-actions-secondary">
+        <button id="crop-rotate" type="button">Putar 90°</button>
+        <button id="crop-center" type="button">Tengahin</button>
+      </div>
+      <div class="crop-actions-primary">
+        <button id="crop-cancel" type="button">Batal</button>
+        <button id="crop-save" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
   <div id="modal-layout" class="fixed inset-0 z-[110] bg-espresso/75 backdrop-blur-sm flex items-center justify-center p-4 view-hidden" onclick="if(event.target===this)closeLayoutModal()">
     <div class="bg-ivory text-espresso border-2 border-espresso rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[8px_8px_0_#2B2623] relative">
       <button onclick="closeLayoutModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream hover:bg-butter border-[1.5px] border-espresso font-bold">✕</button>

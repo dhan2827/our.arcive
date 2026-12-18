@@ -7,6 +7,7 @@ import { showToast, toggleSound, refreshAllPreviews } from './ui/shared.js';
 import { loadDemoPosesIntoSlots, startWebcam, flipCamera, toggleMirror, cycleTimer, startDemoStream, captureAllSlots, captureSingleSlot, handleMultiUpload } from './engine/camera.js';
 import { renderStep2Slots, toggleEditAccordion, updateSlotProp, rotateActiveSlot, flipActiveSlot, clearActiveSlot, proceedToStep3 } from './ui/step2.js';
 import { startNewSession, resetCurrentFrame } from './ui/step3.js';
+import { initCropEditor, closeCropEditor } from './ui/crop.js';
 import { downloadStripPNG, recordSlideshowWebM } from './engine/canvas.js';
 
 // Existing declarative HTML handlers call this small public UI bridge.
@@ -27,8 +28,10 @@ document.addEventListener('keydown', event => {
     closeFullscreenPreview();
     closeLayoutModal();
     closeSlideshowModal();
+    if (!document.getElementById('modal-crop').classList.contains('view-hidden')) closeCropEditor();
   }
 });
 
 renderLandingFrameGrid();
+initCropEditor();
 if (location.hash === '#studio') enterStudio(1);

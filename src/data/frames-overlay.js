@@ -21,7 +21,7 @@ function drawRoundedRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function drawImageCover(ctx, img, x, y, w, h, mirror = false) {
+export function drawCoverToCanvas(ctx, img, x, y, w, h, mirror = false) {
   const width = img.naturalWidth || img.videoWidth || img.width;
   const height = img.naturalHeight || img.videoHeight || img.height;
   const imgRatio = width / height;
@@ -137,7 +137,7 @@ export async function renderFramedPhoto(canvas, frameMeta, photos, opts = {}) {
     const img = images[i];
     if (img) {
       ctx.filter = filter;
-      drawImageCover(ctx, img, s.x, s.y, s.w, s.h, mirror);
+      drawCoverToCanvas(ctx, img, s.x, s.y, s.w, s.h, mirror);
       ctx.filter = 'none';
     }
     ctx.restore();

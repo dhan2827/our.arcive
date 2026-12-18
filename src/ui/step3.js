@@ -3,8 +3,38 @@ import { LAYOUTS, FILTERS, COLOR_PRESETS, STICKERS } from '../data/frames.js';
 import { getOverlayFrame } from '../data/overlay-frames.js';
 import { refreshAllPreviews } from './shared.js';
 import { goToStep } from './studio.js';
+import { openCropEditor } from './crop.js';
 
 export function renderStep3Controls() {
+      const frameForCrop = getOverlayFrame(state.frameId);
+      const photoButtons = document.getElementById('step3-photo-buttons');
+      const targets = document.getElementById('step3-slot-targets');
+      document.querySelector('.step3-print-wrap').style.setProperty('--frame-ratio', frameForCrop ? frameForCrop.canvasWidth / frameForCrop.canvasHeight : 1);
+      photoButtons.replaceChildren();
+      targets.replaceChildren();
+      frameForCrop?.slots.forEach((slot, index) => {
+        const hasPhoto = Boolean(state.slots[index]?.dataUrl);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'step3-photo-button';
+        button.textContent = `Foto ${index + 1}`;
+        button.disabled = !hasPhoto;
+        button.title = hasPhoto ? `Atur Foto ${index + 1}` : 'Foto belum diisi';
+        button.onclick = () => openCropEditor(index);
+        photoButtons.append(button);
+        if (hasPhoto) {
+          const target = document.createElement('button');
+          target.type = 'button';
+          target.className = 'step3-slot-target';
+          target.setAttribute('aria-label', `Atur Foto ${index + 1} di LIVE PRINT`);
+          target.style.left = `${slot.x / frameForCrop.canvasWidth * 100}%`;
+          target.style.top = `${slot.y / frameForCrop.canvasHeight * 100}%`;
+          target.style.width = `${slot.w / frameForCrop.canvasWidth * 100}%`;
+          target.style.height = `${slot.h / frameForCrop.canvasHeight * 100}%`;
+          target.onclick = () => openCropEditor(index);
+          targets.append(target);
+        }
+      });
       const fp = document.getElementById('step3-filter-pills');
       fp.innerHTML = '';
       Object.entries(FILTERS).forEach(([k, v]) => {

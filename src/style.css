@@ -330,6 +330,43 @@
     }
     .studio-muted { color: var(--dark-muted); }
     body.theme-paper .studio-muted { color: #6B5F57; }
+    .step3-photo-button { min-height: 44px; border: 1px solid var(--dark-muted); border-radius: 10px; color: var(--dark-text); font: 700 12px 'Plus Jakarta Sans', sans-serif; }
+    .step3-photo-button:hover:not(:disabled) { border-color: var(--terra-bright); color: var(--terra-bright); }
+    .step3-photo-button:disabled { opacity: .45; cursor: not-allowed; }
+    body.theme-paper .step3-photo-button { color: var(--ink); border-color: var(--muted); }
+    .step3-filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .step3-filter-row button, .s3-layout-btn { min-height: 40px; }
+    .step3-optional { border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); }
+    .step3-optional summary { cursor: pointer; padding: 15px 0; font: 700 13px 'Plus Jakarta Sans', sans-serif; }
+    .step3-optional-content { display: grid; gap: 22px; padding: 4px 0 20px; }
+    .step3-print-wrap { position: relative; width: min(100%, calc(520px * var(--frame-ratio, .333))); line-height: 0; }
+    .step3-print-wrap canvas { display: block; width: 100%; height: auto; }
+    .step3-slot-targets { position: absolute; inset: 0; pointer-events: none; }
+    .step3-slot-target { position: absolute; pointer-events: auto; border: 1px solid transparent; background: transparent; cursor: zoom-in; }
+    .step3-slot-target:hover, .step3-slot-target:focus-visible { border: 2px solid var(--brass); background: rgba(217,167,90,.13); outline: none; }
+    .crop-modal { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 12px; background: rgba(30,25,22,.86); }
+    .crop-panel { width: min(100%, 580px); height: min(96dvh, 760px); min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; padding: 18px; border-radius: 18px; background: var(--bg-ivory); color: var(--ink); }
+    .crop-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-cream); border-radius: 12px; }
+    #crop-canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; touch-action: none; cursor: grab; }
+    #crop-canvas:active { cursor: grabbing; }
+    .crop-zoom-label { display: flex; justify-content: space-between; font: 700 12px 'Plus Jakarta Sans', sans-serif; }
+    .crop-actions-secondary, .crop-actions-primary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+    .step3-mobile-export { display: none; }
+    .crop-panel button { min-height: 44px; border: 1px solid var(--ink); border-radius: 10px; font: 700 12px 'Plus Jakarta Sans', sans-serif; }
+    #crop-save { background: var(--terra); color: white; border-color: var(--terra); }
+    :is(.step3-photo-button, .step3-slot-target, .crop-panel button, .step3-optional summary):focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+    @media (max-width: 639px) {
+      .step3-filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+      .step3-filter-row button { flex: none; scroll-snap-align: start; }
+      .crop-modal { padding: 0; }
+      .crop-panel { height: 100dvh; border-radius: 0; padding: 14px 14px max(14px, env(safe-area-inset-bottom)); }
+      .step3-export { position: sticky; bottom: 0; z-index: 20; padding: 10px 0; background: var(--dark-card); }
+      body.theme-paper .step3-export { background: var(--bg-ivory); }
+      #studio-step-3 { padding-bottom: 76px; }
+      .step3-mobile-export { display: block; position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 9px 14px max(9px, env(safe-area-inset-bottom)); background: var(--dark-bg); border-top: 1px solid var(--dark-border); }
+      .step3-mobile-export button { width: 100%; min-height: 46px; border-radius: 12px; font-weight: 700; }
+      body.theme-paper .step3-mobile-export { background: var(--bg-cream); border-color: rgba(43,38,35,.2); }
+    }
 
     .studio-header-back {
       display: inline-flex;

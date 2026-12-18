@@ -4,6 +4,7 @@ import { drawDemoPortraitToCtx } from './camera.js';
 import { showToast } from '../ui/shared.js';
 import { getOverlayFrame } from '../data/overlay-frames.js';
 import { loadImage, renderFramedPhoto } from '../data/frames-overlay.js';
+import { drawPhotoCrop } from './photo-crop.js';
 
 const frameImagePromises = new Map();
 const photoImagePromises = new Map();
@@ -98,11 +99,7 @@ async function renderOverlayFrame(canvas, frame, customState) {
     prepared.height = geometry.h;
     const ctx = prepared.getContext('2d');
     ctx.filter = `brightness(${slot.brightness ?? 100}%) contrast(${slot.contrast ?? 100}%)`;
-    drawCoverImage(ctx, image, 0, 0, geometry.w, geometry.h, {
-      ...slot,
-      panX: (slot.panX || 0) * geometry.w / 356,
-      panY: (slot.panY || 0) * geometry.h / 244,
-    });
+    drawPhotoCrop(ctx, image, 0, 0, geometry.w, geometry.h, slot);
     return prepared;
   });
   const output = document.createElement('canvas');
@@ -123,14 +120,7 @@ async function renderOverlayFrame(canvas, frame, customState) {
 }
 
 export function drawCoverImage(ctx, img, x, y, w, h, slot) {
-      ctx.save();
-      ctx.translate(x + w / 2 + (slot.panX || 0), y + h / 2 + (slot.panY || 0));
-      ctx.rotate(((slot.rotation || 0) * Math.PI) / 180);
-      ctx.scale((slot.flipX ? -1 : 1), 1);
-      const zoom = slot.zoom || 1;
-      const sc = Math.max(w / img.width, h / img.height) * zoom;
-      ctx.drawImage(img, (-img.width * sc) / 2, (-img.height * sc) / 2, img.width * sc, img.height * sc);
-      ctx.restore();
+      drawPhotoCrop(ctx, img, x, y, w, h, slot);
     }
 
     export function renderStripToCanvas(canvas, customState = {}) {

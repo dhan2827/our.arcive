@@ -3,6 +3,9 @@ import { LAYOUTS } from '../data/frames.js';
 import { showToast, refreshAllPreviews } from '../ui/shared.js';
 import { renderStep2Slots } from '../ui/step2.js';
 import { goToStep } from '../ui/studio.js';
+import { getSlotGeometry } from '../data/slot-geometry.js';
+import { drawCoverToCanvas } from '../data/frames-overlay.js';
+import { syncPosePreview } from '../ui/step2.js';
 
 let audioCtx = null;
     function getAC() {
@@ -182,6 +185,7 @@ export async function startWebcam() {
         v.srcObject = stream;
         v.classList.remove('hidden');
         document.getElementById('camera-idle-prompt').classList.add('hidden');
+        syncPosePreview();
         showToast('Kamera aktif.');
       } catch {
         err.textContent = 'Izin kamera ditolak. Unggah foto untuk melanjutkan.';
@@ -195,6 +199,7 @@ export async function startWebcam() {
         state.stream = null;
       }
       document.getElementById('webcam-video').classList.add('hidden');
+      syncPosePreview();
     }
 
     export function flipCamera() {
@@ -222,6 +227,7 @@ export async function startWebcam() {
       const c = document.getElementById('demo-stream-canvas');
       c.classList.remove('hidden');
       document.getElementById('camera-idle-prompt').classList.add('hidden');
+      syncPosePreview();
       function tick() {
         if (!state.demoStream) return;
         demoClock += 0.03;
@@ -237,20 +243,16 @@ export async function startWebcam() {
       document.getElementById('demo-stream-canvas').classList.add('hidden');
     }
 
-    function captureRawDataUrl() {
+    function captureRawDataUrl(index = state.activeSlot) {
       const c = document.createElement('canvas');
-      c.width = 640; c.height = 480;
+      const slot = getSlotGeometry(state.frameId, index);
+      c.width = slot.w * 2; c.height = slot.h * 2;
       const ctx = c.getContext('2d');
       if (state.stream) {
         const v = document.getElementById('webcam-video');
-        ctx.save();
-        if (state.mirror) { ctx.translate(640, 0); ctx.scale(-1, 1); }
-        const vw = v.videoWidth || 640, vh = v.videoHeight || 480;
-        const sc = Math.max(640 / vw, 480 / vh);
-        ctx.drawImage(v, (640 - vw * sc) / 2, (480 - vh * sc) / 2, vw * sc, vh * sc);
-        ctx.restore();
+        drawCoverToCanvas(ctx, v, 0, 0, c.width, c.height, state.mirror);
       } else {
-        drawDemoPortraitToCtx(ctx, 640, 480, state.activeSlot, demoClock);
+        drawDemoPortraitToCtx(ctx, c.width, c.height, index, demoClock);
       }
       return c.toDataURL('image/png');
     }
@@ -313,12 +315,15 @@ export async function startWebcam() {
     }
 
     export function handleMultiUpload(e) {
+      stopWebcam();
+      stopDemoStream();
       Array.from(e.target.files || []).forEach(file => {
         const reader = new FileReader();
         reader.onload = ev => {
           const emptyIdx = state.slots.findIndex(s => !s);
           const idx = emptyIdx !== -1 ? emptyIdx : state.activeSlot;
           state.slots[idx] = { dataUrl: ev.target.result, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          state.activeSlot = idx;
           renderStep2Slots();
           refreshAllPreviews();
         };
