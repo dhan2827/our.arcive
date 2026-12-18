@@ -31,6 +31,8 @@ export function refreshAllPreviews() {
       if (c2) renderStripToCanvas(c2, { isThumb: false, scale: 0.78 });
       const c3 = document.getElementById('preview-canvas-step3');
       if (c3) renderStripToCanvas(c3, { isThumb: false, scale: 1.0 });
+      const cm = document.getElementById('preview-canvas-step3-mobile');
+      if (cm && !document.getElementById('step3-mobile-preview-body').classList.contains('view-hidden')) renderStripToCanvas(cm, { isThumb: false, scale: 0.5 });
       updateProgressDots();
     }
 

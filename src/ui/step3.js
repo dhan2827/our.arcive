@@ -20,9 +20,12 @@ export function renderStep3Controls() {
       document.getElementById('live-photo-hint').textContent = hasLive ? 'Semua pose bergerak bersama dalam bingkai.' : 'Khusus foto dari kamera';
       const photoButtons = document.getElementById('step3-photo-buttons');
       const targets = document.getElementById('step3-slot-targets');
+      const mobileTargets = document.getElementById('step3-mobile-slot-targets');
       document.querySelector('.step3-print-wrap').style.setProperty('--frame-ratio', frameForCrop ? frameForCrop.canvasWidth / frameForCrop.canvasHeight : 1);
+      document.querySelector('.step3-mobile-print-wrap').style.setProperty('--frame-ratio', frameForCrop ? frameForCrop.canvasWidth / frameForCrop.canvasHeight : 1);
       photoButtons.replaceChildren();
       targets.replaceChildren();
+      mobileTargets.replaceChildren();
       frameForCrop?.slots.forEach((slot, index) => {
         const hasPhoto = Boolean(state.slots[index]?.dataUrl);
         const button = document.createElement('button');
@@ -44,6 +47,8 @@ export function renderStep3Controls() {
           target.style.height = `${slot.h / frameForCrop.canvasHeight * 100}%`;
           target.onclick = () => openCropEditor(index);
           targets.append(target);
+          mobileTargets.append(target.cloneNode(true));
+          mobileTargets.lastChild.onclick = () => openCropEditor(index);
         }
       });
       const fp = document.getElementById('step3-filter-pills');
@@ -55,6 +60,16 @@ export function renderStep3Controls() {
           ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-terracotta text-ivory'
           : 'px-3 py-1.5 rounded-full text-xs bg-darkroom/40 border border-cream/15 hover:border-cream/40';
         b.textContent = v.name;
+        const thumb = document.createElement('span');
+        thumb.className = 'step3-filter-thumb';
+        if (state.slots[0]?.dataUrl) {
+          const image = document.createElement('img');
+          image.src = state.slots[0].dataUrl;
+          image.alt = '';
+          image.style.filter = v.css;
+          thumb.append(image);
+        } else thumb.style.background = k === 'asli' ? '#EBD9A8' : '#C95B3D';
+        b.prepend(thumb);
         b.onclick = () => { state.filter = k; renderStep3Controls(); refreshAllPreviews(); };
         fp.appendChild(b);
       });

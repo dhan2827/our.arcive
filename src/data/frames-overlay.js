@@ -122,11 +122,14 @@ export async function renderFramedPhoto(canvas, frameMeta, photos, opts = {}) {
   canvas.width = W * scale;
   canvas.height = H * scale;
   const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.save();
   ctx.scale(scale, scale);
 
-  // 1. Latar tipis khusus slot (biar sudut transparan luar frame tetap transparan!)
-  ctx.clearRect(0, 0, W, H);
+  // Opaque paper base keeps the outside edge straight even where source PNG is translucent.
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < frameMeta.slots.length; i++) {
     const s = frameMeta.slots[i];
     ctx.save();
@@ -149,14 +152,16 @@ export async function renderFramedPhoto(canvas, frameMeta, photos, opts = {}) {
     tinted.width = W;
     tinted.height = H;
     const tintCtx = tinted.getContext('2d');
-    tintCtx.drawImage(frameImg, 0, 0, W, H);
+    tintCtx.imageSmoothingEnabled = true;
+    tintCtx.imageSmoothingQuality = 'high';
+    tintCtx.drawImage(frameImg, 1, 1, W - 2, H - 2, 0, 0, W, H);
     tintCtx.globalCompositeOperation = 'source-atop';
     tintCtx.globalAlpha = 0.28;
     tintCtx.fillStyle = opts.frameTint;
     tintCtx.fillRect(0, 0, W, H);
     ctx.drawImage(tinted, 0, 0);
   } else {
-    ctx.drawImage(frameImg, 0, 0, W, H);
+    ctx.drawImage(frameImg, 1, 1, W - 2, H - 2, 0, 0, W, H);
   }
 
   if (opts.showText !== false) {

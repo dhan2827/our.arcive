@@ -253,11 +253,17 @@ export async function startWebcam() {
     function captureRawDataUrl(index = state.activeSlot) {
       const c = document.createElement('canvas');
       const slot = getSlotGeometry(state.frameId, index);
-      c.width = slot.w * 2; c.height = slot.h * 2;
+      const video = state.stream ? document.getElementById('webcam-video') : null;
+      const sourceWidth = video?.videoWidth || slot.w * 3;
+      const sourceHeight = video?.videoHeight || slot.h * 3;
+      const availableWidth = Math.min(sourceWidth, sourceHeight * slot.w / slot.h);
+      c.width = Math.max(1, Math.round(Math.min(slot.w * 3, availableWidth)));
+      c.height = Math.max(1, Math.round(c.width * slot.h / slot.w));
       const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       if (state.stream) {
-        const v = document.getElementById('webcam-video');
-        drawCoverToCanvas(ctx, v, 0, 0, c.width, c.height, state.mirror);
+        drawCoverToCanvas(ctx, video, 0, 0, c.width, c.height, state.mirror);
       } else {
         drawDemoPortraitToCtx(ctx, c.width, c.height, index, demoClock);
       }

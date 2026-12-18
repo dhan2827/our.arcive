@@ -97,11 +97,13 @@ async function renderOverlayFrame(canvas, frame, customState) {
     const geometry = frame.slots[index];
     const slot = slots[index];
     const prepared = document.createElement('canvas');
-    prepared.width = geometry.w;
-    prepared.height = geometry.h;
+    prepared.width = Math.round(geometry.w * scale);
+    prepared.height = Math.round(geometry.h * scale);
     const ctx = prepared.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.filter = `brightness(${slot.brightness ?? 100}%) contrast(${slot.contrast ?? 100}%)`;
-    drawPhotoCrop(ctx, image, 0, 0, geometry.w, geometry.h, slot);
+    drawPhotoCrop(ctx, image, 0, 0, prepared.width, prepared.height, slot);
     return prepared;
   });
   const output = document.createElement('canvas');
@@ -118,7 +120,10 @@ async function renderOverlayFrame(canvas, frame, customState) {
   if (renderRevisions.get(canvas) !== revision) return;
   canvas.width = output.width;
   canvas.height = output.height;
-  canvas.getContext('2d').drawImage(output, 0, 0);
+  const finalCtx = canvas.getContext('2d');
+  finalCtx.imageSmoothingEnabled = true;
+  finalCtx.imageSmoothingQuality = 'high';
+  finalCtx.drawImage(output, 0, 0);
 }
 
 export function drawCoverImage(ctx, img, x, y, w, h, slot) {
@@ -359,7 +364,7 @@ export function drawCoverImage(ctx, img, x, y, w, h, slot) {
 export async function downloadStripPNG(isDouble = false) {
       const single = document.createElement('canvas');
       try {
-        await renderStripToCanvas(single, { isThumb: false, scale: getOverlayFrame(state.frameId) ? 1.5 : 2.4 });
+        await renderStripToCanvas(single, { isThumb: false, scale: getOverlayFrame(state.frameId)?.layout === '2x2' ? 5 / 3 : 2 });
       } catch (error) {
         console.error('Gagal merender bingkai:', error);
         showToast('Bingkai belum dapat dimuat. Coba unduh lagi.');
@@ -368,13 +373,15 @@ export async function downloadStripPNG(isDouble = false) {
       let out = single;
       if (isDouble) {
         out = document.createElement('canvas');
-        out.width = single.width * 2 + 48;
-        out.height = single.height + 40;
+        out.width = single.width * 2;
+        out.height = single.height;
         const ctx = out.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.fillStyle = '#FBF8F3';
         ctx.fillRect(0, 0, out.width, out.height);
-        ctx.drawImage(single, 12, 20);
-        ctx.drawImage(single, single.width + 36, 20);
+        ctx.drawImage(single, 0, 0);
+        ctx.drawImage(single, single.width, 0);
         ctx.strokeStyle = 'rgba(43,38,35,0.28)';
         ctx.setLineDash([8, 6]);
         ctx.beginPath(); ctx.moveTo(out.width / 2, 10); ctx.lineTo(out.width / 2, out.height - 10); ctx.stroke();

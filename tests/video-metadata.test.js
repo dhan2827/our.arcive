@@ -5,10 +5,10 @@ import { supportedVideoMime, releaseLiveClip } from '../src/engine/live-media.js
 
 test('print labels follow the actual strip and square canvas dimensions', () => {
   assert.deepEqual(printSizeInfo({ layout: '4pose', canvasWidth: 600, canvasHeight: 1800 }), {
-    label: '5 × 15 cm', detail: '2×6″ · 900×2700 px',
+    label: '5 × 15 cm', detail: '2×6″ · 1200×3600 px',
   });
   assert.deepEqual(printSizeInfo({ layout: '2x2', canvasWidth: 1200, canvasHeight: 1200 }), {
-    label: '10 × 10 cm', detail: 'proporsional · 1800×1800 px',
+    label: '10 × 10 cm', detail: 'proporsional · 2000×2000 px',
   });
 });
 

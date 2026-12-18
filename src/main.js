@@ -40,6 +40,13 @@ renderLandingFrameGrid();
 setDownloadToast(showToast);
 initDecision();
 initExportResult();
+document.getElementById('step3-preview-toggle').addEventListener('click', event => {
+  const body = document.getElementById('step3-mobile-preview-body');
+  const hidden = body.classList.toggle('view-hidden');
+  event.currentTarget.textContent = hidden ? 'Tampilkan Preview' : 'Sembunyikan Preview';
+  event.currentTarget.setAttribute('aria-expanded', String(!hidden));
+  if (!hidden) refreshAllPreviews();
+});
 document.getElementById('retake-all-btn').addEventListener('click', confirmResetAllPoses);
 initCropEditor();
 initializeRouting();
