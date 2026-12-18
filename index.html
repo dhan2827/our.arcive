@@ -767,6 +767,7 @@
             <button onclick="downloadStripPNG(false)" class="step3-primary-export btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
               ↓ Unduh Strip PNG HD
             </button>
+            <p id="step3-print-detail" class="text-center text-[10px] studio-muted"></p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button onclick="downloadStripPNG(true)" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">
                 Unduh Lembar Cetak 2×
@@ -788,6 +789,7 @@
             <div class="bg-ivory border-2 border-espresso rounded-xl py-1.5 px-3 text-center">
               <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-espresso uppercase">• LIVE PRINT •</span>
               <p class="text-[10px] text-espresso/75 mt-0.5">Ketuk foto untuk geser atau zoom</p>
+              <p id="step3-print-size" class="text-[10px] font-semibold text-espresso mt-0.5"></p>
             </div>
             <div class="printer-window rounded-2xl p-4 sm:p-6 flex items-center justify-center min-h-[420px]">
               <div class="step3-print-wrap">
@@ -797,6 +799,11 @@
               <button onclick="openFullscreenPreview()" class="absolute bottom-3 right-3 bg-ivory hover:bg-butter text-espresso border-[1.5px] border-espresso rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold shadow-[2px_2px_0_#2B2623]">
                 ⤢ Layar Penuh
               </button>
+            </div>
+            <div class="live-photo-actions">
+              <button id="live-photo-download" type="button" onclick="downloadLivePhoto()" class="btn-ivory rounded-xl px-4 py-2.5 text-xs font-bold">Unduh Live Photo (5 dtk)</button>
+              <span id="live-photo-hint">Khusus foto dari kamera</span>
+              <p id="live-photo-status" role="status" aria-live="polite"></p>
             </div>
           </div>
           <p class="text-center font-mono text-[11px] studio-muted">
@@ -873,7 +880,7 @@
         <canvas id="slideshow-canvas" width="640" height="480" class="w-full h-full object-cover"></canvas>
       </div>
       <div class="flex flex-wrap justify-center gap-2">
-        <button onclick="recordSlideshowWebM()" class="btn-terra rounded-full px-5 py-2 text-xs font-bold">Rekam WebM</button>
+        <button id="slideshow-download" onclick="downloadSlideshow()" class="btn-terra rounded-full px-5 py-2 text-xs font-bold">Unduh Slideshow (5 dtk)</button>
         <button onclick="closeSlideshowModal()" class="btn-ivory rounded-full px-5 py-2 text-xs font-bold">Tutup</button>
       </div>
       <p id="slideshow-status" class="font-mono text-[10px] text-taupe"></p>

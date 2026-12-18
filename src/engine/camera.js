@@ -6,8 +6,11 @@ import { goToStep } from '../ui/studio.js';
 import { getSlotGeometry } from '../data/slot-geometry.js';
 import { drawCoverToCanvas } from '../data/frames-overlay.js';
 import { syncPosePreview } from '../ui/step2.js';
+import { recordPoseClip, releaseLiveClip, releaseLiveClips } from './live-media.js';
 
 let audioCtx = null;
+let captureEpoch = 0;
+let activeCaptureController = null;
     function getAC() {
       if (!state.soundOn) return null;
       try {
@@ -154,6 +157,7 @@ const DEMO_POSES = [
     }
 
     export function loadDemoPosesIntoSlots(jumpToPreview = false) {
+      releaseLiveClips(state.slots);
       const count = LAYOUTS[state.layout].count;
       state.slots = Array.from({ length: count }, (_, i) => ({
         dataUrl: generateDemoDataUrl(i),
@@ -194,6 +198,8 @@ export async function startWebcam() {
     }
 
     export function stopWebcam() {
+      captureEpoch++;
+      activeCaptureController?.abort();
       if (state.stream) {
         state.stream.getTracks().forEach(t => t.stop());
         state.stream = null;
@@ -283,34 +289,48 @@ export async function startWebcam() {
       if (state.isCapturing) return;
       state.isCapturing = true;
       if (!state.stream && !state.demoStream) startDemoStream();
-      await runCountdown(state.timerSec);
+      const epoch = captureEpoch;
+      const controller = new AbortController();
+      activeCaptureController = controller;
+      const index = state.activeSlot;
+      const clipPromise = state.stream ? recordPoseClip(document.getElementById('webcam-video'), state.frameId, index, state.mirror, 2700, controller.signal) : Promise.resolve(null);
+      const [, clip] = await Promise.all([runCountdown(state.timerSec), clipPromise]);
+      if (epoch !== captureEpoch) { releaseLiveClip({ liveClip: clip }); state.isCapturing = false; activeCaptureController = null; return; }
       triggerFlash();
-      state.slots[state.activeSlot] = { dataUrl: captureRawDataUrl(), zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+      releaseLiveClip(state.slots[index]);
+      state.slots[index] = { dataUrl: captureRawDataUrl(index), liveClip: clip, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
       const nextEmpty = state.slots.findIndex(s => !s);
       if (nextEmpty !== -1) state.activeSlot = nextEmpty;
       renderStep2Slots();
       refreshAllPreviews();
       showToast('Foto tersimpan!');
       state.isCapturing = false;
+      activeCaptureController = null;
     }
 
     export async function captureAllSlots() {
       if (state.isCapturing) return;
       state.isCapturing = true;
       if (!state.stream && !state.demoStream) startDemoStream();
+      const epoch = captureEpoch;
+      const controller = new AbortController();
+      activeCaptureController = controller;
       for (let i = 0; i < state.slots.length; i++) {
         if (!state.slots[i]) {
           state.activeSlot = i;
           renderStep2Slots();
-          await runCountdown(state.timerSec);
+          const clipPromise = state.stream ? recordPoseClip(document.getElementById('webcam-video'), state.frameId, i, state.mirror, 2700, controller.signal) : Promise.resolve(null);
+          const [, clip] = await Promise.all([runCountdown(state.timerSec), clipPromise]);
+          if (epoch !== captureEpoch) { releaseLiveClip({ liveClip: clip }); break; }
           triggerFlash();
-          state.slots[i] = { dataUrl: captureRawDataUrl(), zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
+          state.slots[i] = { dataUrl: captureRawDataUrl(i), liveClip: clip, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
           renderStep2Slots();
           refreshAllPreviews();
           await new Promise(r => setTimeout(r, 300));
         }
       }
       state.isCapturing = false;
+      activeCaptureController = null;
       showToast('Semua pose selesai!');
     }
 
@@ -322,6 +342,7 @@ export async function startWebcam() {
         reader.onload = ev => {
           const emptyIdx = state.slots.findIndex(s => !s);
           const idx = emptyIdx !== -1 ? emptyIdx : state.activeSlot;
+          releaseLiveClip(state.slots[idx]);
           state.slots[idx] = { dataUrl: ev.target.result, zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false };
           state.activeSlot = idx;
           renderStep2Slots();

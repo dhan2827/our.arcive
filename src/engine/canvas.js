@@ -89,7 +89,7 @@ async function renderOverlayFrame(canvas, frame, customState) {
   const slots = customState.slots || state.slots;
   const [frameImage, ...images] = await Promise.all([
     frameImageFor(frame),
-    ...frame.slots.map((_, i) => slots[i]?.dataUrl ? photoImageFor(slots[i].dataUrl) : null),
+    ...frame.slots.map((_, i) => customState.liveSources?.[i] || (slots[i]?.dataUrl ? photoImageFor(slots[i].dataUrl) : null)),
   ]);
   const photos = images.map((image, index) => {
     if (!image) return null;
@@ -389,28 +389,4 @@ export async function downloadStripPNG(isDouble = false) {
       const layout = { '3': '3 Pose', '4': '4 Pose', grid: 'Grid 2x2' }[state.layout];
       const color = state.customColor || COLOR_PRESETS.find(preset => preset.key === state.colorPreset)?.hex || frame?.accent || '#C95B3D';
       void recordExport({ frameId: state.frameId, frameName: frame?.name || FRAMES.find(item => item.id === state.frameId)?.name || state.frameId, layout, color }).catch(() => {});
-    }
-
-
-export function recordSlideshowWebM() {
-      const status = document.getElementById('slideshow-status');
-      if (typeof MediaRecorder === 'undefined') {
-        status.textContent = 'Browser ini belum mendukung rekaman WebM.';
-        return;
-      }
-      const c = document.getElementById('slideshow-canvas');
-      const stream = c.captureStream(15);
-      const mr = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      const chunks = [];
-      mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      mr.onstop = () => {
-        const a = document.createElement('a');
-        a.download = 'our-arcive-slideshow.webm';
-        a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
-        a.click();
-        status.textContent = 'our-arcive-slideshow.webm berhasil diunduh!';
-      };
-      status.textContent = 'Merekam 3 detik...';
-      mr.start();
-      setTimeout(() => mr.stop(), 3000);
     }

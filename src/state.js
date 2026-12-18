@@ -1,6 +1,7 @@
 
 
 import { OVERLAY_FRAMES, getOverlayFrame, MANIFEST_TO_LAYOUT } from './data/overlay-frames.js';
+import { releaseLiveClips } from './engine/live-media.js';
 
 const defaultEdit = () => ({
   filter: 'asli', colorPreset: 'default', customColor: null,
@@ -53,6 +54,7 @@ export function persistFrameEdits() {
 export function selectFrame(frameId) {
   const frame = getOverlayFrame(frameId);
   if (!frame) return false;
+  if (frameId !== state.frameId) releaseLiveClips(state.slots);
   persistFrameEdits();
   state.frameId = frame.id;
   state.layout = MANIFEST_TO_LAYOUT[frame.layout];

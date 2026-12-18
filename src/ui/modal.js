@@ -7,6 +7,7 @@ import { renderStep2Slots } from './step2.js';
 import { renderStudioFrameGrid } from './studio.js';
 import { renderStep3Controls } from './step3.js';
 import { goToStep } from './studio.js';
+import { exportSlideshow, cancelVideoExport } from '../engine/video-export.js';
 
 export function openLayoutModal() {
       const frame = getOverlayFrame(state.frameId);
@@ -83,6 +84,20 @@ export function openFullscreenPreview() {
       document.getElementById('modal-slideshow').classList.remove('view-hidden');
     }
     export function closeSlideshowModal() {
+      cancelVideoExport();
       clearInterval(slideInterval);
       document.getElementById('modal-slideshow').classList.add('view-hidden');
     }
+
+export async function downloadSlideshow() {
+  const button = document.getElementById('slideshow-download');
+  const status = document.getElementById('slideshow-status');
+  button.disabled = true;
+  status.textContent = 'Menyiapkan video... 0%';
+  try {
+    await exportSlideshow(percent => { status.textContent = `Menyiapkan video... ${percent}%`; });
+    status.textContent = 'Slideshow berhasil diunduh.';
+  } catch (error) {
+    status.textContent = error.name === 'AbortError' ? 'Dibatalkan.' : error.message;
+  } finally { button.disabled = false; }
+}

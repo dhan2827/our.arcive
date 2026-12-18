@@ -490,6 +490,11 @@
     #active-photo-preview { background-size: cover; background-position: center; }
     @media (max-width: 639px) { .camera-preview-bounds { height: min(44svh, 370px); } }
     .view-hidden { display: none !important; }
+    .live-photo-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px 10px; text-align: center; }
+    .live-photo-actions button { min-height: 44px; }
+    .live-photo-actions button:disabled { opacity: .55; cursor: not-allowed; }
+    .live-photo-actions span, .live-photo-actions p { color: #2B2623; font: 700 10px 'Space Mono',monospace; }
+    .live-photo-actions p { flex-basis: 100%; margin: 0; }
 
     /* Admin console: scoped to /admin so the public design stays untouched. */
     #page-admin { min-height: 100vh; background: #1E1916; color: #F5EFE6; font-family: 'Plus Jakarta Sans', sans-serif; }

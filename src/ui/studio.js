@@ -5,16 +5,20 @@ import { refreshAllPreviews } from './shared.js';
 import { renderStep2Slots } from './step2.js';
 import { renderStep3Controls } from './step3.js';
 import { showAdmin, hideAdmin } from './admin.js';
+import { releaseLiveClips } from '../engine/live-media.js';
+import { cancelVideoExport } from '../engine/video-export.js';
 
 const STEP_PATHS = { 1: '/pilih-frame', 2: '/kamera', 3: '/edit' };
 const PATH_STEPS = { '/pilih-frame': 1, '/kamera': 2, '/edit': 3 };
 let activePath = null;
 
 function renderPath(path, { smooth = false, guide = false } = {}) {
+  if (activePath === '/edit' && path !== '/edit') cancelVideoExport();
   if (activePath === '/kamera' && path !== '/kamera') {
     stopWebcam();
     stopDemoStream();
   }
+  if (activePath && ['/pilih-frame', '/kamera', '/edit'].includes(activePath) && !['/pilih-frame', '/kamera', '/edit'].includes(path)) releaseLiveClips(state.slots);
   activePath = path;
   const admin = path === '/admin';
   document.getElementById('page-admin').classList.toggle('view-hidden', !admin);

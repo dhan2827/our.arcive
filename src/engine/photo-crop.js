@@ -1,8 +1,8 @@
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export function cropMetrics(image, width, height, crop = {}) {
-  const sourceWidth = image.naturalWidth || image.width;
-  const sourceHeight = image.naturalHeight || image.height;
+  const sourceWidth = image.naturalWidth || image.videoWidth || image.width;
+  const sourceHeight = image.naturalHeight || image.videoHeight || image.height;
   const rotation = ((crop.rotation || 0) % 360 + 360) % 360;
   const quarterTurn = rotation === 90 || rotation === 270;
   const rotatedWidth = quarterTurn ? sourceHeight : sourceWidth;
@@ -18,8 +18,8 @@ export function cropMetrics(image, width, height, crop = {}) {
 
 export function drawPhotoCrop(ctx, image, x, y, width, height, crop = {}) {
   const { scale, rotation, maxX, maxY } = cropMetrics(image, width, height, crop);
-  const sourceWidth = image.naturalWidth || image.width;
-  const sourceHeight = image.naturalHeight || image.height;
+  const sourceWidth = image.naturalWidth || image.videoWidth || image.width;
+  const sourceHeight = image.naturalHeight || image.videoHeight || image.height;
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, width, height);

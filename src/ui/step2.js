@@ -4,6 +4,7 @@ import { refreshAllPreviews } from './shared.js';
 import { loadDemoPosesIntoSlots } from '../engine/camera.js';
 import { goToStep } from './studio.js';
 import { getSlotRatio } from '../data/slot-geometry.js';
+import { releaseLiveClip } from '../engine/live-media.js';
 
 export function syncPosePreview() {
   const frame = document.getElementById('camera-preview-frame');
@@ -80,6 +81,7 @@ export function renderStep2Slots() {
       refreshAllPreviews();
     }
     export function clearActiveSlot() {
+      releaseLiveClip(state.slots[state.activeSlot]);
       state.slots[state.activeSlot] = null;
       renderStep2Slots();
       refreshAllPreviews();

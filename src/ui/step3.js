@@ -4,9 +4,20 @@ import { getOverlayFrame } from '../data/overlay-frames.js';
 import { refreshAllPreviews } from './shared.js';
 import { goToStep } from './studio.js';
 import { openCropEditor } from './crop.js';
+import { releaseLiveClips } from '../engine/live-media.js';
+import { exportLivePhoto } from '../engine/video-export.js';
+import { printSizeInfo } from '../data/print-size.js';
 
 export function renderStep3Controls() {
       const frameForCrop = getOverlayFrame(state.frameId);
+      const printSize = printSizeInfo(frameForCrop);
+      document.getElementById('step3-print-size').textContent = `Ukuran cetak: ${printSize.label} (${printSize.detail.split(' · ')[0]})`;
+      document.getElementById('step3-print-detail').textContent = `${printSize.label} · ${printSize.detail}`;
+      const liveButton = document.getElementById('live-photo-download');
+      const hasLive = state.slots.some(slot => slot?.liveClip?.url);
+      liveButton.disabled = !hasLive;
+      liveButton.title = hasLive ? 'Unduh bingkai bergerak 5 detik' : 'Khusus foto dari kamera';
+      document.getElementById('live-photo-hint').textContent = hasLive ? 'Semua pose bergerak bersama dalam bingkai.' : 'Khusus foto dari kamera';
       const photoButtons = document.getElementById('step3-photo-buttons');
       const targets = document.getElementById('step3-slot-targets');
       document.querySelector('.step3-print-wrap').style.setProperty('--frame-ratio', frameForCrop ? frameForCrop.canvasWidth / frameForCrop.canvasHeight : 1);
@@ -106,7 +117,21 @@ export function resetCurrentFrame() {
   refreshAllPreviews();
 }
 
+export async function downloadLivePhoto() {
+  const button = document.getElementById('live-photo-download');
+  const status = document.getElementById('live-photo-status');
+  button.disabled = true;
+  status.textContent = 'Menyiapkan video... 0%';
+  try {
+    await exportLivePhoto(percent => { status.textContent = `Menyiapkan video... ${percent}%`; });
+    status.textContent = 'Live Photo berhasil diunduh.';
+  } catch (error) {
+    status.textContent = error.name === 'AbortError' ? 'Dibatalkan.' : error.message;
+  } finally { renderStep3Controls(); }
+}
+
 export function startNewSession() {
+      releaseLiveClips(state.slots);
       state.slots = Array.from({ length: LAYOUTS[state.layout].count }, () => null);
       state.activeSlot = 0;
       goToStep(1);
