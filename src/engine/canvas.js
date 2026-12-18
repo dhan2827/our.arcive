@@ -5,6 +5,7 @@ import { showToast } from '../ui/shared.js';
 import { getOverlayFrame } from '../data/overlay-frames.js';
 import { loadImage, renderFramedPhoto } from '../data/frames-overlay.js';
 import { drawPhotoCrop } from './photo-crop.js';
+import { recordExport } from '../data/admin-api.js';
 
 const frameImagePromises = new Map();
 const photoImagePromises = new Map();
@@ -384,6 +385,10 @@ export async function downloadStripPNG(isDouble = false) {
       a.href = out.toDataURL('image/png');
       a.click();
       showToast('Berhasil diunduh!');
+      const frame = getOverlayFrame(state.frameId);
+      const layout = { '3': '3 Pose', '4': '4 Pose', grid: 'Grid 2x2' }[state.layout];
+      const color = state.customColor || COLOR_PRESETS.find(preset => preset.key === state.colorPreset)?.hex || frame?.accent || '#C95B3D';
+      void recordExport({ frameId: state.frameId, frameName: frame?.name || FRAMES.find(item => item.id === state.frameId)?.name || state.frameId, layout, color }).catch(() => {});
     }
 
 

@@ -4,6 +4,7 @@ import { stopWebcam, stopDemoStream } from '../engine/camera.js';
 import { refreshAllPreviews } from './shared.js';
 import { renderStep2Slots } from './step2.js';
 import { renderStep3Controls } from './step3.js';
+import { showAdmin, hideAdmin } from './admin.js';
 
 const STEP_PATHS = { 1: '/pilih-frame', 2: '/kamera', 3: '/edit' };
 const PATH_STEPS = { '/pilih-frame': 1, '/kamera': 2, '/edit': 3 };
@@ -15,14 +16,25 @@ function renderPath(path, { smooth = false, guide = false } = {}) {
     stopDemoStream();
   }
   activePath = path;
+  const admin = path === '/admin';
+  document.getElementById('page-admin').classList.toggle('view-hidden', !admin);
+  let robots = document.querySelector('meta[name="robots"]');
+  if (admin) {
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.append(robots); }
+    robots.content = 'noindex, nofollow';
+    showAdmin();
+  } else {
+    robots?.remove();
+    hideAdmin();
+  }
   const step = PATH_STEPS[path];
   const studio = Boolean(step);
-  document.getElementById('page-landing').classList.toggle('view-hidden', studio);
+  document.getElementById('page-landing').classList.toggle('view-hidden', studio || admin);
   document.getElementById('page-studio').classList.toggle('view-hidden', !studio);
   document.body.classList.toggle('studio-mode', studio);
   document.body.classList.toggle('theme-darkroom', studio && state.theme === 'darkroom');
   document.body.classList.toggle('theme-paper', studio && state.theme === 'paper');
-  document.title = `${studio ? ['','Pilih Bingkai','Ambil Pose','Sentuhan Akhir'][step] : path === '/panduan' ? 'Panduan' : 'Beranda'} — our.arcive`;
+  document.title = `${admin ? 'Admin Console' : studio ? ['','Pilih Bingkai','Ambil Pose','Sentuhan Akhir'][step] : path === '/panduan' ? 'Panduan' : 'Beranda'} — our.arcive`;
   if (studio) {
     state.step = step;
     document.getElementById('studio-back-btn').setAttribute('aria-label', step === 1 ? 'Kembali ke Beranda' : step === 2 ? 'Kembali ke Pilih Bingkai' : 'Kembali ke Ambil Pose');
@@ -32,6 +44,8 @@ function renderPath(path, { smooth = false, guide = false } = {}) {
     if (step === 3) renderStep3Controls();
     refreshAllPreviews();
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  } else if (admin) {
+    window.scrollTo({ top: 0, behavior: 'auto' });
   } else if (guide) {
     requestAnimationFrame(() => document.getElementById('cara-kerja').scrollIntoView({ behavior: 'smooth' }));
   } else {
@@ -50,13 +64,13 @@ export function initializeRouting() {
   const legacyGuide = location.hash === '#cara-kerja';
   if (location.hash === '#studio') path = '/pilih-frame';
   else if (legacyGuide) path = '/';
-  if (!(path in PATH_STEPS) && path !== '/' && path !== '/panduan') path = '/';
+  if (!(path in PATH_STEPS) && !['/', '/panduan', '/admin'].includes(path)) path = '/';
   if (path === '/edit' && !state.slots.some(Boolean)) path = '/pilih-frame';
   if (location.pathname !== path || location.hash) history.replaceState(null, '', path);
   renderPath(path, { guide: legacyGuide || path === '/panduan' });
   window.addEventListener('popstate', () => {
     let next = location.pathname.replace(/\/+$/, '') || '/';
-    if (!(next in PATH_STEPS) && next !== '/' && next !== '/panduan') next = '/';
+    if (!(next in PATH_STEPS) && !['/', '/panduan', '/admin'].includes(next)) next = '/';
     if (next === '/edit' && !state.slots.some(Boolean)) next = '/pilih-frame';
     if (location.pathname !== next || location.hash) history.replaceState(null, '', next);
     renderPath(next, { guide: next === '/panduan' });
