@@ -2,10 +2,10 @@ import { state } from '../state.js';
 import { getOverlayFrame } from '../data/overlay-frames.js';
 import { getSlotGeometry } from '../data/slot-geometry.js';
 import { drawCoverToCanvas, loadImage } from '../data/frames-overlay.js';
-import { FILTERS } from '../data/frames.js';
 import { drawPhotoCrop } from './photo-crop.js';
 import { renderStripToCanvas } from './canvas.js';
 import { supportedVideoMime } from './live-media.js';
+import { applyAnalogFilter } from './analog-filter.js';
 import { saveExportFile, exportFilename } from './download.js';
 
 let activeController = null;
@@ -89,8 +89,8 @@ export async function exportSlideshow(onProgress) {
       const prepared = document.createElement('canvas');
       prepared.width = geometry.w; prepared.height = geometry.h;
       const context = prepared.getContext('2d');
-      context.filter = FILTERS[state.filter]?.css || 'none';
       drawPhotoCrop(context, image, 0, 0, geometry.w, geometry.h, slot);
+      applyAnalogFilter(context, geometry.w, geometry.h, state.filter, slot);
       return prepared;
     }));
     const canvas = document.createElement('canvas');

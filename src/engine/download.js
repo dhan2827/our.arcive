@@ -12,7 +12,7 @@ export function detectPlatform(nav = navigator) {
 
 export function exportFilename(basename, mime) {
   const extension = mime.startsWith('video/mp4') ? 'mp4' : mime.startsWith('video/') ? 'webm' : mime === 'image/jpeg' ? 'jpg' : 'png';
-  return `${basename}.${extension}`;
+  return `${basename.replace(/\.(?:png|jpe?g|webm|mp4)$/i, '')}.${extension}`;
 }
 
 let current = null;

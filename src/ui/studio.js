@@ -1,5 +1,5 @@
 import { state, selectFrame } from '../state.js';
-import { CATEGORY_LABELS, FRAME_CATEGORIES, filterOverlayFrames, getOverlayFrame } from '../data/overlay-frames.js';
+import { CATEGORY_LABELS, FRAME_CATEGORIES, filterOverlayFrames, getOverlayFrame, LAYOUT_KEYS, LAYOUT_LABELS } from '../data/overlay-frames.js';
 import { stopWebcam, stopDemoStream } from '../engine/camera.js';
 import { refreshAllPreviews } from './shared.js';
 import { renderStep2Slots, resetAllPoses } from './step2.js';
@@ -180,8 +180,7 @@ function renderChips(container, values, activeValue, labels, onSelect) {
 export function renderStudioFrameGrid() {
   const grid = document.getElementById('studio-frame-grid');
   if (!grid) return;
-  renderChips(document.getElementById('studio-layout-filters'), ['all', '3', '4', 'grid'], state.studioLayout,
-    { all: 'Semua layout', '3': '3 Pose', '4': '4 Pose', grid: 'Grid 2×2' }, setStudioLayoutFilter);
+  renderChips(document.getElementById('studio-layout-filters'), LAYOUT_KEYS, state.studioLayout, LAYOUT_LABELS, setStudioLayoutFilter);
   renderChips(document.getElementById('studio-category-filters'), ['all', ...FRAME_CATEGORIES], state.studioCat,
     { all: 'Semua kategori', ...CATEGORY_LABELS }, setStudioCategoryFilter);
   const frames = filterOverlayFrames(state.studioLayout, state.studioCat);
@@ -200,7 +199,7 @@ export function renderStudioFrameGrid() {
       refreshAllPreviews();
     });
     const image = document.createElement('img');
-    image.src = frame.file;
+    image.src = frame.thumbnail;
     image.alt = '';
     image.loading = 'lazy';
     image.className = 'frame-gallery-art';

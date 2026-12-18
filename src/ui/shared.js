@@ -1,5 +1,4 @@
 import { state, setImageLoadCallback, persistFrameEdits, isFrameEdited } from '../state.js';
-import { LAYOUTS } from '../data/frames.js';
 import { renderStripToCanvas } from '../engine/canvas.js';
 
 let toastTimer = null;
@@ -25,19 +24,20 @@ export function refreshAllPreviews() {
       persistFrameEdits();
       const editStatus = document.getElementById('step3-edit-status');
       if (editStatus) editStatus.textContent = isFrameEdited() ? 'Mode kustom aktif' : 'Desain bawaan frame';
+      if (!document.body.classList.contains('studio-mode')) return;
       const c1 = document.getElementById('preview-canvas-step1');
-      if (c1) renderStripToCanvas(c1, { isThumb: false, scale: 0.72 });
+      if (c1 && state.step === 1) renderStripToCanvas(c1, { isThumb: false, scale: 0.45 });
       const c2 = document.getElementById('preview-canvas-step2');
-      if (c2) renderStripToCanvas(c2, { isThumb: false, scale: 0.78 });
+      if (c2 && state.step === 2) renderStripToCanvas(c2, { isThumb: false, scale: 0.45 });
       const c3 = document.getElementById('preview-canvas-step3');
-      if (c3) renderStripToCanvas(c3, { isThumb: false, scale: 1.0 });
+      if (c3 && state.step === 3) renderStripToCanvas(c3, { isThumb: false, scale: window.matchMedia('(max-width: 639px)').matches ? 0.45 : 0.75 });
       const cm = document.getElementById('preview-canvas-step3-mobile');
-      if (cm && !document.getElementById('step3-mobile-preview-body').classList.contains('view-hidden')) renderStripToCanvas(cm, { isThumb: false, scale: 0.5 });
+      if (cm && state.step === 3 && !document.getElementById('step3-mobile-preview-body').classList.contains('view-hidden')) renderStripToCanvas(cm, { isThumb: false, scale: 0.35 });
       updateProgressDots();
     }
 
     export function updateProgressDots() {
-      const count = LAYOUTS[state.layout].count;
+      const count = state.slots.length;
       const filled = state.slots.filter(Boolean).length;
       const html = Array.from({ length: count }, (_, i) =>
         `<span class="w-2.5 h-2.5 rounded-full border border-espresso ${state.slots[i] ? 'bg-ivory' : 'bg-espresso/30'}"></span>`

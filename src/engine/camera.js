@@ -1,5 +1,4 @@
 import { state, releaseLoadedImage } from '../state.js';
-import { LAYOUTS } from '../data/frames.js';
 import { showToast, refreshAllPreviews } from '../ui/shared.js';
 import { renderStep2Slots } from '../ui/step2.js';
 import { goToStep } from '../ui/studio.js';
@@ -159,7 +158,7 @@ const DEMO_POSES = [
     export function loadDemoPosesIntoSlots(jumpToPreview = false) {
       releaseLiveClips(state.slots);
       state.slots.forEach(slot => releaseLoadedImage(slot?.dataUrl));
-      const count = LAYOUTS[state.layout].count;
+      const count = state.slots.length;
       state.slots = Array.from({ length: count }, (_, i) => ({
         dataUrl: generateDemoDataUrl(i),
         zoom: 1, panX: 0, panY: 0, brightness: 100, contrast: 100, rotation: 0, flipX: false

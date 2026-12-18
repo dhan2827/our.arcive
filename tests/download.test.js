@@ -14,4 +14,5 @@ test('export filename follows encoded video type', () => {
   assert.equal(exportFilename('our-arcive-live', 'video/webm'), 'our-arcive-live.webm');
   assert.equal(exportFilename('our-arcive-strip', 'image/png'), 'our-arcive-strip.png');
   assert.equal(exportFilename('our-arcive-strip', 'image/jpeg'), 'our-arcive-strip.jpg');
+  assert.equal(exportFilename('our-arcive-strip.png', 'image/jpeg'), 'our-arcive-strip.jpg');
 });

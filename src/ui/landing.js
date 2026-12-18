@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { HERO_STRIP_THEMES } from '../data/frames.js';
-import { CATEGORY_LABELS, FRAME_CATEGORIES, filterOverlayFrames, MANIFEST_TO_LAYOUT } from '../data/overlay-frames.js';
+import { CATEGORY_LABELS, FRAME_CATEGORIES, filterOverlayFrames, frameLayoutKey, LAYOUT_KEYS, LAYOUT_LABELS, OVERLAY_FRAMES } from '../data/overlay-frames.js';
 import { selectFrame } from '../state.js';
 import { playShutterSFX, playMotorEjectSFX } from '../engine/camera.js';
 import { enterStudio } from './studio.js';
@@ -72,8 +72,7 @@ function renderFilterChips(container, values, selected, onSelect, labels) {
 export function renderLandingFrameGrid() {
   const grid = document.getElementById('landing-frame-grid');
   if (!grid) return;
-  renderFilterChips(document.getElementById('landing-layout-filters'), ['all', '3', '4', 'grid'], state.landingLayout, filterLandingLayout,
-    { all: 'Semua layout', '3': '3 Pose', '4': '4 Pose', grid: 'Grid 2×2' });
+  renderFilterChips(document.getElementById('landing-layout-filters'), LAYOUT_KEYS, state.landingLayout, filterLandingLayout, LAYOUT_LABELS);
   renderFilterChips(document.getElementById('landing-filter-chips'), ['all', ...FRAME_CATEGORIES], state.landingCat, filterLandingFrames,
     { all: 'Semua kategori', ...CATEGORY_LABELS });
   const frames = filterOverlayFrames(state.landingLayout, state.landingCat);
@@ -85,12 +84,12 @@ export function renderLandingFrameGrid() {
     card.setAttribute('aria-label', `Pilih ${frame.name}, ${frame.poseCount} pose`);
     card.addEventListener('click', () => {
       selectFrame(frame.id);
-      state.studioLayout = MANIFEST_TO_LAYOUT[frame.layout];
+      state.studioLayout = frameLayoutKey(frame);
       state.studioCat = 'all';
       enterStudio(1);
     });
     const image = document.createElement('img');
-    image.src = frame.file;
+    image.src = frame.thumbnail;
     image.alt = '';
     image.loading = 'lazy';
     image.className = 'frame-gallery-art';
@@ -104,5 +103,5 @@ export function renderLandingFrameGrid() {
     card.append(image, meta);
     grid.append(card);
   }
-  document.getElementById('landing-frame-count').textContent = `${frames.length} dari 32 bingkai`;
+  document.getElementById('landing-frame-count').textContent = `${frames.length} dari ${OVERLAY_FRAMES.length} bingkai`;
 }

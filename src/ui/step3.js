@@ -1,6 +1,6 @@
 import { state, resetFrameEdits, isFrameEdited } from '../state.js';
-import { LAYOUTS, FILTERS, COLOR_PRESETS, STICKERS } from '../data/frames.js';
-import { getOverlayFrame } from '../data/overlay-frames.js';
+import { LAYOUTS, FILTERS, COLOR_PRESETS } from '../data/frames.js';
+import { getOverlayFrame, filterOverlayFrames } from '../data/overlay-frames.js';
 import { refreshAllPreviews } from './shared.js';
 import { goToStep } from './studio.js';
 import { openCropEditor } from './crop.js';
@@ -95,32 +95,22 @@ export function renderStep3Controls() {
       picker.oninput = e => { state.colorPreset = 'custom'; state.customColor = e.target.value; refreshAllPreviews(); };
       sw.appendChild(picker);
 
-      document.querySelectorAll('.s3-layout-btn').forEach(btn => {
+      const layoutWrap = document.getElementById('step3-layout-buttons');
+      layoutWrap.replaceChildren();
+      Object.values(LAYOUTS).forEach(layout => {
+        if (!filterOverlayFrames(layout.id).length) return;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.dataset.l = layout.id; btn.textContent = layout.name;
+        btn.onclick = () => window.setLayout(layout.id);
+        layoutWrap.append(btn);
+      });
+      document.querySelectorAll('.s3-layout-btn, #step3-layout-buttons button').forEach(btn => {
         const active = btn.dataset.l === state.layout;
         btn.className = active
           ? 's3-layout-btn rounded-xl py-2 text-xs font-bold bg-terracotta text-ivory border border-espresso'
           : 's3-layout-btn rounded-xl py-2 text-xs font-semibold bg-darkroom/40 border border-cream/15';
       });
 
-      const st = document.getElementById('step3-sticker-pills');
-      st.innerHTML = '';
-      STICKERS.forEach(s => {
-        const active = state.sticker === s.id;
-        const b = document.createElement('button');
-        b.className = active
-          ? 'px-3 py-1 rounded-full text-xs font-bold bg-terracotta text-ivory'
-          : 'px-3 py-1 rounded-full text-xs bg-darkroom/40 border border-cream/15';
-        b.textContent = s.label;
-        b.onclick = () => { state.sticker = s.id; renderStep3Controls(); refreshAllPreviews(); };
-        st.appendChild(b);
-      });
-
-      document.getElementById('input-caption').value = state.caption;
-      document.getElementById('input-subtitle').value = state.subtitle;
-      document.getElementById('input-date').value = state.dateText;
-      for (const [id, key] of [['chk-washi', 'showWashi'], ['chk-date', 'showDate'], ['chk-grain', 'showGrain'], ['chk-watermark', 'showWatermark']]) {
-        document.getElementById(id).checked = state[key];
-      }
       const frame = getOverlayFrame(state.frameId);
       document.getElementById('step3-frame-name').textContent = frame?.name || 'Bingkai terpilih';
       document.getElementById('step3-edit-status').textContent = isFrameEdited() ? 'Mode kustom aktif' : 'Desain bawaan frame';
@@ -147,7 +137,7 @@ export async function downloadLivePhoto() {
 
 export function startNewSession() {
       releaseLiveClips(state.slots);
-      state.slots = Array.from({ length: LAYOUTS[state.layout].count }, () => null);
+      state.slots = Array.from({ length: state.slots.length }, () => null);
       state.activeSlot = 0;
       goToStep(1);
     }

@@ -4,11 +4,11 @@ import { printSizeInfo } from '../src/data/print-size.js';
 import { supportedVideoMime, releaseLiveClip } from '../src/engine/live-media.js';
 
 test('print labels follow the actual strip and square canvas dimensions', () => {
-  assert.deepEqual(printSizeInfo({ layout: '4pose', canvasWidth: 600, canvasHeight: 1800 }), {
+  assert.deepEqual(printSizeInfo({ layout: 'strip', canvasWidth: 1200, canvasHeight: 3600 }), {
     label: '5 × 15 cm', detail: '2×6″ · 1200×3600 px',
   });
-  assert.deepEqual(printSizeInfo({ layout: '2x2', canvasWidth: 1200, canvasHeight: 1200 }), {
-    label: '10 × 10 cm', detail: 'proporsional · 2000×2000 px',
+  assert.deepEqual(printSizeInfo({ layout: 'poster', canvasWidth: 2400, canvasHeight: 3600 }), {
+    label: '10 × 15 cm', detail: '4R / 4×6″ · 2400×3600 px',
   });
 });
 

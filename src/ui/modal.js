@@ -1,6 +1,6 @@
 import { state, getLoadedImage, selectFrame } from '../state.js';
-import { LAYOUTS, FILTERS } from '../data/frames.js';
-import { filterOverlayFrames, getOverlayFrame, MANIFEST_TO_LAYOUT } from '../data/overlay-frames.js';
+import { LAYOUTS } from '../data/frames.js';
+import { filterOverlayFrames, getOverlayFrame, frameLayoutKey } from '../data/overlay-frames.js';
 import { renderStripToCanvas, drawCoverImage } from '../engine/canvas.js';
 import { showToast, refreshAllPreviews } from './shared.js';
 import { renderStep2Slots } from './step2.js';
@@ -8,6 +8,7 @@ import { renderStudioFrameGrid } from './studio.js';
 import { renderStep3Controls } from './step3.js';
 import { goToStep } from './studio.js';
 import { exportSlideshow, cancelVideoExport } from '../engine/video-export.js';
+import { applyAnalogFilter } from '../engine/analog-filter.js';
 
 export function openLayoutModal() {
       const frame = getOverlayFrame(state.frameId);
@@ -21,7 +22,7 @@ export function openLayoutModal() {
         btn.className = `rounded-2xl p-3.5 border-2 transition-all flex flex-col items-center gap-2.5 ${active ? 'bg-terracotta/15 border-terracotta' : 'bg-cream border-espresso/25 hover:border-terracotta'}`;
         btn.onclick = () => { setLayout(lay.id); closeLayoutModal(); goToStep(2); };
         const image = document.createElement('img');
-        image.src = example.file;
+        image.src = example.thumbnail;
         image.alt = '';
         image.className = 'max-h-[175px] w-auto max-w-full rounded-sm shadow-sm';
         const lbl = document.createElement('span');
@@ -38,7 +39,7 @@ export function openLayoutModal() {
     export function setLayout(id) {
       if (!LAYOUTS[id]) return;
       const frame = getOverlayFrame(state.frameId);
-      if (frame && MANIFEST_TO_LAYOUT[frame.layout] !== id) {
+      if (frame && frameLayoutKey(frame) !== id) {
         const next = filterOverlayFrames(id)[0];
         if (!next) return;
         selectFrame(next.id);
@@ -54,7 +55,7 @@ export function openLayoutModal() {
     }
 
 export function openFullscreenPreview() {
-      renderStripToCanvas(document.getElementById('fullscreen-canvas'), { isThumb: false, scale: 1.5 });
+      renderStripToCanvas(document.getElementById('fullscreen-canvas'), { isThumb: false, scale: 1 });
       document.getElementById('modal-fullscreen').classList.remove('view-hidden');
     }
     export function closeFullscreenPreview() { document.getElementById('modal-fullscreen').classList.add('view-hidden'); }
@@ -70,10 +71,12 @@ export function openFullscreenPreview() {
         const s = filled[idx % filled.length];
         const im = getLoadedImage(s.dataUrl);
         if (im && im.complete) {
-          ctx.save();
-          ctx.filter = FILTERS[state.filter]?.css || 'none';
-          drawCoverImage(ctx, im, 0, 0, c.width, c.height, s);
-          ctx.restore();
+          const preview = document.createElement('canvas');
+          preview.width = c.width; preview.height = c.height;
+          const photoCtx = preview.getContext('2d');
+          drawCoverImage(photoCtx, im, 0, 0, c.width, c.height, s);
+          applyAnalogFilter(photoCtx, c.width, c.height, state.filter, s);
+          ctx.drawImage(preview, 0, 0);
         }
         idx++;
       };

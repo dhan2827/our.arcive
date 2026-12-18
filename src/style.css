@@ -340,9 +340,6 @@
     .step3-filter-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .s3-layout-btn { min-height: 40px; }
     .step3-mobile-preview { display: none; }
-    .step3-optional { border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); }
-    .step3-optional summary { cursor: pointer; padding: 15px 0; font: 700 13px 'Plus Jakarta Sans', sans-serif; }
-    .step3-optional-content { display: grid; gap: 22px; padding: 4px 0 20px; }
     .step3-print-wrap { position: relative; width: min(100%, calc(520px * var(--frame-ratio, .333))); line-height: 0; }
     .step3-print-wrap canvas { display: block; width: 100%; height: auto; }
     .step3-slot-targets { position: absolute; inset: 0; pointer-events: none; }
@@ -357,7 +354,7 @@
     .crop-actions-secondary, .crop-actions-primary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
     .crop-panel button { min-height: 44px; border: 1px solid var(--ink); border-radius: 10px; font: 700 12px 'Plus Jakarta Sans', sans-serif; }
     #crop-save { background: var(--terra); color: white; border-color: var(--terra); }
-    :is(.step3-photo-button, .step3-slot-target, .crop-panel button, .step3-optional summary):focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+    :is(.step3-photo-button, .step3-slot-target, .crop-panel button):focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
     @media (max-width: 639px) {
       .step3-filter-row { flex-wrap: nowrap; align-items: center; min-height: 72px; overflow-x: auto; overflow-y: hidden; padding: 8px 2px 12px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
       .step3-filter-row button { flex: none; scroll-snap-align: start; }

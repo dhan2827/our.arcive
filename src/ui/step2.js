@@ -1,5 +1,4 @@
 import { state, releaseLoadedImage } from '../state.js';
-import { LAYOUTS } from '../data/frames.js';
 import { refreshAllPreviews, showToast } from './shared.js';
 import { loadDemoPosesIntoSlots } from '../engine/camera.js';
 import { goToStep } from './studio.js';
@@ -69,8 +68,8 @@ export function syncPosePreview() {
 export function renderStep2Slots() {
       const grid = document.getElementById('step2-slots-grid');
       if (!grid) return;
-      const count = LAYOUTS[state.layout].count;
-      grid.className = `grid gap-2.5 ${count === 3 ? 'grid-cols-3' : 'grid-cols-4'}`;
+      const count = state.slots.length;
+      grid.className = `grid gap-2.5 ${count === 1 ? 'grid-cols-1 max-w-36' : count === 2 ? 'grid-cols-2' : count === 4 ? 'grid-cols-4' : 'grid-cols-3'}`;
       grid.innerHTML = '';
       state.slots.forEach((s, i) => {
         const active = state.activeSlot === i;

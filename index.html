@@ -325,7 +325,7 @@
         <span>our.arcive</span><span class="text-terracotta">·</span>
         <span>Ruang Cetak Digital</span><span class="text-terracotta">·</span>
         <span>32 Bingkai Editable</span><span class="text-terracotta">·</span>
-        <span>3/4 Pose &amp; Grid 2×2</span><span class="text-terracotta">·</span>
+        <span>Strip &amp; Poster 4R</span><span class="text-terracotta">·</span>
         <span>Filter Analog</span><span class="text-terracotta">·</span>
         <span>Tanpa Daftar</span><span class="text-terracotta">·</span>
         <span>Privasi Terjaga</span><span class="text-terracotta">·</span>
@@ -334,7 +334,7 @@
         <span>our.arcive</span><span class="text-terracotta">·</span>
         <span>Ruang Cetak Digital</span><span class="text-terracotta">·</span>
         <span>32 Bingkai Editable</span><span class="text-terracotta">·</span>
-        <span>3/4 Pose &amp; Grid 2×2</span><span class="text-terracotta">·</span>
+        <span>Strip &amp; Poster 4R</span><span class="text-terracotta">·</span>
         <span>Filter Analog</span><span class="text-terracotta">·</span>
         <span>Tanpa Daftar</span><span class="text-terracotta">·</span>
         <span>Privasi Terjaga</span><span class="text-terracotta">·</span>
@@ -375,7 +375,7 @@
             <span class="font-serif italic font-semibold text-3xl text-terracotta block">01</span>
             <h3 class="font-serif font-semibold text-xl text-espresso">01 Pilih bingkai</h3>
             <p class="text-sm text-taupe leading-relaxed">
-              Pilih dari 32 desain bingkai our.arcive dengan layout 3 Pose, 4 Pose, atau Grid 2×2.
+              Pilih dari 24 desain bingkai our.arcive untuk 1 sampai 5 pose, dalam format strip atau poster 4R.
             </p>
           </div>
           <div class="bg-ivory border-[1.5px] border-espresso rounded-2xl p-6 sm:p-7 shadow-[4px_4px_0_#2B2623] space-y-3">
@@ -389,7 +389,7 @@
             <span class="font-serif italic font-semibold text-3xl text-terracotta block">03</span>
             <h3 class="font-serif font-semibold text-xl text-espresso">03 Cetak &amp; simpan</h3>
             <p class="text-sm text-taupe leading-relaxed">
-              Beri sentuhan filter analog, selotip washi, caption italic, lalu unduh PNG HD atau lembar cetak ganda 2×.
+              Beri sentuhan filter analog, lalu unduh PNG/JPG HD atau lembar cetak ganda 2×.
             </p>
           </div>
         </div>
@@ -701,11 +701,7 @@
 
           <div class="space-y-2">
             <h3 class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold">Tata Letak</h3>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="setLayout('3')" data-l="3" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">3 Pose</button>
-              <button onclick="setLayout('4')" data-l="4" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">4 Pose</button>
-              <button onclick="setLayout('grid')" data-l="grid" class="s3-layout-btn rounded-xl py-2 text-xs font-bold border">Grid 2×2</button>
-            </div>
+            <div id="step3-layout-buttons" class="grid grid-cols-2 gap-2"></div>
           </div>
 
           <!-- 7 Analog Filters -->
@@ -720,53 +716,7 @@
             <div class="flex flex-wrap items-center gap-2.5" id="step3-color-swatches"></div>
           </div>
 
-          <details class="step3-optional">
-            <summary>Hiasan &amp; Teks (Opsional)</summary>
-            <div class="step3-optional-content">
-          <!-- Aksesori Toggles -->
-          <div class="space-y-2">
-            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Aksesori</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
-                <span>Selotip Washi</span>
-                <input type="checkbox" id="chk-washi" onchange="state.showWashi=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
-              </label>
-              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
-                <span>Stempel Tanggal</span>
-                <input type="checkbox" id="chk-date" onchange="state.showDate=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
-              </label>
-              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
-                <span>Tekstur Film Grain</span>
-                <input type="checkbox" id="chk-grain" onchange="state.showGrain=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
-              </label>
-              <label class="flex items-center justify-between bg-darkroom/40 border border-cream/15 rounded-xl px-3 py-2 cursor-pointer">
-                <span>Watermark our.arcive</span>
-                <input type="checkbox" id="chk-watermark" onchange="state.showWatermark=this.checked;refreshAllPreviews();" class="accent-terracotta w-4 h-4" />
-              </label>
-            </div>
-          </div>
 
-          <!-- Stiker Stempel -->
-          <div class="space-y-2">
-            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Stiker Stempel</label>
-            <div id="step3-sticker-pills" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- Caption & Subtitle -->
-          <div class="space-y-2.5">
-            <label class="font-mono text-[10px] uppercase tracking-wider studio-muted font-bold block">Teks &amp; Tanggal</label>
-            <input id="input-caption" type="text" maxlength="38" placeholder="Judul kustom (opsional)"
-              oninput="state.caption=this.value;refreshAllPreviews();"
-              class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
-            <input id="input-subtitle" type="text" maxlength="32" placeholder="Subjudul kustom (opsional)"
-              oninput="state.subtitle=this.value;refreshAllPreviews();"
-              class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
-            <input id="input-date" type="text" maxlength="24" placeholder="Tanggal custom (opsional)"
-              oninput="state.dateText=this.value;refreshAllPreviews();"
-              class="w-full bg-cream text-espresso border border-espresso/30 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-terracotta" />
-          </div>
-            </div>
-          </details>
 
           <button onclick="resetCurrentFrame()" type="button" class="reset-frame-button">Reset ke Bawaan</button>
 
@@ -871,7 +821,7 @@
       <p id="modal-layout-eyebrow" class="font-mono text-[10px] tracking-[0.16em] uppercase text-taupe font-bold">ARSIP KLASIK</p>
       <h3 class="font-serif font-bold text-3xl mt-0.5">Pilih Tata Letak</h3>
       <p class="text-sm text-taupe mt-1 mb-6">Mau berapa pose di strip ini?</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="modal-layout-options"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="modal-layout-options"></div>
     </div>
   </div>
 

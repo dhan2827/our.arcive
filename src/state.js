@@ -1,12 +1,10 @@
 
 
-import { OVERLAY_FRAMES, getOverlayFrame, MANIFEST_TO_LAYOUT } from './data/overlay-frames.js';
+import { OVERLAY_FRAMES, getOverlayFrame, frameLayoutKey } from './data/overlay-frames.js';
 import { releaseLiveClips } from './engine/live-media.js';
 
 const defaultEdit = () => ({
   filter: 'asli', colorPreset: 'default', customColor: null,
-  showWashi: false, showDate: false, showGrain: false, showWatermark: false,
-  sticker: 'none', caption: '', subtitle: '', dateText: '',
 });
 
 const editKeys = Object.keys(defaultEdit());
@@ -15,24 +13,16 @@ export const state = {
       step: 1,
       theme: 'darkroom',
       frameId: OVERLAY_FRAMES[0].id,
-      layout: '4',
+      layout: frameLayoutKey(OVERLAY_FRAMES[0]),
       filter: 'asli',
       colorPreset: 'default',
       customColor: null,
-      showWashi: false,
-      showDate: false,
-      showGrain: false,
-      showWatermark: false,
-      sticker: 'none',
-      caption: '',
-      subtitle: '',
-      dateText: '',
       timerSec: 3,
       mirror: true,
       facingMode: 'user',
       soundOn: true,
       activeSlot: 0,
-      slots: [null, null, null, null],
+      slots: Array.from({ length: OVERLAY_FRAMES[0].poseCount }, () => null),
       stream: null,
       demoStream: false,
       demoRAF: null,
@@ -57,7 +47,7 @@ export function selectFrame(frameId) {
   if (frameId !== state.frameId) releaseLiveClips(state.slots);
   persistFrameEdits();
   state.frameId = frame.id;
-  state.layout = MANIFEST_TO_LAYOUT[frame.layout];
+  state.layout = frameLayoutKey(frame);
   const edits = state.editsByFrame[frame.id] || defaultEdit();
   for (const key of editKeys) state[key] = edits[key];
   state.slots = Array.from({ length: frame.poseCount }, (_, index) => state.slots[index] || null);
