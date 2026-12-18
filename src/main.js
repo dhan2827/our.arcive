@@ -9,7 +9,7 @@ import { renderStep2Slots, toggleEditAccordion, updateSlotProp, rotateActiveSlot
 import { initDecision, closeDecision } from './ui/confirm.js';
 import { startNewSession, resetCurrentFrame, downloadLivePhoto } from './ui/step3.js';
 import { initCropEditor, closeCropEditor } from './ui/crop.js';
-import { downloadStripPNG } from './engine/canvas.js';
+import { downloadStripPNG, downloadStripJPG } from './engine/canvas.js';
 import { initExportResult, closeExportResult, setDownloadToast } from './engine/download.js';
 
 // Existing declarative HTML handlers call this small public UI bridge.
@@ -21,7 +21,7 @@ Object.assign(window, {
   startWebcam, flipCamera, toggleMirror, cycleTimer, startDemoStream,
   captureAllSlots, captureSingleSlot, handleMultiUpload, renderStep2Slots,
   toggleEditAccordion, updateSlotProp, rotateActiveSlot, flipActiveSlot,
-  clearActiveSlot, proceedToStep3, startNewSession, resetCurrentFrame, downloadStripPNG,
+  clearActiveSlot, proceedToStep3, startNewSession, resetCurrentFrame, downloadStripPNG, downloadStripJPG,
   downloadSlideshow, downloadLivePhoto
 });
 

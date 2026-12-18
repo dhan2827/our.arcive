@@ -361,7 +361,7 @@ export function drawCoverImage(ctx, img, x, y, w, h, slot) {
     }
 
 
-export async function downloadStripPNG(isDouble = false) {
+async function downloadPhoto(isDouble = false, format = 'png') {
       const single = document.createElement('canvas');
       try {
         await renderStripToCanvas(single, { isThumb: false, scale: getOverlayFrame(state.frameId)?.layout === '2x2' ? 5 / 3 : 2 });
@@ -386,12 +386,25 @@ export async function downloadStripPNG(isDouble = false) {
         ctx.setLineDash([8, 6]);
         ctx.beginPath(); ctx.moveTo(out.width / 2, 10); ctx.lineTo(out.width / 2, out.height - 10); ctx.stroke();
       }
-      const filename = isDouble
+      const jpg = format === 'jpg';
+      if (jpg) {
+        const ctx = out.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#FBF8F3';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.restore();
+      }
+      const filename = jpg
+        ? `our-arcive-${state.frameId}-${state.layout === 'grid' ? 'grid2x2' : `${state.layout}pose`}-${isDouble ? 'sheet-2x-' : ''}hd.jpg`
+        : isDouble
         ? `our-arcive-sheet-2x-${state.frameId}.png`
         : `our-arcive-strip-${state.frameId}.png`;
       let blob;
       try {
-        blob = await new Promise((resolve, reject) => out.toBlob(value => value ? resolve(value) : reject(new Error('PNG gagal dibuat.')), 'image/png'));
+        const mime = jpg ? 'image/jpeg' : 'image/png';
+        blob = await new Promise((resolve, reject) => out.toBlob(value => value ? resolve(value) : reject(new Error('File gambar gagal dibuat.')), mime, jpg ? 0.98 : undefined));
+        if (blob.type !== mime) throw new Error('Format gambar tidak didukung browser ini.');
       } catch (error) {
         showToast(error.message);
         return;
@@ -400,6 +413,9 @@ export async function downloadStripPNG(isDouble = false) {
       const layout = { '3': '3 Pose', '4': '4 Pose', grid: 'Grid 2x2' }[state.layout];
       const color = state.customColor || COLOR_PRESETS.find(preset => preset.key === state.colorPreset)?.hex || frame?.accent || '#C95B3D';
       void recordExport({ frameId: state.frameId, frameName: frame?.name || FRAMES.find(item => item.id === state.frameId)?.name || state.frameId, layout, color }).catch(() => {});
-      try { await saveExportFile({ blob, filename, title: isDouble ? 'Lembar Cetak our.arcive' : 'Strip Foto our.arcive' }); }
+      try { await saveExportFile({ blob, filename, title: jpg ? 'JPG HD our.arcive' : isDouble ? 'Lembar Cetak our.arcive' : 'Strip Foto our.arcive', preferDownload: jpg }); }
       catch (error) { showToast(error.message || 'File gagal disiapkan.'); }
     }
+
+export const downloadStripPNG = (isDouble = false) => downloadPhoto(isDouble, 'png');
+export const downloadStripJPG = (isDouble = false) => downloadPhoto(isDouble, 'jpg');

@@ -775,15 +775,18 @@
             <button onclick="downloadStripPNG(false)" class="step3-primary-export btn-terra w-full rounded-xl py-3.5 font-sans font-bold text-sm sm:text-base">
               ↓ Unduh Strip PNG HD
             </button>
+            <button onclick="downloadStripJPG(false)" class="btn-ivory w-full rounded-xl py-3 font-sans font-bold text-sm">Unduh JPG HD (File)</button>
             <p id="step3-print-detail" class="text-center text-[10px] studio-muted"></p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <button onclick="downloadStripPNG(true)" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">
                 Unduh Lembar Cetak 2×
               </button>
+              <button onclick="downloadStripJPG(true)" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">Unduh JPG Lembar 2×</button>
               <button onclick="openSlideshowModal()" class="btn-ivory rounded-xl py-2.5 font-sans font-bold text-xs">
                 ▶ Lihat Slideshow Pose
               </button>
             </div>
+            <p class="text-center text-[10px] studio-muted">Tip WA: kirim file dari folder Download/File sebagai Dokumen agar tidak pecah.</p>
             <div class="flex items-center justify-between pt-2 text-xs">
               <button onclick="goToStep(2)" class="studio-muted hover:text-cream underline underline-offset-4">← Kembali ke Pose</button>
               <button onclick="startNewSession()" class="studio-muted hover:text-terracottaBright underline underline-offset-4">Mulai Sesi Baru</button>

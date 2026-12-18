@@ -11,7 +11,7 @@ export function detectPlatform(nav = navigator) {
 }
 
 export function exportFilename(basename, mime) {
-  const extension = mime.startsWith('video/mp4') ? 'mp4' : mime.startsWith('video/') ? 'webm' : 'png';
+  const extension = mime.startsWith('video/mp4') ? 'mp4' : mime.startsWith('video/') ? 'webm' : mime === 'image/jpeg' ? 'jpg' : 'png';
   return `${basename}.${extension}`;
 }
 
@@ -43,7 +43,7 @@ export function closeExportResult() {
   current = null;
 }
 
-function openExportResult(file, title, platform) {
+function openExportResult(file, title, platform, preferDownload = false) {
   closeExportResult();
   const blob = file;
   const url = URL.createObjectURL(blob);
@@ -60,12 +60,16 @@ function openExportResult(file, title, platform) {
     preview.muted = true;
   } else preview.alt = title;
   media.append(preview);
-  document.getElementById('export-result-hint').textContent = platform.isInAppBrowser
+  document.getElementById('export-result-hint').textContent = preferDownload && platform.isIOS
+    ? 'Pilih "Simpan ke File" agar tersimpan utuh sebagai dokumen (bukan kompresi foto).'
+    : platform.isInAppBrowser
     ? video ? 'Gunakan Simpan / Bagikan, atau buka di Safari/Chrome untuk menyimpan video.'
       : 'Tekan & tahan gambar untuk menyimpan, atau buka di Safari/Chrome.'
     : video ? 'Putar hasilnya, lalu pilih Simpan / Bagikan atau Unduh File.'
       : 'Tekan & tahan gambar → Simpan ke Foto';
   document.getElementById('export-result-share').hidden = !canShare(file);
+  document.getElementById('export-result-share').textContent = preferDownload ? 'Simpan ke File / Bagikan' : 'Simpan / Bagikan';
+  document.getElementById('export-result-download').textContent = preferDownload ? 'Unduh File (.jpg)' : 'Unduh File';
   modal.classList.remove('view-hidden');
   showToast('File siap disimpan');
 }
@@ -86,12 +90,13 @@ export function initExportResult() {
   });
 }
 
-export async function saveExportFile({ blob, filename, title, forceModal = false }) {
+export async function saveExportFile({ blob, filename, title, forceModal = false, preferDownload = false }) {
   if (!(blob instanceof Blob) || !blob.size) throw new Error('File ekspor kosong. Coba lagi.');
-  const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+  const fallbackType = filename.toLowerCase().endsWith('.jpg') ? 'image/jpeg' : filename.toLowerCase().endsWith('.png') ? 'image/png' : 'video/webm';
+  const file = new File([blob], filename, { type: blob.type || fallbackType });
   const platform = detectPlatform();
-  if (forceModal || platform.isInAppBrowser) {
-    openExportResult(file, title, platform);
+  if (forceModal || platform.isInAppBrowser || (preferDownload && platform.isIOS)) {
+    openExportResult(file, title, platform, preferDownload);
     return 'modal';
   }
   if (platform.isIOS) {
@@ -108,6 +113,6 @@ export async function saveExportFile({ blob, filename, title, forceModal = false
     return 'modal';
   }
   triggerDownload(file, filename);
-  if (platform.isAndroid) openExportResult(file, title, platform);
+  if (platform.isAndroid && !preferDownload) openExportResult(file, title, platform);
   return 'download';
 }
