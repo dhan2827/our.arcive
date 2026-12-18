@@ -10,6 +10,7 @@ import { initDecision, closeDecision } from './ui/confirm.js';
 import { startNewSession, resetCurrentFrame, downloadLivePhoto } from './ui/step3.js';
 import { initCropEditor, closeCropEditor } from './ui/crop.js';
 import { downloadStripPNG } from './engine/canvas.js';
+import { initExportResult, closeExportResult, setDownloadToast } from './engine/download.js';
 
 // Existing declarative HTML handlers call this small public UI bridge.
 Object.assign(window, {
@@ -30,12 +31,15 @@ document.addEventListener('keydown', event => {
     closeLayoutModal();
     closeSlideshowModal();
     closeDecision();
+    closeExportResult();
     if (!document.getElementById('modal-crop').classList.contains('view-hidden')) closeCropEditor();
   }
 });
 
 renderLandingFrameGrid();
+setDownloadToast(showToast);
 initDecision();
+initExportResult();
 document.getElementById('retake-all-btn').addEventListener('click', confirmResetAllPoses);
 initCropEditor();
 initializeRouting();

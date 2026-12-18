@@ -6,6 +6,7 @@ import { FILTERS } from '../data/frames.js';
 import { drawPhotoCrop } from './photo-crop.js';
 import { renderStripToCanvas } from './canvas.js';
 import { supportedVideoMime } from './live-media.js';
+import { saveExportFile, exportFilename } from './download.js';
 
 let activeController = null;
 export function cancelVideoExport() { activeController?.abort(); activeController = null; }
@@ -74,16 +75,6 @@ async function encodeFiveSeconds(canvas, draw, onProgress, controller) {
   }
 }
 
-function downloadVideo(blob, basename) {
-  const extension = blob.type.startsWith('video/mp4') ? 'mp4' : 'webm';
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${basename}.${extension}`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
-
 export async function exportSlideshow(onProgress) {
   cancelVideoExport();
   const controller = new AbortController();
@@ -119,7 +110,7 @@ export async function exportSlideshow(onProgress) {
     };
     onProgress?.(0);
     const blob = await encodeFiveSeconds(canvas, draw, onProgress, controller);
-    downloadVideo(blob, 'our-arcive-slideshow');
+    await saveExportFile({ blob, filename: exportFilename('our-arcive-slideshow', blob.type), title: 'Slideshow our.arcive', forceModal: true });
   } finally { if (activeController === controller) activeController = null; }
 }
 
@@ -154,7 +145,7 @@ export async function exportLivePhoto(onProgress) {
     };
     onProgress?.(0);
     const blob = await encodeFiveSeconds(canvas, draw, onProgress, controller);
-    downloadVideo(blob, `our-arcive-live-${frame.id}`);
+    await saveExportFile({ blob, filename: exportFilename(`our-arcive-live-${frame.id}`, blob.type), title: 'Live Photo our.arcive', forceModal: true });
   } finally {
     videos.forEach(video => { video.pause(); video.removeAttribute('src'); video.load(); });
     if (activeController === controller) activeController = null;

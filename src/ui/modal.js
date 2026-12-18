@@ -96,7 +96,7 @@ export async function downloadSlideshow() {
   status.textContent = 'Menyiapkan video... 0%';
   try {
     await exportSlideshow(percent => { status.textContent = `Menyiapkan video... ${percent}%`; });
-    status.textContent = 'Slideshow berhasil diunduh.';
+    status.textContent = 'Slideshow siap disimpan.';
   } catch (error) {
     status.textContent = error.name === 'AbortError' ? 'Dibatalkan.' : error.message;
   } finally { button.disabled = false; }

@@ -490,6 +490,18 @@
     #active-photo-preview { background-size: cover; background-position: center; }
     @media (max-width: 639px) { .camera-preview-bounds { height: min(44svh, 370px); } }
     .view-hidden { display: none !important; }
+    @media (max-width: 639px) { #toast { bottom: calc(82px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 24px); } }
+    .export-result-backdrop { position: fixed; inset: 0; z-index: 160; display: grid; place-items: center; padding: 12px; background: rgba(30,25,22,.82); }
+    .export-result-card { display: flex; flex-direction: column; gap: 10px; width: min(540px,100%); max-height: calc(100dvh - 24px); padding: 18px; border: 2px solid #2B2623; border-radius: 20px; background: #FBF8F3; color: #2B2623; }
+    .export-result-eyebrow { color: #C95B3D; font: 700 10px 'Space Mono',monospace; letter-spacing: .12em; }
+    .export-result-card h3 { font: 600 27px 'Fraunces',serif; }
+    .export-result-media { display: grid; place-items: center; min-height: 0; flex: 1; overflow: auto; border-radius: 12px; background: #E9DED0; }
+    .export-result-media :is(img,video) { display: block; max-width: 100%; max-height: min(52dvh,520px); object-fit: contain; }
+    #export-result-hint { font: 500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+    .export-result-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .export-result-actions button { flex: 1 1 130px; min-height: 44px; padding: 8px; border: 1px solid #2B2623; border-radius: 9px; background: #F4EFE6; font: 700 12px 'Plus Jakarta Sans',sans-serif; }
+    .export-result-actions button[hidden] { display: none; }
+    #export-result-share { background: #C95B3D; color: #FBF8F3; }
     .retake-ready { margin: 0; padding: 8px 12px; border: 1px solid #F4EFE6; border-radius: 10px; background: #2B2623; color: #FBF8F3; font: 700 11px 'Space Mono', monospace; text-align: center; }
     .retake-all-btn { min-height: 34px; padding: 5px 9px; border: 1px solid #FBF8F3; border-radius: 8px; color: #FBF8F3; font: 700 10px 'Plus Jakarta Sans', sans-serif; letter-spacing: 0; text-transform: none; }
     .retake-all-btn:hover { background: #2B2623; }

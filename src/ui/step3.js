@@ -124,7 +124,7 @@ export async function downloadLivePhoto() {
   status.textContent = 'Menyiapkan video... 0%';
   try {
     await exportLivePhoto(percent => { status.textContent = `Menyiapkan video... ${percent}%`; });
-    status.textContent = 'Live Photo berhasil diunduh.';
+    status.textContent = 'Live Photo siap disimpan.';
   } catch (error) {
     status.textContent = error.name === 'AbortError' ? 'Dibatalkan.' : error.message;
   } finally { renderStep3Controls(); }
